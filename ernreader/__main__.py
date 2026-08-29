@@ -3,19 +3,35 @@
 from __future__ import annotations
 
 import argparse
+from importlib import resources
 import os
+from pathlib import Path
 import sys
 
 from .launcher import Launcher
+
+
+def default_data_dir():
+    """Locate bundled issues both in a source checkout and an installed wheel."""
+    checkout_data = Path(__file__).resolve().parent.parent / "data"
+    if checkout_data.is_dir():
+        return str(checkout_data)
+    try:
+        bundled = resources.files("ernreader_data")
+        return os.fspath(bundled)
+    except (ModuleNotFoundError, TypeError):
+        # Keep the empty-launcher behaviour useful for development builds that
+        # intentionally omit the optional content package.
+        return os.path.abspath("data")
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="ernreader",
         description="Lector Win95 de El Radiaktivo Newz.")
-    parser.add_argument("--data", default="data",
+    parser.add_argument("--data", default=None,
                         help="Directorio con los números extraídos "
-                             "(por defecto: data/)")
+                             "(por defecto: la colección incluida)")
     parser.add_argument("--scale", default="auto",
                         help="Factor de escalado de la interfaz (p. ej. 2 "
                              "para pantallas HiDPI) o 'auto' para detectarlo "
@@ -25,7 +41,7 @@ def main(argv=None):
                              "lectura")
     args = parser.parse_args(argv)
 
-    data_dir = os.path.abspath(args.data)
+    data_dir = os.path.abspath(args.data) if args.data else default_data_dir()
     if not os.path.isdir(data_dir):
         print(f"[ernreader] aviso: no existe el directorio de datos "
               f"{data_dir!r}; se mostrará el lanzador vacío.", file=sys.stderr)

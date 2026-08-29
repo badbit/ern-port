@@ -12,6 +12,7 @@ import re
 import sys
 import json
 import tkinter as tk
+from tkinter import ttk
 
 try:
     from PIL import Image, ImageTk
@@ -41,11 +42,13 @@ def load_json(path):
 class IssueSession:
     """Manages the open forms of one issue and returns to the launcher."""
 
-    def __init__(self, root, issue_dir, manifest, on_closed=None):
+    def __init__(self, root, issue_dir, manifest, on_closed=None,
+                 on_forms_changed=None):
         self.root = root
         self.issue_dir = issue_dir
         self.manifest = manifest
         self.on_closed = on_closed
+        self.on_forms_changed = on_forms_changed
         self.behavior = load_json(os.path.join(issue_dir, "behavior.json")) or {}
         if not self.behavior:
             log(f"no behavior.json for {manifest.get('issue_id')}; "
@@ -77,7 +80,13 @@ class IssueSession:
             return existing
         fw = FormWindow(self, name, self.forms[name])
         self.open_forms[name] = fw
-        fw.build()
+        try:
+            fw.build()
+        except Exception:
+            self.open_forms.pop(name, None)
+            fw.destroy()
+            raise
+        self._notify_forms_changed()
         if modal:
             try:
                 fw.top.transient(self.root)
@@ -92,6 +101,7 @@ class IssueSession:
             return
         del self.open_forms[name]
         fw.destroy()
+        self._notify_forms_changed()
         if not self.open_forms and not self._closing:
             self._notify_closed()
 
@@ -100,12 +110,17 @@ class IssueSession:
         for fw in list(self.open_forms.values()):
             fw.destroy()
         self.open_forms.clear()
+        self._notify_forms_changed()
         self._closing = False
         self._notify_closed()
 
     def _notify_closed(self):
         if self.on_closed:
             self.on_closed(self)
+
+    def _notify_forms_changed(self):
+        if self.on_forms_changed:
+            self.on_forms_changed(self)
 
     def get_open_form(self, name):
         return self.open_forms.get(name)
@@ -124,7 +139,8 @@ class FormWindow:
         self.top = tk.Toplevel(session.root)
         self.controls: dict[str, tuple] = {}     # name -> (widget, meta)
         self._images = []                        # keep PhotoImage refs alive
-        self._timers = []                        # after() ids
+        self._timers = set()                     # pending after() ids only
+        self._option_vars = {}                   # one radio variable per parent
         self._behavior = session.behavior_for(name)
         self._events = self._behavior.get("events", {}) or {}
         self.ctx = ActionContext(session, self, session.root)
@@ -231,7 +247,7 @@ class FormWindow:
         # base canvas = background + shapes layer
         self.base_canvas = tk.Canvas(self.top, width=cw, height=ch,
                                      highlightthickness=0, bd=0, bg=back_color)
-        self.base_canvas.place(x=0, y=0, width=cw, height=ch)
+        self.base_canvas.place(x=0, y=0, relwidth=1, relheight=1)
         pic = self._photo(f.get("picture"))
         if pic is not None:
             self.base_canvas.create_image(0, 0, anchor="nw", image=pic)
@@ -252,6 +268,7 @@ class FormWindow:
 
         # controls (z-order = order in list)
         self._render_controls(self.top, f.get("controls", []), self.base_canvas)
+        self._wire_form_events()
 
         # menu
         if f.get("menu"):
@@ -334,6 +351,7 @@ class FormWindow:
             self.controls[name] = (widget, meta)
         if not _flag(ctrl, "visible") and widget is not None:
             (outer or widget).place_forget()
+        self._wire_widget_events(widget, ctrl)
         return meta
 
     def _wire_click(self, widget, ctrl, kind="command"):
@@ -343,7 +361,64 @@ class FormWindow:
         if kind == "command":
             widget.config(command=lambda o=ops: self._fire(o))
         else:
-            widget.bind("<Button-1>", lambda e, o=ops: self._fire(o))
+            widget.bind("<Button-1>", lambda e, o=ops: self._fire(o), add="+")
+
+    def _wire_widget_events(self, widget, ctrl):
+        """Connect non-command VB events declared in ``behavior.json``.
+
+        Click for command-like widgets remains handled by ``_wire_click`` so
+        keyboard activation and Tk's native state changes keep working.
+        """
+        if widget is None:
+            return
+        name = ctrl.get("name")
+        bindings = {
+            "DblClick": "<Double-Button-1>",
+            "MouseMove": "<Motion>",
+            "KeyPress": "<KeyPress>",
+        }
+        for vb_event, tk_event in bindings.items():
+            ops = self._events_for(name, vb_event)
+            if ops:
+                widget.bind(tk_event, lambda e, o=ops: self._fire(o), add="+")
+
+        change_ops = self._events_for(name, "Change")
+        if change_ops:
+            if isinstance(widget, ttk.Combobox):
+                widget.bind("<<ComboboxSelected>>",
+                            lambda e, o=change_ops: self._fire(o), add="+")
+                widget.bind("<KeyRelease>",
+                            lambda e, o=change_ops: self._fire(o), add="+")
+            elif isinstance(widget, tk.Listbox):
+                widget.bind("<<ListboxSelect>>",
+                            lambda e, o=change_ops: self._fire(o), add="+")
+            else:
+                widget.bind("<KeyRelease>",
+                            lambda e, o=change_ops: self._fire(o), add="+")
+
+    def _wire_form_events(self):
+        resize_ops = self._events.get("Form.Resize")
+        if resize_ops:
+            def on_resize(event, ops=resize_ops):
+                if event.widget is self.top:
+                    self._fire(ops)
+            self.top.bind("<Configure>", on_resize, add="+")
+
+        key_ops = self._events.get("Form.KeyPress")
+        if key_ops:
+            self.top.bind("<KeyPress>",
+                          lambda e, o=key_ops: self._fire(o), add="+")
+
+        surface_bindings = {
+            "Form.Click": "<Button-1>",
+            "Form.DblClick": "<Double-Button-1>",
+            "Form.MouseMove": "<Motion>",
+        }
+        for event_key, tk_event in surface_bindings.items():
+            ops = self._events.get(event_key)
+            if ops:
+                self.base_canvas.bind(
+                    tk_event, lambda e, o=ops: self._fire(o), add="+")
 
     # -- menu ----------------------------------------------------------------
     def _build_menu(self, menu_list):
@@ -380,7 +455,7 @@ class FormWindow:
 
     # -- destruction ---------------------------------------------------------
     def destroy(self):
-        for tid in self._timers:
+        for tid in tuple(self._timers):
             try:
                 self.top.after_cancel(tid)
             except Exception:
@@ -557,6 +632,7 @@ def _build_textbox(fw, parent, ctrl, canvas):
             entry.config(state="disabled")
         entry.place(**kw)
         fw._register(ctrl, entry, kw)
+        fw._wire_click(entry, ctrl, "bind")
         return
 
     # multiline -> Text + scrollbars inside a placed frame
@@ -584,6 +660,7 @@ def _build_textbox(fw, parent, ctrl, canvas):
     # register the Text widget itself (so save_text/set_prop reach it) but
     # keep the placed holder as the geometry target (_outer)
     fw._register(ctrl, text, kw, outer=holder)
+    fw._wire_click(text, ctrl, "bind")
 
 
 def _build_image(fw, parent, ctrl, canvas):
@@ -622,6 +699,7 @@ def _build_picturebox(fw, parent, ctrl, canvas):
         if photo is not None:
             inner_canvas.create_image(0, 0, anchor="nw", image=photo)
     fw._register(ctrl, frame, kw)
+    fw._wire_click(frame, ctrl, "bind")
     fw._render_controls(frame, children, inner_canvas)
 
 
@@ -640,6 +718,7 @@ def _build_frame(fw, parent, ctrl, canvas):
                           bg=ctrl.get("back_color") or theme.BUTTON_FACE)
         inner.place(x=0, y=0, relwidth=1, relheight=1)
     fw._register(ctrl, lf, kw)
+    fw._wire_click(lf, ctrl, "bind")
     fw._render_controls(lf, children, inner)
 
 
@@ -652,14 +731,22 @@ def _build_timer(fw, parent, ctrl, canvas):
     ops = fw._events_for(ctrl.get("name"), "Timer")
     interval = int(interval)
 
+    timer_id = None
+
     def loop():
+        nonlocal timer_id
+        fw._timers.discard(timer_id)
+        if fw.name not in fw.session.open_forms:
+            return
         if ops:
             fw._fire(ops)
-        tid = fw.top.after(interval, loop)
-        fw._timers.append(tid)
+        if fw.name not in fw.session.open_forms:
+            return
+        timer_id = fw.top.after(interval, loop)
+        fw._timers.add(timer_id)
 
-    tid = fw.top.after(interval, loop)
-    fw._timers.append(tid)
+    timer_id = fw.top.after(interval, loop)
+    fw._timers.add(timer_id)
     fw._register(ctrl, None, None)
 
 
@@ -743,7 +830,11 @@ def _build_shape(fw, parent, ctrl, canvas):
 
 def _build_checkbox(fw, parent, ctrl, canvas):
     kw = _place_kwargs(ctrl)
-    var = tk.IntVar(value=1 if ctrl.get("value") else 0)
+    value = ctrl.get("value")
+    if value is None:
+        value = (ctrl.get("raw") or {}).get("Value")
+    checked = value is True or str(value).strip().lower() in ("-1", "1", "true")
+    var = tk.IntVar(value=1 if checked else 0)
     _lbl, _und = _parse_amp(ctrl.get("caption") or "")
     cb = tk.Checkbutton(parent, text=_lbl, underline=_und, variable=var,
                         font=theme.resolve_font(ctrl.get("font")),
@@ -761,10 +852,23 @@ def _build_checkbox(fw, parent, ctrl, canvas):
 
 def _build_option(fw, parent, ctrl, canvas):
     kw = _place_kwargs(ctrl)
-    var = tk.StringVar(value=ctrl.get("name"))
+    var = fw._option_vars.get(parent)
+    if var is None:
+        var = tk.StringVar(master=parent, value="")
+        fw._option_vars[parent] = var
+    index = ctrl.get("index")
+    option_value = (f"{ctrl.get('name')}:{index}" if index is not None
+                    else ctrl.get("name"))
+    raw_value = ctrl.get("value")
+    if raw_value is None:
+        raw_value = (ctrl.get("raw") or {}).get("Value")
+    selected = (raw_value is True or
+                str(raw_value).strip().lower() in ("-1", "1", "true"))
+    if selected:
+        var.set(option_value)
     _lbl, _und = _parse_amp(ctrl.get("caption") or "")
     rb = tk.Radiobutton(parent, text=_lbl, underline=_und,
-                        variable=var, value=ctrl.get("name"),
+                        variable=var, value=option_value,
                         font=theme.resolve_font(ctrl.get("font")),
                         bg=_bg_for(fw, ctrl, parent, theme.BUTTON_FACE),
                         fg=ctrl.get("fore_color") or theme.WINDOW_TEXT,
@@ -786,6 +890,166 @@ def _build_listbox(fw, parent, ctrl, canvas):
                     relief="sunken", bd=2, highlightthickness=0)
     lb.place(**kw)
     fw._register(ctrl, lb, kw)
+    fw._wire_click(lb, ctrl, "bind")
+
+
+def _build_combo(fw, parent, ctrl, canvas):
+    kw = _place_kwargs(ctrl)
+    combo = ttk.Combobox(parent, font=theme.resolve_font(ctrl.get("font")))
+    text = _control_text(fw, ctrl)
+    if text:
+        combo.set(text)
+    if not _flag(ctrl, "enabled"):
+        combo.configure(state="disabled")
+    combo.place(**kw)
+    fw._register(ctrl, combo, kw)
+    fw._wire_click(combo, ctrl, "bind")
+
+
+def _build_scrollbar(fw, parent, ctrl, canvas):
+    kw = _place_kwargs(ctrl)
+    raw = ctrl.get("raw") or {}
+    orient = "horizontal" if ctrl.get("type") == "HScrollBar" else "vertical"
+    try:
+        minimum = int(raw.get("Min", 0))
+        maximum = int(raw.get("Max", 32767))
+        value = int(raw.get("Value", minimum))
+    except (TypeError, ValueError):
+        minimum, maximum, value = 0, 32767, 0
+    scale = tk.Scale(parent, orient=orient, from_=minimum, to=maximum,
+                     showvalue=False, bd=1, relief="sunken",
+                     highlightthickness=0, bg=theme.BUTTON_FACE,
+                     troughcolor=theme.WINDOW)
+    scale.set(value)
+    scale.place(**kw)
+    fw._register(ctrl, scale, kw)
+    fw._wire_click(scale, ctrl, "bind")
+
+
+def _build_slider(fw, parent, ctrl, canvas):
+    kw = _place_kwargs(ctrl)
+    raw = ctrl.get("raw") or {}
+    try:
+        minimum = int(raw.get("Min", 0))
+        maximum = int(raw.get("Max", 10))
+        value = int(raw.get("Value", minimum))
+    except (TypeError, ValueError):
+        minimum, maximum, value = 0, 10, 0
+    orient = "vertical" if str(raw.get("Orientation", "0")) == "1" else "horizontal"
+    slider = tk.Scale(parent, orient=orient, from_=minimum, to=maximum,
+                      showvalue=False, highlightthickness=0,
+                      bg=theme.BUTTON_FACE, troughcolor=theme.WINDOW)
+    slider.set(value)
+    slider.place(**kw)
+    fw._register(ctrl, slider, kw)
+    fw._wire_click(slider, ctrl, "bind")
+
+
+def _build_progressbar(fw, parent, ctrl, canvas):
+    kw = _place_kwargs(ctrl)
+    raw = ctrl.get("raw") or {}
+    try:
+        maximum = max(float(raw.get("Max", 100)), 1)
+        value = float(raw.get("Value", 0))
+    except (TypeError, ValueError):
+        maximum, value = 100, 0
+    bar = ttk.Progressbar(parent, orient="horizontal", mode="determinate",
+                          maximum=maximum, value=value)
+    bar.place(**kw)
+    fw._register(ctrl, bar, kw)
+
+
+def _build_statusbar(fw, parent, ctrl, canvas):
+    kw = _place_kwargs(ctrl)
+    status = tk.Label(parent, text=ctrl.get("caption") or "", anchor="w",
+                      bd=1, relief="sunken", bg=theme.BUTTON_FACE,
+                      fg=theme.WINDOW_TEXT,
+                      font=theme.resolve_font(ctrl.get("font")))
+    status.place(**kw)
+    fw._register(ctrl, status, kw)
+
+
+def _sstab_pages(ctrl):
+    """Return ``[(caption, children)]`` reconstructed from SSTab raw props."""
+    raw = ctrl.get("raw") or {}
+    try:
+        count = max(int(raw.get("Tabs", 1)), 1)
+    except (TypeError, ValueError):
+        count = 1
+    pages = []
+    by_name = {c.get("name"): c for c in ctrl.get("children") or []}
+    assigned = set()
+    for tab_index in range(count):
+        caption = raw.get(f"TabCaption({tab_index})") or f"Pestaña {tab_index + 1}"
+        children = []
+        control_index = 0
+        while True:
+            key = f"Tab({tab_index}).Control({control_index})"
+            if key not in raw:
+                break
+            name = raw[key]
+            child = by_name.get(name)
+            if child is not None:
+                children.append(child)
+                assigned.add(id(child))
+            control_index += 1
+        pages.append((caption, children))
+    leftovers = [c for c in ctrl.get("children") or [] if id(c) not in assigned]
+    if leftovers:
+        pages[0][1].extend(leftovers)
+    return pages
+
+
+def _build_sstab(fw, parent, ctrl, canvas):
+    kw = _place_kwargs(ctrl)
+    style = ttk.Style(fw.top)
+    style.configure("ERN.TNotebook", background=theme.BUTTON_FACE,
+                    borderwidth=2)
+    style.configure("ERN.TNotebook.Tab", font=theme.resolve_font(ctrl.get("font")),
+                    padding=(theme.s(6), theme.s(2)))
+    notebook = ttk.Notebook(parent, style="ERN.TNotebook")
+    notebook.place(**kw)
+
+    raw = ctrl.get("raw") or {}
+    try:
+        tab_height = twips_to_px_compat(raw.get("TabHeight", 0))
+    except (TypeError, ValueError):
+        tab_height = 0
+    pages = _sstab_pages(ctrl)
+    page_frames = []
+    for caption, children in pages:
+        page = tk.Frame(notebook, bg=theme.BUTTON_FACE)
+        notebook.add(page, text=caption)
+        page_frames.append(page)
+        adjusted = []
+        for child in children:
+            copy = dict(child)
+            x = int(copy.get("x") or 0)
+            y = int(copy.get("y") or 0)
+            if x < -1000:
+                x += 5000
+            copy["x"] = x
+            copy["y"] = max(0, y - tab_height)
+            adjusted.append(copy)
+        has_shapes = any(c.get("type") in ("Line", "Shape") for c in adjusted)
+        page_canvas = canvas
+        if has_shapes:
+            page_canvas = tk.Canvas(page, highlightthickness=0, bd=0,
+                                    bg=theme.BUTTON_FACE)
+            page_canvas.place(x=0, y=0, relwidth=1, relheight=1)
+        fw._render_controls(page, adjusted, page_canvas)
+    try:
+        selected = int(raw.get("Tab", 0))
+        if 0 <= selected < len(page_frames):
+            notebook.select(selected)
+    except (TypeError, ValueError, tk.TclError):
+        pass
+    fw._register(ctrl, notebook, kw)
+
+
+def twips_to_px_compat(value):
+    """Convert a raw OCX twip value without importing the extractor."""
+    return int(round(float(value) / 15.0))
 
 
 def _build_placeholder(fw, parent, ctrl, canvas):
@@ -812,7 +1076,13 @@ _BUILDERS = {
     "CheckBox": _build_checkbox,
     "OptionButton": _build_option,
     "ListBox": _build_listbox,
-    "ComboBox": _build_listbox,
+    "ComboBox": _build_combo,
+    "HScrollBar": _build_scrollbar,
+    "VScrollBar": _build_scrollbar,
+    "Slider": _build_slider,
+    "ProgressBar": _build_progressbar,
+    "StatusBar": _build_statusbar,
+    "SSTab": _build_sstab,
 }
 
 

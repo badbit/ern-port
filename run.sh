@@ -38,8 +38,8 @@ echo "Usando $PYTHON (Python $VERSION)"
 MAYOR=$("$PYTHON" -c 'import sys; print(sys.version_info[0])')
 MENOR=$("$PYTHON" -c 'import sys; print(sys.version_info[1])')
 if [ "$MAYOR" -lt 3 ] || { [ "$MAYOR" -eq 3 ] && [ "$MENOR" -lt 10 ]; }; then
-    echo "AVISO: se recomienda Python 3.10 o superior; tienes $VERSION." >&2
-    echo "El programa intentará arrancar de todos modos." >&2
+    echo "ERROR: se requiere Python 3.10 o superior; tienes $VERSION." >&2
+    exit 1
 fi
 
 # --- 2. Comprobar Tkinter -----------------------------------------------

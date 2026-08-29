@@ -5,4 +5,4 @@ Phase 2: rendering engine (:mod:`ernreader.engine`), behavior interpreter
 collection launcher (:mod:`ernreader.launcher`).
 """
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"

@@ -191,30 +191,38 @@
       "_propblock_Panels": {
        "NumPanels": "4",
        "Style": "5",
+       "Object.Width": "1764",
        "MinWidth": "1764",
        "TextSave": "\"7:38 PM\"",
        "Key": "\"\"",
+       "Object.Tag": "\"\"",
        "ToolTipText": "\"Hora\""
       },
       "_propblock_Panel2": {
        "Style": "6",
+       "Object.Width": "1764",
        "MinWidth": "1764",
        "TextSave": "\"10/8/90\"",
        "Key": "\"\"",
+       "Object.Tag": "\"\"",
        "ToolTipText": "\"Fecha\""
       },
       "_propblock_Panel3": {
+       "Object.Width": "3528",
        "MinWidth": "3528",
        "Text": "\"publiko@yahoo.com\"",
        "TextSave": "\"publiko@yahoo.com\"",
        "Key": "\"\"",
+       "Object.Tag": "\"\"",
        "ToolTipText": "\"baja la revista de aquí\""
       },
       "_propblock_Panel4": {
+       "Object.Width": "3528",
        "MinWidth": "3528",
        "Text": "\"Zona desconocida\"",
        "TextSave": "\"Zona desconocida\"",
-       "Key": "\"\""
+       "Key": "\"\"",
+       "Object.Tag": "\"\""
       }
      }
     },
@@ -3851,7 +3859,60 @@
       "_Version": "327681",
       "Tabs": "6",
       "TabsPerRow": "6",
-      "TabHeight": "529"
+      "TabHeight": "529",
+      "TabCaption(0)": "Introducción",
+      "TabPicture(0)": "Form11.frx",
+      "Tab(0).ControlEnabled": "-1",
+      "Tab(0).Control(0)": "Label2",
+      "Tab(0).Control(0).Enabled": "0",
+      "Tab(0).Control(1)": "Label3",
+      "Tab(0).Control(1).Enabled": "0",
+      "Tab(0).Control(2)": "Label4",
+      "Tab(0).Control(2).Enabled": "0",
+      "Tab(0).ControlCount": "3",
+      "TabCaption(1)": "Clasificaciones",
+      "TabPicture(1)": "Form11.frx",
+      "Tab(1).ControlEnabled": "0",
+      "Tab(1).Control(0)": "Command3",
+      "Tab(1).Control(1)": "Label8",
+      "Tab(1).Control(2)": "Label7",
+      "Tab(1).Control(3)": "Label6",
+      "Tab(1).Control(4)": "Label5",
+      "Tab(1).ControlCount": "5",
+      "TabCaption(2)": "Grupos",
+      "TabPicture(2)": "Form11.frx",
+      "Tab(2).ControlEnabled": "0",
+      "Tab(2).Control(0)": "Label12",
+      "Tab(2).Control(1)": "Label11",
+      "Tab(2).Control(2)": "Label10",
+      "Tab(2).Control(3)": "Label9",
+      "Tab(2).ControlCount": "4",
+      "TabCaption(3)": "Revistas",
+      "TabPicture(3)": "Form11.frx",
+      "Tab(3).ControlEnabled": "0",
+      "Tab(3).Control(0)": "Label16",
+      "Tab(3).Control(1)": "Label15",
+      "Tab(3).Control(2)": "Label14",
+      "Tab(3).Control(3)": "Label13",
+      "Tab(3).ControlCount": "4",
+      "TabCaption(4)": "Herramientas",
+      "TabPicture(4)": "Form11.frx",
+      "Tab(4).ControlEnabled": "0",
+      "Tab(4).Control(0)": "List1",
+      "Tab(4).Control(1)": "Label19",
+      "Tab(4).Control(2)": "Label18",
+      "Tab(4).Control(3)": "Label17",
+      "Tab(4).ControlCount": "4",
+      "TabCaption(5)": "Virus",
+      "TabPicture(5)": "Form11.frx",
+      "Tab(5).ControlEnabled": "0",
+      "Tab(5).Control(0)": "Label24",
+      "Tab(5).Control(1)": "Label23",
+      "Tab(5).Control(2)": "Line1",
+      "Tab(5).Control(3)": "Label22",
+      "Tab(5).Control(4)": "Label21",
+      "Tab(5).Control(5)": "Label20",
+      "Tab(5).ControlCount": "6"
      }
     },
     {
@@ -9100,30 +9161,36 @@
       "_propblock_Panels": {
        "NumPanels": "6",
        "Style": "5",
-       "TextSave": "\"6:01 PM\""
+       "TextSave": "\"6:01 PM\"",
+       "Object.Tag": "\"\""
       },
       "_propblock_Panel2": {
        "Style": "6",
-       "TextSave": "\"9/24/90\""
+       "TextSave": "\"9/24/90\"",
+       "Object.Tag": "\"\""
       },
       "_propblock_Panel3": {
        "Style": "4",
        "Enabled": "0",
-       "TextSave": "\"SCRL\""
+       "TextSave": "\"SCRL\"",
+       "Object.Tag": "\"\""
       },
       "_propblock_Panel4": {
        "Style": "1",
        "Enabled": "0",
-       "TextSave": "\"CAPS\""
+       "TextSave": "\"CAPS\"",
+       "Object.Tag": "\"\""
       },
       "_propblock_Panel5": {
        "Style": "3",
        "Enabled": "0",
-       "TextSave": "\"INS\""
+       "TextSave": "\"INS\"",
+       "Object.Tag": "\"\""
       },
       "_propblock_Panel6": {
        "Style": "2",
-       "TextSave": "\"NUM\""
+       "TextSave": "\"NUM\"",
+       "Object.Tag": "\"\""
       }
      }
     },
@@ -10484,7 +10551,20 @@
       "_Version": "327681",
       "Tabs": "2",
       "Tab": "1",
-      "TabHeight": "420"
+      "TabHeight": "420",
+      "TabCaption(0)": "Radiaktividad",
+      "TabPicture(0)": "Config.frx",
+      "Tab(0).ControlEnabled": "0",
+      "Tab(0).Control(0)": "Frame1",
+      "Tab(0).ControlCount": "1",
+      "TabCaption(1)": "Secretos",
+      "TabPicture(1)": "Config.frx",
+      "Tab(1).ControlEnabled": "-1",
+      "Tab(1).Control(0)": "Frame2",
+      "Tab(1).Control(0).Enabled": "0",
+      "Tab(1).Control(1)": "Frame3",
+      "Tab(1).Control(1).Enabled": "0",
+      "Tab(1).ControlCount": "2"
      }
     }
    ],

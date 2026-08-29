@@ -42,6 +42,12 @@ if not defined PYTHON (
 
 echo Usando: %PYTHON%
 %PYTHON% -c "import sys; print('Version de Python:', sys.version.split()[0])"
+%PYTHON% -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)"
+if errorlevel 1 (
+    echo ERROR: se requiere Python 3.10 o superior. 1>&2
+    pause
+    exit /b 1
+)
 
 REM --- 2. Comprobar Tkinter -------------------------------------------------
 %PYTHON% -c "import tkinter" >nul 2>&1

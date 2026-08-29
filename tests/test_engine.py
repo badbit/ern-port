@@ -134,6 +134,32 @@ def main():
         lbl, _ = portada.find_control("lblTitle")
         check(lbl.winfo_class() == "Label", "lblTitle is a Label")
         check(lbl.cget("wraplength") == 360, "lblTitle wraplength applied")
+        opt_a, _ = portada.find_control("optA")
+        opt_b, _ = portada.find_control("optB")
+        check(str(opt_a.cget("variable")) == str(opt_b.cget("variable")),
+              "OptionButtons in one frame share a variable")
+        check(opt_a._ern_var.get() == opt_a.cget("value"),
+              "OptionButton Value selects only the declared initial option")
+        opt_b.invoke()
+        check(opt_a._ern_var.get() == opt_b.cget("value"),
+              "selecting another OptionButton clears the first")
+        opt_a.invoke()
+        check(opt_a._ern_var.get() == opt_a.cget("value"),
+              "invoking one OptionButton selects only that value")
+
+        # Real Tk event bindings, rather than calling _fire directly.
+        check(bool(lbl.bind("<Double-Button-1>")),
+              "DblClick behavior has a Tk binding")
+        for _ in range(2):
+            lbl.event_generate("<ButtonPress-1>", x=1, y=1)
+            lbl.event_generate("<ButtonRelease-1>", x=1, y=1)
+            app.root.update()
+        check(lbl.cget("text") == "DOBLE CLIC", "DblClick binding fired")
+        frame, _ = portada.find_control("fraOpts")
+        check(bool(frame.bind("<Button-1>")), "Frame.Click has a Tk binding")
+        frame.event_generate("<Button-1>", x=1, y=1)
+        app.root.update()
+        check(lbl.cget("text") == "FRAME CLIC", "Frame.Click binding fired")
 
         # 3) Articulo: Text + scrollbars + menu -----------------------------
         art = sess.show_form("Articulo")
@@ -174,6 +200,17 @@ def main():
         actions.run_ops([{"op": "set_prop", "target": "lblTitle",
                           "prop": "caption", "value": "CAMBIADO"}], portada.ctx)
         check(lbl.cget("text") == "CAMBIADO", "set_prop changed caption")
+        actions.run_ops([{"op": "set_prop", "target": "Portada",
+                          "prop": "back_color", "value": "#123456"}],
+                        portada.ctx)
+        check(portada.top.cget("bg") == "#123456" and
+              portada.base_canvas.cget("bg") == "#123456",
+              "set_prop can change a form background")
+        actions.run_ops([{"op": "set_prop", "target": "Missing.lblTitle",
+                          "prop": "caption", "value": "NO DEBE CAMBIAR"}],
+                        portada.ctx)
+        check(lbl.cget("text") == "CAMBIADO",
+              "qualified targets never fall back to the current form")
         tg, tgm = portada.find_control("lblToggle")
         actions.run_ops([{"op": "toggle_visible", "target": "lblToggle"}],
                         portada.ctx)

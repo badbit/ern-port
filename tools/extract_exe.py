@@ -26,7 +26,10 @@ El emparejamiento es determinista: mismas firmas => mismo resultado.
 
 from __future__ import annotations
 
+import os
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -142,9 +145,6 @@ def main(argv):
     print(f"EXE: {EXE.name} ({len(data)} bytes)")
     print(f"Runs candidatos (>{MIN_LEN} bytes, >={MIN_NL} saltos): {len(runs)}\n")
 
-    if not dry:
-        OUT_DIR.mkdir(parents=True, exist_ok=True)
-
     used = set()
     mapped = []
     for art in ARTICLES:
@@ -165,11 +165,7 @@ def main(argv):
             pos = txt.find(art["start"])
             if pos > 0:
                 txt = txt[pos:]
-        txt = txt.rstrip() + "\n"
-        out = OUT_DIR / f"{art['slug']}.txt"
-        if not dry:
-            out.write_text(txt, encoding="utf-8")
-        mapped.append((art, idx, off, len(txt)))
+        mapped.append((art, idx, off, len(txt), txt))
         print(f"  block {idx:<2} off={off:<7} -> text/{art['slug']}.txt "
               f"({len(txt)} chars)  [{art['title']} — {art['author']}]")
 
@@ -183,7 +179,29 @@ def main(argv):
             print(f"  block {i} off={off}: {head!r}")
     else:
         print("Bloques del EXE sin emparejar: 0")
-    return 0
+    complete = len(mapped) == len(ARTICLES) and not unmatched
+    if complete and not dry:
+        OUT_DIR.parent.mkdir(parents=True, exist_ok=True)
+        stage = Path(tempfile.mkdtemp(prefix=".text-", dir=OUT_DIR.parent))
+        backup = stage.with_name(stage.name + ".previous")
+        try:
+            for art, _idx, _off, _length, txt in mapped:
+                (stage / f"{art['slug']}.txt").write_text(txt, encoding="utf-8")
+            had_output = OUT_DIR.exists()
+            if had_output:
+                os.replace(OUT_DIR, backup)
+            try:
+                os.replace(stage, OUT_DIR)
+            except Exception:
+                if had_output and backup.exists():
+                    os.replace(backup, OUT_DIR)
+                raise
+            if backup.exists():
+                shutil.rmtree(backup)
+        finally:
+            if stage.exists():
+                shutil.rmtree(stage)
+    return 0 if complete else 1
 
 
 if __name__ == "__main__":

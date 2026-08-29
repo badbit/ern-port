@@ -10,6 +10,8 @@
         "cmdRename.Click": [{"op": "set_prop", "target": "lblTitle", "prop": "caption", "value": "¡Título cambiado!"}],
         "cmdBeep.Click": [{"op": "beep"}],
         "cmdWeb.Click": [{"op": "open_url", "url": "https://example.org/ern"}],
+        "lblTitle.DblClick": [{"op": "set_prop", "target": "lblTitle", "prop": "caption", "value": "DOBLE CLIC"}],
+        "fraOpts.Click": [{"op": "set_prop", "target": "lblTitle", "prop": "caption", "value": "FRAME CLIC"}],
         "cmdSalir.Click": [
           {"op": "sequence", "ops": [
             {"op": "beep"},

@@ -44,7 +44,7 @@ class ActionContext:
         parts = target.split(".")
         if len(parts) == 2:
             form_name, ctrl_name = parts
-            form = self.session.get_open_form(form_name) or self.form
+            form = self.session.get_open_form(form_name)
             w, meta = form.find_control(ctrl_name) if form else (None, None)
             return form, w, meta
         name = parts[0]
@@ -57,7 +57,7 @@ class ActionContext:
         form = self.session.get_open_form(name)
         if form is not None:
             return form, None, None
-        return self.form, None, None
+        return None, None, None
 
 
 def run_ops(ops, ctx: ActionContext) -> None:
@@ -118,8 +118,12 @@ def _op_save_text(op, ctx):
 
 
 def _op_set_prop(op, ctx):
-    _, widget, meta = ctx.resolve(op.get("target"))
+    form, widget, meta = ctx.resolve(op.get("target"))
     if widget is None:
+        if form is not None:
+            _apply_form_prop(form, (op.get("prop") or "").lower(),
+                             op.get("value"))
+            return
         log(f"set_prop: target {op.get('target')!r} not found")
         return
     prop = (op.get("prop") or "").lower()
@@ -375,3 +379,41 @@ def _apply_prop(widget, meta, prop, value, ctx) -> None:
         _geom_widget(widget, meta).place_configure(y=theme.s(int(value)))
     else:
         log(f"set_prop: unsupported prop {prop!r}")
+
+
+def _apply_form_prop(form, prop, value) -> None:
+    """Apply the subset of VB form properties used by behavior.json."""
+    top = form.top
+    if prop in ("caption", "text"):
+        top.title("" if value is None else str(value))
+    elif prop == "visible":
+        top.deiconify() if value else top.withdraw()
+    elif prop in ("back_color", "backcolor"):
+        top.configure(bg=value)
+        canvas = getattr(form, "base_canvas", None)
+        if canvas is not None:
+            canvas.configure(bg=value)
+        form.form["back_color"] = value
+    elif prop in ("left", "top"):
+        try:
+            x, y = top.winfo_x(), top.winfo_y()
+            if prop == "left":
+                x = theme.s(int(value))
+            else:
+                y = theme.s(int(value))
+            top.geometry(f"+{x}+{y}")
+        except (tk.TclError, TypeError, ValueError):
+            pass
+    elif prop == "enabled":
+        # ``-disabled`` exists on Windows but is not portable.  A grab models
+        # disabled input consistently enough for the rare form-level action.
+        try:
+            if value:
+                if top.grab_current() is top:
+                    top.grab_release()
+            else:
+                top.grab_set()
+        except tk.TclError:
+            pass
+    else:
+        log(f"set_prop: unsupported form prop {prop!r}")

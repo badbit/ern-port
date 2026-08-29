@@ -28,6 +28,7 @@ import re
 import shutil
 import struct
 import sys
+import tempfile
 import unicodedata
 
 
@@ -371,7 +372,10 @@ def image_payload_to_png(payload, kind, out_path):
 
 BEGIN_RE = re.compile(r"^\s*Begin\s+([A-Za-z0-9_.]+)\s+([A-Za-z0-9_]+)")
 BEGINPROP_RE = re.compile(r"^\s*BeginProperty\s+([A-Za-z0-9_]+)")
-PROP_RE = re.compile(r"^\s*([A-Za-z0-9_]+)\s*=\s*(.*)$")
+# OCX controls such as SSTab use indexed/dotted property names, e.g.
+# ``Tab(1).Control(0)``.  Preserve those names so the renderer can reconstruct
+# the container instead of flattening or losing its children.
+PROP_RE = re.compile(r"^\s*([A-Za-z0-9_().]+)\s*=\s*(.*)$")
 ATTR_RE = re.compile(r"^\s*Attribute\s+")
 
 
@@ -524,6 +528,74 @@ class IssueExtractor:
         # frx_realname (lower) -> lista ordenada de offsets referenciados,
         # para calcular el limite de cada record.
         self._frx_offsets = {}
+
+    def _set_output_dir(self, path):
+        """Point all generated output at *path*.
+
+        Extraction is staged outside the live ``data/<issue>`` directory so a
+        parse/conversion failure cannot leave a half-written issue behind.
+        """
+        self.out = path
+        self.assets = os.path.join(path, "assets")
+        self.textdir = os.path.join(path, "text")
+
+    @staticmethod
+    def _carry_postprocessed_assets(live_out, stage):
+        """Carry rasterized assets that the base extractor cannot recreate.
+
+        EMF/WMF pictures are produced by ``convert_emf.py`` after extraction.
+        If the live manifest already has such a PNG, retain both the file and
+        its manifest reference instead of regressing it to ``picture: null``.
+        """
+        old_path = os.path.join(live_out, "manifest.json")
+        new_path = os.path.join(stage, "manifest.json")
+        if not os.path.isfile(old_path) or not os.path.isfile(new_path):
+            return
+        try:
+            with open(old_path, "r", encoding="utf-8") as fh:
+                old_manifest = json.load(fh)
+            with open(new_path, "r", encoding="utf-8") as fh:
+                new_manifest = json.load(fh)
+        except (OSError, json.JSONDecodeError):
+            return
+
+        def carry_ref(old, new, prop):
+            rel = old.get(prop)
+            if new.get(prop) or not rel:
+                return
+            src = os.path.join(live_out, rel)
+            dest = os.path.join(stage, rel)
+            if not os.path.isfile(src):
+                return
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            shutil.copy2(src, dest)
+            new[prop] = rel
+
+        def carry_controls(old_controls, new_controls):
+            old_by_key = {
+                (c.get("name"), c.get("index"), c.get("type")): c
+                for c in old_controls or []
+            }
+            for new_ctrl in new_controls or []:
+                key = (new_ctrl.get("name"), new_ctrl.get("index"),
+                       new_ctrl.get("type"))
+                old_ctrl = old_by_key.get(key)
+                if old_ctrl is None:
+                    continue
+                carry_ref(old_ctrl, new_ctrl, "picture")
+                carry_controls(old_ctrl.get("children"), new_ctrl.get("children"))
+
+        old_forms = old_manifest.get("forms") or {}
+        for name, new_form in (new_manifest.get("forms") or {}).items():
+            old_form = old_forms.get(name)
+            if old_form is None:
+                continue
+            carry_ref(old_form, new_form, "picture")
+            carry_ref(old_form, new_form, "icon")
+            carry_controls(old_form.get("controls"), new_form.get("controls"))
+
+        with open(new_path, "w", encoding="utf-8") as fh:
+            json.dump(new_manifest, fh, ensure_ascii=False, indent=1)
 
     def _frx_end(self, frx_ref, off, data_len):
         """Limite del record: siguiente offset referenciado, o EOF."""
@@ -903,6 +975,48 @@ class IssueExtractor:
 
     # -- run ----------------------------------------------------------------
     def run(self):
+        """Extract into staging, then replace live data with rollback support.
+
+        ``behavior.json`` is authored independently from the VB extractor.  It
+        must survive regeneration byte-for-byte; older versions deleted it when
+        they removed the whole issue directory.
+        """
+        live_out = self.out
+        behavior_path = os.path.join(live_out, "behavior.json")
+        preserved_behavior = None
+        if os.path.isfile(behavior_path):
+            with open(behavior_path, "rb") as fh:
+                preserved_behavior = fh.read()
+
+        os.makedirs(DATA_ROOT, exist_ok=True)
+        stage = tempfile.mkdtemp(prefix=f".{self.issue}-", dir=DATA_ROOT)
+        backup = stage + ".previous"
+        self._set_output_dir(stage)
+        try:
+            stats = self._run_into_output()
+            self._carry_postprocessed_assets(live_out, stage)
+            if preserved_behavior is not None:
+                with open(os.path.join(stage, "behavior.json"), "wb") as fh:
+                    fh.write(preserved_behavior)
+
+            had_live = os.path.lexists(live_out)
+            if had_live:
+                os.replace(live_out, backup)
+            try:
+                os.replace(stage, live_out)
+            except Exception:
+                if had_live and os.path.lexists(backup):
+                    os.replace(backup, live_out)
+                raise
+            if had_live and os.path.isdir(backup):
+                shutil.rmtree(backup)
+            return stats
+        finally:
+            self._set_output_dir(live_out)
+            if os.path.isdir(stage):
+                shutil.rmtree(stage)
+
+    def _run_into_output(self):
         # limpieza idempotente
         if os.path.isdir(self.out):
             shutil.rmtree(self.out)
@@ -1006,7 +1120,7 @@ class IssueExtractor:
 
         with open(os.path.join(self.out, "manifest.json"), "w",
                   encoding="utf-8") as fh:
-            json.dump(manifest, fh, ensure_ascii=False, indent=2)
+            json.dump(manifest, fh, ensure_ascii=False, indent=1)
 
         return self.stats
 
@@ -1018,7 +1132,9 @@ class IssueExtractor:
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Extractor VB -> data/ (Fase 1 ERN)")
     ap.add_argument("--issue", help="numero concreto, p.ej. ERNSC1-1")
-    ap.add_argument("--all", action="store_true", help="procesa los 10 numeros")
+    ap.add_argument(
+        "--all", action="store_true",
+        help="procesa los 10 números con fuente VB (ERNSC2-1 usa extract_exe.py)")
     args = ap.parse_args(argv)
 
     if args.issue:
@@ -1031,12 +1147,14 @@ def main(argv=None):
 
     os.makedirs(DATA_ROOT, exist_ok=True)
     grand_unresolved = 0
+    grand_missing = 0
     print("%-10s %6s %8s %6s %6s %6s %s" %
           ("ISSUE", "forms", "controls", "menus", "texts", "imgs", "notas"))
     for issue in targets:
         ex = IssueExtractor(issue)
         st = ex.run()
         grand_unresolved += st["frx_unresolved"]
+        grand_missing += len(st["missing_forms"])
         notes = []
         if st["missing_forms"]:
             notes.append("forms ausentes=%d" % len(st["missing_forms"]))
@@ -1050,7 +1168,13 @@ def main(argv=None):
 
     if grand_unresolved:
         print("\nADVERTENCIA: %d referencias FRX sin resolver" % grand_unresolved)
-    return 0
+    if grand_missing:
+        print("\nADVERTENCIA: %d formularios de proyecto ausentes" % grand_missing)
+    # A few original .vbp files reference source forms that are absent from
+    # the preserved archive.  Report those as provenance warnings, but only
+    # fail the extraction when a form that *is* present contains an FRX
+    # reference we could not decode.
+    return 1 if grand_unresolved else 0
 
 
 if __name__ == "__main__":

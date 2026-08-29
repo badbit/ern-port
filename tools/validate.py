@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Fase 4 — Validador cruzado de manifests, behaviors y assets.
-Comprueba 10 números (ERNSC1-1..ERNSC1-6, ERNSC2-2..ERNSC2-5) contra:
+Comprueba 11 números (ERNSC1-1..ERNSC1-6, ERNSC2-1..ERNSC2-5) contra:
   (a) Forms en manifest vs Form= en .vbp
   (b) Archivos referenciados (text, picture, icon) existen
   (c) PNGs en assets/ abren con PIL
@@ -61,6 +61,7 @@ class Validator:
             "behavior_ok": True,
             "events_valid": True,
             "show_forms_valid": True,
+            "runtime_valid": True,
             "subs_match": True,
             "errors": []
         }
@@ -113,6 +114,7 @@ class Validator:
 
         # 5. (c) Validar PNGs en assets/ abren con PIL
         result["png_open_ok"] = self._check_pngs_valid(issue)
+        result["assets_ok"] = result["png_open_ok"]
 
         # 6. Leer behavior.json
         behavior = self._read_behavior(issue)
@@ -129,6 +131,8 @@ class Validator:
             # (e) Validar show_form apuntan a forms válidos
             show_forms_ok = self._check_show_form_valid(issue, manifest, behavior)
             result["show_forms_valid"] = show_forms_ok
+            result["runtime_valid"] = self._check_runtime_contract(
+                issue, manifest, behavior)
             # (f) Validar nº de subs vs eventos mapeados
             subs_match = self._check_subs_count(issue, manifest, behavior)
             result["subs_match"] = subs_match
@@ -323,8 +327,10 @@ class Validator:
     def _check_show_form_valid(self, issue: str, manifest: Dict, behavior: Dict):
         """(e) Valida que show_form ops apunten a forms válidos."""
         valid_forms = set(manifest.get("forms", {}).keys())
+        all_ok = True
 
         def check_ops(ops):
+            nonlocal all_ok
             if not isinstance(ops, list):
                 return
             for op in ops:
@@ -333,6 +339,7 @@ class Validator:
                 if op.get("op") == "show_form":
                     form = op.get("form")
                     if form and form not in valid_forms:
+                        all_ok = False
                         self.add_discrepancy(
                             issue, ".",
                             f"show_form apunta a form inexistente: {form}"
@@ -340,11 +347,137 @@ class Validator:
                 # ops anidados (e.g., en sequence)
                 if "ops" in op:
                     check_ops(op["ops"])
+                check_ops(op.get("then"))
+                check_ops(op.get("else"))
 
         for form_name, form_behavior in behavior.get("forms", {}).items():
             check_ops(form_behavior.get("on_load", []))
             for event_key, ops in form_behavior.get("events", {}).items():
                 check_ops(ops)
+        return all_ok
+
+    def _check_runtime_contract(self, issue: str, manifest: Dict,
+                                behavior: Dict) -> bool:
+        """Validate that declared events/actions can actually reach the engine.
+
+        Structural event counting alone previously passed handlers such as
+        DblClick or Frame.Click even when no Tk binding existed, and accepted
+        misspelled action targets.  Keep ``unsupported`` explicit and legal,
+        but reject declarations the current runtime claims to implement and
+        cannot resolve.
+        """
+        all_ok = True
+        forms = manifest.get("forms") or {}
+        allowed_ops = {
+            "show_form", "close", "quit", "save_text", "set_prop",
+            "msgbox", "clock", "move_by", "open_url", "beep",
+            "toggle_visible", "sequence", "if_text", "gradient",
+            "unsupported",
+        }
+        supported_events = {
+            "Click", "DblClick", "MouseMove", "KeyPress", "Change",
+            "Resize", "Timer",
+        }
+
+        control_maps = {}
+        menu_maps = {}
+        for form_name, form in forms.items():
+            controls = {}
+            menus = set()
+
+            def collect_controls(items):
+                for ctrl in items or []:
+                    controls[ctrl.get("name")] = ctrl.get("type")
+                    collect_controls(ctrl.get("children"))
+
+            def collect_menus(items):
+                for item in items or []:
+                    menus.add(item.get("name"))
+                    collect_menus(item.get("children"))
+
+            collect_controls(form.get("controls"))
+            collect_menus(form.get("menu"))
+            control_maps[form_name] = controls
+            menu_maps[form_name] = menus
+
+        def target_exists(current_form, target):
+            if not target:
+                return False
+            if "." in target:
+                form_name, control_name = target.split(".", 1)
+                return control_name in control_maps.get(form_name, {})
+            return (target in forms or
+                    target in control_maps.get(current_form, {}))
+
+        def check_ops(form_name, location, ops):
+            nonlocal all_ok
+            for op in ops or []:
+                if not isinstance(op, dict):
+                    all_ok = False
+                    self.add_discrepancy(issue, form_name,
+                                         f"Acción no es objeto en {location}: {op!r}")
+                    continue
+                kind = op.get("op")
+                if kind not in allowed_ops:
+                    all_ok = False
+                    self.add_discrepancy(
+                        issue, form_name,
+                        f"Operación desconocida {kind!r} en {location}")
+                if kind in {"set_prop", "clock", "move_by",
+                            "toggle_visible", "if_text"}:
+                    target = op.get("target")
+                    if not target_exists(form_name, target):
+                        all_ok = False
+                        self.add_discrepancy(
+                            issue, form_name,
+                            f"Target inexistente {target!r} en {location}")
+                if kind == "save_text":
+                    source = op.get("source")
+                    if source not in control_maps.get(form_name, {}):
+                        all_ok = False
+                        self.add_discrepancy(
+                            issue, form_name,
+                            f"Source inexistente {source!r} en {location}")
+                check_ops(form_name, location, op.get("ops"))
+                check_ops(form_name, location, op.get("then"))
+                check_ops(form_name, location, op.get("else"))
+
+        for form_name, form_behavior in (behavior.get("forms") or {}).items():
+            if form_name not in forms:
+                all_ok = False
+                self.add_discrepancy(
+                    issue, form_name, "behavior referencia un form inexistente")
+                continue
+            check_ops(form_name, "on_load", form_behavior.get("on_load"))
+            controls = control_maps[form_name]
+            menus = menu_maps[form_name]
+            for event_key, ops in (form_behavior.get("events") or {}).items():
+                parts = event_key.rsplit(".", 1)
+                if len(parts) != 2:
+                    continue
+                owner, event_name = parts
+                owner_exists = owner == "Form" or owner in controls or owner in menus
+                if not owner_exists:
+                    # Already reported as inherited/orphan code by
+                    # _check_events_valid; the engine cannot fire it.
+                    continue
+                if event_name not in supported_events:
+                    all_ok = False
+                    self.add_discrepancy(
+                        issue, form_name,
+                        f"Evento sin adaptador Tk: {event_key}")
+                if event_name == "Timer" and controls.get(owner) != "Timer":
+                    all_ok = False
+                    self.add_discrepancy(
+                        issue, form_name,
+                        f"Evento Timer pertenece a {controls.get(owner)!r}: {event_key}")
+                if event_name == "Resize" and owner != "Form":
+                    all_ok = False
+                    self.add_discrepancy(
+                        issue, form_name,
+                        f"Resize sólo se soporta en Form: {event_key}")
+                check_ops(form_name, event_key, ops)
+        return all_ok
 
     def _check_subs_count(self, issue: str, manifest: Dict, behavior: Dict) -> bool:
         """(f) Valida que nº de Private Sub NO vacíos == eventos mapeados."""
@@ -404,7 +537,10 @@ class Validator:
             forms_ok = "✓" if result["forms_match"] else "✗"
             assets_ok = "✓" if result["assets_ok"] else "✗"
             texts_ok = "✓" if result["text_files_ok"] else "✗"
-            events_ok = "✓" if result["behavior_ok"] else "✗"
+            events_ok = "✓" if all((result["behavior_ok"],
+                                      result["events_valid"],
+                                      result["show_forms_valid"],
+                                      result["runtime_valid"])) else "✗"
             subs_ok = "✓" if result["subs_match"] else "✗"
 
             status = "OK" if all([
@@ -412,6 +548,9 @@ class Validator:
                 result["assets_ok"],
                 result["text_files_ok"],
                 result["behavior_ok"],
+                result["events_valid"],
+                result["show_forms_valid"],
+                result["runtime_valid"],
                 result["subs_match"]
             ]) else "FAIL"
 
@@ -455,7 +594,7 @@ class Validator:
 def main():
     validator = Validator()
 
-    # Validar los 10 números
+    # Validar los 11 números
     for issue in ISSUES:
         result = validator.validate_issue(issue)
         validator.results[issue] = result

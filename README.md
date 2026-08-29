@@ -8,10 +8,10 @@ Radiactivo News*) fue una e-zine hacker mexicana publicada entre **1998 y
 2000**. Se distribuía como un ejecutable autocontenido hecho en **Visual
 Basic 4 / Visual Basic 6**: una pequeña aplicación de escritorio, con su
 propio look Win95, menús, botones y ventanas, en lugar de un simple
-documento de texto. Se publicaron 10 números (Año I, números 1 a 6, y Año
-II, números 2 a 5).
+documento de texto. Se publicaron 11 números (Año I, números 1 a 6, y Año
+II, números 1 a 5).
 
-Este repositorio es un **port funcional a Python 3 / Tkinter** de esos 10
+Este repositorio es un **port funcional a Python 3 / Tkinter** de esos 11
 números, hecho en 2026 como trabajo de **preservación histórica**: el
 objetivo no es "modernizar" la revista ni reinterpretarla, sino conseguir
 que vuelva a arrancar, tal cual era, en un sistema operativo actual —sin
@@ -63,6 +63,14 @@ Después, desde la raíz del repositorio:
 ```bash
 python3 -m pip install --user -r requirements.txt
 python3 -m ernreader
+```
+
+También se puede instalar como aplicación. El paquete incluye la colección
+completa, así que el comando funciona desde cualquier directorio:
+
+```bash
+python3 -m pip install .
+ernreader
 ```
 
 O, más cómodo, usando el script de arranque incluido (detecta Python,
@@ -127,7 +135,7 @@ abajo).
 
 El lanzador (la ventana de "elige un número") tiene dos ayudas que no
 existían en el original de 1998-2000, pensadas para navegar más rápido por
-los 10 números sin cambiar nada de su contenido:
+los 11 números sin cambiar nada de su contenido:
 
 - **Buscar…** (botón junto a "Salir", o `Ctrl+F`): abre una ventana de
   búsqueda de texto completo sobre los artículos de todos los números.
@@ -146,13 +154,14 @@ los 10 números sin cambiar nada de su contenido:
 
 ```
 ern/
-├── ERNSC1-1 … ERNSC2-5/   # Fuente VB original (solo lectura, no se toca)
+├── ERNSC1-1 … ERNSC2-5/   # Material original (VB; ERNSC2-1 conserva el EXE)
 ├── docs/PORTING.md        # Arquitectura completa del pipeline de port
 ├── tools/                 # Extracción y validación (no se ejecutan al leer la revista)
 │   ├── extract_vb.py      #   .vbp/.frm/.frx  ->  data/<ISSUE>/manifest.json + assets/ + text/
+│   ├── extract_exe.py     #   reconstruye los textos de ERNSC2-1 desde el EXE
 │   ├── convert_emf.py     #   post-proceso: rasteriza fondos EMF/WMF que Pillow no soporta
 │   └── validate.py        #   comprueba consistencia de todo lo extraído
-├── data/                  # Los 10 números ya extraídos (esto es lo que lee ernreader)
+├── data/                  # Los 11 números ya extraídos (esto es lo que lee ernreader)
 │   └── <ISSUE>/
 │       ├── manifest.json  #   formularios, controles, menús y código VB por número
 │       ├── behavior.json  #   eventos VB traducidos a acciones declarativas
@@ -160,7 +169,7 @@ ern/
 │       └── text/          #   artículos largos y arte ASCII, en UTF-8
 ├── ernreader/             # El lector en sí (Python 3 / Tkinter)
 │   ├── __main__.py        #   `python -m ernreader` -> abre el lanzador
-│   ├── launcher.py        #   ventana de colección: elige uno de los 10 números
+│   ├── launcher.py        #   ventana de colección: elige uno de los 11 números
 │   ├── engine.py          #   renderiza formularios Win95 desde manifest.json
 │   ├── actions.py         #   intérprete de behavior.json (los "easter eggs")
 │   └── theme.py           #   colores de sistema Win95, mapeo de fuentes, estilos
@@ -182,29 +191,35 @@ Para el detalle técnico completo del formato de `manifest.json`,
 
 ## Regenerar los datos desde el fuente
 
-Los 10 números ya vienen extraídos en `data/`, pero si tocas el extractor
+Los 11 números ya vienen extraídos en `data/`, pero si tocas el extractor
 o quieres reproducir el proceso desde cero:
 
 ```bash
-# 1. Extraer todos los números (.vbp/.frm/.frx -> data/<ISSUE>/)
+# 1. Extraer los 10 números que conservan proyecto VB
 python3 tools/extract_vb.py --all
 
 # (o un solo número, para iterar más rápido)
 python3 tools/extract_vb.py --issue ERNSC1-1
 
-# 2. Post-proceso: rasterizar los fondos en formato EMF/WMF que Pillow no
+# 2. Reconstruir los 17 artículos de Año II Nº1 desde el EXE preservado
+python3 tools/extract_exe.py
+
+# 3. Post-proceso: rasterizar los fondos en formato EMF/WMF que Pillow no
 #    sabe abrir directamente. Requiere LibreOffice instalado (usa su modo
 #    headless para la conversión); si no lo tienes, este paso se puede
 #    omitir y esos fondos concretos quedarán sin imagen.
 python3 tools/convert_emf.py
 ```
 
-El extractor es idempotente: se puede volver a correr sobre `data/` las
-veces que haga falta sin acumular basura.
+El extractor VB publica cada número mediante un directorio temporal: un
+fallo no deja una extracción parcial. Además conserva el `behavior.json` y
+los assets EMF/WMF ya postprocesados, por lo que es idempotente y se puede
+volver a ejecutar sin borrar la traducción manual de eventos.
 
 **Nota:** no existe fuente para el **Año II Nº1** — del autor solo se
-conserva el `.exe` compilado, no el proyecto VB. Por eso el lanzador
-muestra 10 números en vez de 11 (Año I: 1–6, Año II: 2–5).
+conserva el `.exe` compilado, no el proyecto VB. Su manifest se reconstruyó
+a partir del binario y `tools/extract_exe.py` extrae sus 17 artículos de
+forma determinista. El número sí está incluido en el lanzador.
 
 ## Validar y testear
 
@@ -212,11 +227,16 @@ muestra 10 números en vez de 11 (Año I: 1–6, Año II: 2–5).
 # Suite de pruebas del motor (mapeo de controles, intérprete de acciones,
 # ciclo de vida de ventanas, etc.)
 python3 tests/test_engine.py
+python3 tests/test_features.py
+python3 tests/test_interactive.py
 
 # Validación de consistencia de los datos extraídos: formularios, texto
 # y assets referenciados existen en disco, offsets .frx resueltos, eventos
 # de behavior.json apuntan a controles/formularios reales, etc.
 python3 tools/validate.py
+
+# Verificación reproducible del extractor del número sin fuentes VB
+python3 tools/extract_exe.py --dry-run
 ```
 
 `validate.py` termina con código de salida distinto de cero si encuentra
@@ -226,7 +246,7 @@ originales) no cuentan como fallo.
 
 ## Estado del port
 
-**Funciona:** los 10 números arrancan, el lanzador lista los números
+**Funciona:** los 11 números arrancan, el lanzador lista los números
 leyendo `version_comments` de cada `manifest.json`, se navega entre
 formularios, los textos largos y el arte ASCII se muestran íntegros, los
 menús y atajos de teclado están operativos, y el intérprete de
@@ -243,10 +263,15 @@ adjunto, y se loguea por stderr sin interrumpir la ejecución.
   original.
 - En los números **Año II Nº4 y Nº5**, algunas **ventanas de splash/intro**
   se solapan en vez de mostrarse en la secuencia exacta del original.
-- Los **controles OCX poco comunes** (por ejemplo `StatusBar` o
-  `ProgressBar` de terceros) no tienen equivalente directo en Tkinter; se
-  muestran como un **placeholder visible** (`[NombreDelTipo]`) en lugar de
-  fallar o desaparecer silenciosamente.
+- Los controles habituales y varios OCX (`SSTab`, `StatusBar`,
+  `ProgressBar`, `Slider` y barras de desplazamiento) tienen adaptación
+  funcional. Algunos controles muy específicos, como el reproductor
+  multimedia y OLE/Data, siguen mostrándose como un **placeholder visible**
+  (`[NombreDelTipo]`) en lugar de fallar o desaparecer silenciosamente.
+- El código VB que depende de APIs de Windows, cálculos dinámicos de pantalla
+  o inicialización de componentes externos continúa marcado como
+  `unsupported`: se conserva completo y se registra por stderr, sin detener
+  la lectura. Algunas listas alimentadas por ese código quedan vacías.
 - La **transparencia** de controles con `BackStyle=0` se **aproxima**
   heredando el color de fondo del contenedor padre, en vez de un
   compositing real; en la mayoría de los casos es indistinguible del

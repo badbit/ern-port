@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+          - os: windows-latest
+            python: "3.12"
+          - os: macos-latest
+            python: "3.13"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install .
+      - run: python -m compileall -q ernreader tools
+      - run: python tools/validate.py
+      - run: python tools/extract_exe.py --dry-run
+
+  gui:
+    name: Tk integration tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update && sudo apt-get install -y xauth xvfb
+      - run: python -m pip install .
+      - run: python -c "import tkinter"
+      - run: xvfb-run -a python tests/test_engine.py
+      - run: xvfb-run -a python tests/test_features.py
+      - run: xvfb-run -a python tests/test_interactive.py
+
+  package:
+    name: Installed wheel includes all issues
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install build
+      - run: python -m build --wheel
+      - run: python -m pip install dist/*.whl
+      - name: Discover bundled collection outside the checkout
+        run: |
+          cd /tmp
+          python -c "from ernreader.__main__ import default_data_dir; from ernreader.launcher import discover_issues; issues = discover_issues(default_data_dir()); assert len(issues) == 11, len(issues)"

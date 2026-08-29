@@ -1,15 +1,16 @@
 # Port de El Radiaktivo Newz — Arquitectura y contrato de datos
 
-Port de la e-zine ERN (VB4/VB6, 1998–2000) a **Python 3.10+ / Tkinter**, prioridad Linux > Windows > macOS. Una sola aplicación con lanzador para los 10 números, **fidelidad total** al original.
+Port de la e-zine ERN (VB4/VB6, 1998–2000) a **Python 3.10+ / Tkinter**, prioridad Linux > Windows > macOS. Una sola aplicación con lanzador para los 11 números, **fidelidad total** al original.
 
 ## Estructura del repositorio
 
 ```
 ern/
-├── ERNSC1-1 … ERNSC2-5/   # Fuente original VB (NO TOCAR, solo lectura)
+├── ERNSC1-1 … ERNSC2-5/   # Material original, solo lectura (VB; ERNSC2-1: EXE)
 ├── docs/PORTING.md         # Este documento (contrato entre fases)
 ├── tools/
-│   └── extract_vb.py       # Fase 1: extractor .vbp/.frm/.frx → data/
+│   ├── extract_vb.py       # Fase 1: extractor .vbp/.frm/.frx → data/
+│   └── extract_exe.py      # Textos de ERNSC2-1 desde el EXE preservado
 ├── data/
 │   └── <ISSUE>/            # p.ej. ERNSC1-1
 │       ├── manifest.json   # Formularios, controles, menús, código VB
@@ -30,14 +31,14 @@ Dependencias permitidas: **stdlib + Pillow** únicamente.
 
 ## Datos del fuente original
 
-- `ERNSC1-1`…`ERNSC2-2`: formato **VB4** (`VERSION 4.00`). `ERNSC2-3`…`ERNSC2-5`: **VB5/6** (`VERSION 5.00`). Los dos difieren en detalles del .frm (VB4 usa `BeginProperty Font {…}` con sintaxis ligeramente distinta, nombres `name` en minúscula, etc.) y en el formato de registros .frx.
+- Los proyectos conservados de `ERNSC1-1`…`ERNSC1-6` y `ERNSC2-2` usan **VB4** (`VERSION 4.00`). `ERNSC2-3`…`ERNSC2-5` usan **VB5/6** (`VERSION 5.00`). Los dos formatos difieren en detalles del .frm (VB4 usa `BeginProperty Font {…}` con sintaxis ligeramente distinta, nombres `name` en minúscula, etc.) y en los registros .frx. De `ERNSC2-1` solo se conserva el EXE compilado y archivos auxiliares.
 - Encoding de .vbp/.frm/.frx: **CP1252**. Todo el output (JSON, .txt) va en **UTF-8**. Los nombres de archivo en disco están en UTF-8 (`Aclaración.frm`) aunque el .vbp los referencie en CP1252 — resolver referencias de forma tolerante (normalizar/transcodificar al buscar el archivo).
 - Propiedades largas referencian el .frx: `Text = "anarquia.frx":030A` (offset hex). Ahí viven los textos de artículos (¡preservar el arte ASCII intacto!), iconos y fondos.
 - Unidades: **twips**. Conversión: `px = round(twips / 15)` (1440 twips/pulgada @ 96 dpi).
 
 ## Fase 1 — Extractor (`tools/extract_vb.py`)
 
-CLI: `python3 tools/extract_vb.py [--issue ERNSC1-1] [--all]` → escribe `data/<ISSUE>/…`. Debe ser **idempotente** y terminar con un resumen por número (formularios, controles, textos, imágenes extraídas, y CERO referencias .frx sin resolver).
+CLI: `python3 tools/extract_vb.py [--issue ERNSC1-1] [--all]` → escribe `data/<ISSUE>/…`. Debe ser **idempotente** y terminar con un resumen por número (formularios, controles, textos, imágenes extraídas, y CERO referencias .frx sin resolver). Cada extracción se construye en staging y se publica con reemplazo y rollback; al regenerar se conservan `behavior.json` y los assets postprocesados que no pueda reconstruir Pillow. `--all` procesa los 10 números con proyecto VB; ERNSC2-1 usa `tools/extract_exe.py` porque solo se conserva su ejecutable.
 
 ### manifest.json
 
@@ -74,7 +75,7 @@ CLI: `python3 tools/extract_vb.py [--issue ERNSC1-1] [--all]` → escribe `data/
 }
 ```
 
-- `startup_form`: de `Startup="…"` en el .vbp; si falta, `IconForm`; si falta, el primer `Form=`. OJO: en VB5 el valor de Startup lleva comillas; en VB4 puede no llevarlas. Si `Startup` apunta al *nombre interno* del form (Attribute VB_Name) y no al archivo, resolver por nombre interno.
+- `startup_form`: de `Startup="…"` en el .vbp; si falta, el primer `Form=`. `IconForm` identifica el icono del ejecutable, no el formulario de arranque. OJO: en VB5 el valor de Startup lleva comillas; en VB4 puede no llevarlas. Si `Startup` apunta al *nombre interno* del form (Attribute VB_Name) y no al archivo, resolver por nombre interno.
 - Claves de `forms`: el **nombre interno** (`Attribute VB_Name`), no el nombre de archivo.
 
 ### Objeto control
@@ -128,15 +129,15 @@ Todo lo que sigue tras la última línea `Attribute …` del .frm es código de 
 
 ## Fase 2 — Motor Tkinter (`ernreader/`)
 
-- `python -m ernreader` abre el **lanzador**: ventana estilo Win95 (fondo `#C0C0C0`, botones raised, tipografía de 8pt) listando los 10 números con título y fecha (de `version_comments`). Al elegir uno se abre su `startup_form`.
+- `python -m ernreader` abre el **lanzador**: ventana estilo Win95 (fondo `#C0C0C0`, botones raised, tipografía de 8pt) listando los 11 números con título y fecha (de `version_comments`). Al elegir uno se abre su `startup_form`.
 - Cada formulario VB → `tk.Toplevel` con `place()` en píxeles según el manifest (client_w/client_h exactos, `resizable` según border_style: 1=Fixed → no redimensionable, 2=Sizable → sí).
 - **Forms maximizados** (`raw.WindowState == "2"`): en el original arrancaban a pantalla completa (640×480 de la época) y su layout desborda el client_w/client_h guardado. El motor agranda el cliente al bounding box de los controles visibles (excluyendo Timers), con tope al tamaño de la pantalla actual.
 - **TextBox multiline**: el `tk.Text` va empaquetado dentro de un Frame contenedor *colocado* con `place()`; toda operación de geometría/visibilidad (autofill de lectores, `set_prop visible/left/top`, `move_by`) debe actuar sobre ese contenedor (`meta["_outer"]`), no sobre el Text interno.
-- Mapeo de controles: CommandButton→`tk.Button`; Label→`tk.Label` (anchor según alignment, `wraplength` si word_wrap); TextBox multiline→`tk.Text` (readonly si locked, scrollbars según `scrollbars`: 1=H,2=V,3=ambos) y single-line→`tk.Entry`; Image/PictureBox→`tk.Label` con imagen (PIL.ImageTk; PictureBox puede ser contenedor→`tk.Frame`); Frame→`tk.LabelFrame`; Timer→`widget.after(interval)`; CheckBox/OptionButton→tk equivalentes con estilo clásico; Line/Shape→`tk.Canvas` a pantalla completa del form por debajo de los widgets, o canvas individual.
+- Mapeo de controles: CommandButton→`tk.Button`; Label→`tk.Label` (anchor según alignment, `wraplength` si word_wrap); TextBox multiline→`tk.Text` (readonly si locked, scrollbars según `scrollbars`: 1=H,2=V,3=ambos) y single-line→`tk.Entry`; Image/PictureBox→`tk.Label` con imagen (PIL.ImageTk; PictureBox puede ser contenedor→`tk.Frame`); Frame→`tk.LabelFrame`; Timer→`widget.after(interval)`; CheckBox/OptionButton→tk equivalentes con estado compartido por contenedor; ComboBox→`ttk.Combobox`; SSTab→`ttk.Notebook`; Slider/barras→`tk.Scale`; ProgressBar→`ttk.Progressbar`; StatusBar→`tk.Label`; Line/Shape→canvas.
 - Fondos de formulario (`picture`): label de fondo a tamaño completo, o canvas. Los controles `BackStyle=0` (transparente) sobre fondo: aproximar poniendo el mismo color de fondo del form; documentar la limitación.
 - Fuentes: mapa en `theme.py` — "MS Sans Serif"→("Liberation Sans" o "DejaVu Sans", tamaño equivalente), "Courier New"→("Courier New" si existe, si no "Liberation Mono"/"DejaVu Sans Mono"), "FixedSys"/"Terminal"→mono, "Times New Roman"→serif. Tamaños VB son en puntos: usar tal cual (negativo en Tk = píxeles; usar positivo=puntos).
 - Menús VB → `tk.Menu` del Toplevel; shortcuts `^E` → `Control-e` bind + accelerator visible; caption `-` → separador; `&X` → underline en la letra X.
-- El motor lee `behavior.json` y conecta eventos vía `actions.py`. Si un evento no tiene entrada → no-op silencioso con log en stderr.
+- El motor lee `behavior.json` y conecta `Click`, `DblClick`, `MouseMove`, `KeyPress`, `Change` y los eventos de formulario a Tk mediante `actions.py`. Si un evento no tiene entrada no hace nada; las acciones explícitamente `unsupported` conservan el VB crudo y se registran por stderr.
 - Cerrar la última ventana de un número vuelve al lanzador. `quit` (End de VB) cierra el número, no la app entera.
 
 ## Fase 3 — behavior.json
@@ -178,4 +179,4 @@ Regla de oro: **ante la duda, `unsupported` con el código crudo** — nunca inv
 
 ## Fase 4 — Validación
 
-Script `tools/validate.py`: por cada número comprueba (a) nº de forms en manifest == nº de `Form=` del .vbp resolubles, (b) todo `text_file`/`picture`/`icon` referenciado existe en disco, (c) cero offsets .frx sin extraer, (d) todo evento `<ctrl>.Click` de behavior.json referencia un control existente, (e) todo `show_form` apunta a un form existente, (f) recuento de `Private Sub` en `code` vs eventos mapeados+unsupported. Salida: tabla y exit code ≠0 si algo falla.
+Script `tools/validate.py`: por cada número comprueba (a) nº de forms en manifest == nº de `Form=` del .vbp resolubles, (b) todo `text_file`/`picture`/`icon` referenciado existe en disco y las imágenes abren, (c) cero offsets .frx sin extraer, (d) eventos, targets y sources de behavior.json apuntan a controles/formularios reales, (e) `show_form` es válido también dentro de ramas anidadas, (f) todos los ops y eventos pertenecen al contrato ejecutable, y (g) recuento de `Private Sub` vs eventos mapeados+unsupported. Salida: tabla y exit code ≠0 si algo falla.

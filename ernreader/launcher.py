@@ -211,17 +211,19 @@ class Launcher:
         inner = tk.Frame(row, bg=theme.HIGHLIGHT)
         inner.pack(fill="x", padx=6, pady=4)
 
-        tk.Label(inner, text="Continuar donde te quedaste:",
-                 font=theme.ui_font(8), bg=theme.HIGHLIGHT,
-                 fg="#D0D0FF", anchor="w").pack(anchor="w", fill="x")
-        tk.Label(inner, text=issue["label"],
-                 font=theme.ui_font(10, bold=True), bg=theme.HIGHLIGHT,
-                 fg="#FFFFFF", anchor="w").pack(anchor="w", fill="x")
+        prompt = tk.Label(inner, text="Continuar donde te quedaste:",
+                          font=theme.ui_font(8), bg=theme.HIGHLIGHT,
+                          fg="#D0D0FF", anchor="w")
+        prompt.pack(anchor="w", fill="x")
+        issue_label_widget = tk.Label(
+            inner, text=issue["label"], font=theme.ui_font(10, bold=True),
+            bg=theme.HIGHLIGHT, fg="#FFFFFF", anchor="w")
+        issue_label_widget.pack(anchor="w", fill="x")
 
         sep = tk.Frame(self._list_frame, bg="#D8D8D8", height=1)
         sep.pack(fill="x")
 
-        widgets = [row, inner]
+        widgets = [row, inner, prompt, issue_label_widget]
 
         def on_click(_=None):
             self._continue_last_session()
@@ -363,13 +365,14 @@ class Launcher:
         self.root.withdraw()
         self._current_issue_id = issue["id"]
         self._last_open_forms = []
-        self.session = IssueSession(self.root, issue["dir"], issue["manifest"],
-                                    on_closed=self._issue_closed)
-        self._wrap_session_tracking(self.session)
-        self.session.start()
+        session = IssueSession(self.root, issue["dir"], issue["manifest"],
+                               on_closed=self._issue_closed,
+                               on_forms_changed=self._forms_changed)
+        self.session = session
+        session.start()
         # If the issue could not open a single form, come straight back.
-        if not self.session.open_forms:
-            self._issue_closed(self.session)
+        if self.session is session and not session.open_forms:
+            self._issue_closed(session)
 
     def open_issue_form(self, issue_id, form_name):
         """Like :meth:`open_issue` but shows one specific form directly
@@ -382,34 +385,34 @@ class Launcher:
         if self.session is not None:
             if self._current_issue_id == issue_id:
                 self.session.show_form(form_name)
-            else:
-                log("open_issue_form: another issue is already open; ignoring")
-            return
+                return
+            # A collection-wide search result is authoritative: close the
+            # current issue and continue into the selected one.
+            self.session.quit_issue()
+            if self.session is not None:
+                log("open_issue_form: could not close the current issue")
+                return
         self.root.withdraw()
         self._current_issue_id = issue_id
         self._last_open_forms = []
-        self.session = IssueSession(self.root, issue["dir"], issue["manifest"],
-                                    on_closed=self._issue_closed)
-        self._wrap_session_tracking(self.session)
-        self.session.show_form(form_name)
-        if not self.session.open_forms:
-            self._issue_closed(self.session)
+        session = IssueSession(self.root, issue["dir"], issue["manifest"],
+                               on_closed=self._issue_closed,
+                               on_forms_changed=self._forms_changed)
+        self.session = session
+        session.show_form(form_name)
+        if self.session is session and not session.open_forms:
+            self._issue_closed(session)
 
-    def _wrap_session_tracking(self, session):
-        """Keep ``self._last_open_forms`` (and the persisted state) in sync
-        with whatever forms get shown during the session, without touching
-        engine.py: wrap the instance's own ``show_form`` bound method."""
-        original_show_form = session.show_form
-
-        def tracked_show_form(name, modal=False):
-            result = original_show_form(name, modal=modal)
-            self._last_open_forms = list(session.open_forms.keys())
-            self._save_state()
-            return result
-
-        session.show_form = tracked_show_form
+    def _forms_changed(self, session):
+        """Persist both openings and closings reported by ``IssueSession``."""
+        if session is not self.session:
+            return
+        self._last_open_forms = list(session.open_forms.keys())
+        self._save_state()
 
     def _issue_closed(self, session):
+        if self.session is not session:
+            return
         self.session = None
         self._save_state()
         try:

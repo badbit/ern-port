@@ -222,10 +222,10 @@ class SearchWindow:
         self.top.configure(bg=theme.FACE)
         self.top.geometry(f"{theme.s(440)}x{theme.s(360)}")
         self.top.minsize(theme.s(320), theme.s(240))
-        try:
-            self.top.transient(master)
-        except tk.TclError:
-            pass
+        # Deliberately not transient: the launcher root is withdrawn while an
+        # issue is being read, and transient children are withdrawn with it on
+        # all major window managers.  Search must remain available alongside
+        # article windows.
         self.top.protocol("WM_DELETE_WINDOW", self.close)
         self.top.bind("<Escape>", lambda e: self.close())
 

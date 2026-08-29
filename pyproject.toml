@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ernreader"
-version = "0.2.0"
+version = "0.3.0"
 description = "Lector Win95 de El Radiaktivo Newz: port a Python 3 / Tkinter de la e-zine hacker mexicana (1998-2000)"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -27,4 +27,11 @@ dependencies = [
 ernreader = "ernreader.__main__:main"
 
 [tool.setuptools]
-packages = ["ernreader"]
+packages = ["ernreader", "ernreader_data"]
+include-package-data = true
+
+[tool.setuptools.package-dir]
+ernreader_data = "data"
+
+[tool.setuptools.package-data]
+ernreader_data = ["**/*"]
