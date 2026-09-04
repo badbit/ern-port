@@ -15,7 +15,7 @@ import tkinter as tk
 from tkinter import ttk
 
 try:
-    from PIL import Image, ImageTk
+    from PIL import Image, ImageChops, ImageDraw, ImageTk
     _HAVE_PIL = True
 except Exception:  # pragma: no cover - Pillow is a declared dependency
     _HAVE_PIL = False
@@ -141,6 +141,7 @@ class FormWindow:
         self._images = []                        # keep PhotoImage refs alive
         self._timers = set()                     # pending after() ids only
         self._option_vars = {}                   # one radio variable per parent
+        self._action_state = {}                  # stateful translated VB effects
         self._behavior = session.behavior_for(name)
         self._events = self._behavior.get("events", {}) or {}
         self.ctx = ActionContext(session, self, session.root)
@@ -174,15 +175,19 @@ class FormWindow:
                 # control's w/h). Resize to that design size with the default
                 # resampler first so SCALE=1 stays byte-identical to before...
                 img = img.resize((int(size[0]), int(size[1])))
-            # ...then scale to real pixels with NEAREST to keep pixel art crisp
-            # (2x2 blocks, no smoothing). Identity when SCALE == 1.
-            img = self._scale_img(img)
-            photo = ImageTk.PhotoImage(img)
-            self._images.append(photo)
-            return photo
+            return self._photo_from_image(img)
         except Exception as exc:
             log(f"could not convert image {rel}: {exc}")
             return None
+
+    def _photo_from_image(self, img):
+        """Create and retain a Tk image from an already prepared PIL image."""
+        # Scale to real pixels with NEAREST to keep the deliberately pixelated
+        # artwork crisp (2x2 blocks, no smoothing). Identity when SCALE == 1.
+        img = self._scale_img(img)
+        photo = ImageTk.PhotoImage(img)
+        self._images.append(photo)
+        return photo
 
     @staticmethod
     def _scale_img(img):
@@ -248,23 +253,30 @@ class FormWindow:
         self.base_canvas = tk.Canvas(self.top, width=cw, height=ch,
                                      highlightthickness=0, bd=0, bg=back_color)
         self.base_canvas.place(x=0, y=0, relwidth=1, relheight=1)
-        pic = self._photo(f.get("picture"))
+        # VB renders a Form.Picture using the metafile's logical extent, not
+        # the raster dimensions chosen by LibreOffice when it was converted
+        # to PNG. Prepare that legacy background before handing it to Tk and
+        # recover any transparent area flattened by the conversion.
+        pic_pil = self._asset(f.get("picture")) if f.get("picture") else None
+        if pic_pil is not None:
+            pic_pil = _prepare_form_picture(pic_pil, f, w, h)
+        pic = self._photo_from_image(pic_pil) if pic_pil is not None else None
         if pic is not None:
             self.base_canvas.create_image(0, 0, anchor="nw", image=pic)
         # keep a PIL copy of the background clipped to the client area, so
         # transparent (BackStyle=0) controls can sample the pixels behind them
         self._bg_pil = None
-        if _HAVE_PIL and f.get("picture"):
-            src = self._asset(f.get("picture"))
-            if src is not None:
-                try:
-                    # paste over back_color: the client may be larger than the
-                    # picture (maximized forms), and VB fills the rest with it
-                    base = Image.new("RGB", (w, h), back_color)
-                    base.paste(src.convert("RGB"), (0, 0))
-                    self._bg_pil = base
-                except Exception:
-                    self._bg_pil = None
+        if _HAVE_PIL and pic_pil is not None:
+            try:
+                # Compose exactly what the canvas shows in DESIGN pixels.  It
+                # is used to approximate transparent VB Labels without losing
+                # the cover color behind an RGBA metafile.
+                base = Image.new("RGBA", (w, h), back_color)
+                overlay = pic_pil.convert("RGBA")
+                base.alpha_composite(overlay, (0, 0))
+                self._bg_pil = base.convert("RGB")
+            except Exception:
+                self._bg_pil = None
 
         # controls (z-order = order in list)
         self._render_controls(self.top, f.get("controls", []), self.base_canvas)
@@ -321,11 +333,22 @@ class FormWindow:
 
     # -- control rendering ---------------------------------------------------
     def _render_controls(self, parent, controls, canvas):
-        for ctrl in controls or []:
+        # VB writes controls from front to back in .frm files, whereas Tk's
+        # most recently created sibling is the frontmost one. Build in reverse
+        # so overlapping pictures/buttons preserve the original Z-order.
+        for ctrl in reversed(controls or []):
             try:
                 self._build_control(parent, ctrl, canvas)
             except Exception as exc:
                 log(f"failed to build control {ctrl.get('name')!r}: {exc}")
+        # VB transparent labels remain above Shape/Line controls regardless
+        # of declaration order. They share the canvas, so restore that z-order
+        # after the full control collection has been drawn.
+        if canvas is not None:
+            try:
+                canvas.tag_raise("ern_transparent_label")
+            except tk.TclError:
+                pass
 
     def _build_control(self, parent, ctrl, canvas):
         ctype = ctrl.get("type")
@@ -479,6 +502,71 @@ def _flag(ctrl, key, default=True):
     return default if val is None else bool(val)
 
 
+def _prepare_form_picture(img, form, client_w, client_h):
+    """Return a Form.Picture at the logical size VB used on screen.
+
+    ``convert_emf.py`` rasterizes the legacy cover metafile at its 878x660
+    device extent. Its logical extent in the original forms is the client area
+    minus the one-pixel VB drawing margins. The grayscale conversions also
+    have an opaque white canvas even though the right-hand component of the
+    metafile was transparent; recover that component so Form.BackColor remains
+    visible, as it is in the Windows reference captures.
+
+    The size guard keeps ordinary bitmap form pictures byte-for-byte unchanged.
+    """
+    raw = form.get("raw") or {}
+    is_legacy_metafile = (
+        bool(raw.get("_picture_frx"))
+        and img.width >= max(int(client_w * 1.75), 1)
+        and img.height >= max(int(client_h * 1.75), 1)
+    )
+    if not is_legacy_metafile:
+        return img
+
+    rgba = img.convert("RGBA")
+    red, green, blue, source_alpha = rgba.split()
+    is_monochrome = (
+        ImageChops.difference(red, green).getbbox() is None
+        and ImageChops.difference(red, blue).getbbox() is None
+    )
+    if is_monochrome:
+        # GDI drew the monochrome metafile without antialiasing. LibreOffice's
+        # rasterizer introduces gray edge pixels, so restore the hard palette.
+        mono = rgba.convert("L").point(lambda value: 255 if value >= 128 else 0)
+        rgba = Image.merge("RGBA", (mono, mono, mono, source_alpha))
+
+        # LibreOffice flattened the transparent EMF canvas to white. The
+        # outside canvas is the white component connected to the right edge;
+        # the disk's white body is enclosed by black and remains untouched.
+        marker = (1, 2, 3, 4)
+        marked = rgba.copy()
+        for py in range(marked.height):
+            if marked.getpixel((marked.width - 1, py))[:3] == (255, 255, 255):
+                ImageDraw.floodfill(marked, (marked.width - 1, py), marker)
+        alpha = rgba.getchannel("A")
+        marked_px = marked.load()
+        alpha_px = alpha.load()
+        for py in range(marked.height):
+            for px in range(marked.width):
+                if marked_px[px, py] == marker:
+                    alpha_px[px, py] = 0
+        rgba.putalpha(alpha)
+
+    # The reference application leaves one row above/below and two columns at
+    # either side of this Form.Picture. Returning a client-sized transparent
+    # canvas also makes background sampling use exactly the pixels Tk draws.
+    logical_size = (max(1, int(client_w) - 4),
+                    max(1, int(client_h) - 2))
+    picture = rgba.resize(logical_size, Image.Resampling.NEAREST)
+    prepared = Image.new("RGBA", (int(client_w), int(client_h)), (0, 0, 0, 0))
+    prepared.alpha_composite(picture, (2, 1))
+    # Nearest-neighbour rounding loses one column of the metafile's outline.
+    # GDI keeps it, and it is visible at x=1 in every original capture.
+    ImageDraw.Draw(prepared).line((1, 1, 1, max(int(client_h) - 2, 1)),
+                                  fill=(0, 0, 0, 255))
+    return prepared
+
+
 def _content_extent(form):
     """Bounding box (design px) of the visible controls. Maximized VB forms
     (raw WindowState=2) laid out content beyond the saved design size."""
@@ -567,10 +655,201 @@ def parent_is_nested(ctrl):
     return False
 
 
+def _parent_bg(parent, default=theme.BUTTON_FACE):
+    """Return a usable background color for a child widget."""
+    try:
+        return parent.cget("bg") or default
+    except (AttributeError, tk.TclError):
+        return default
+
+
+class _CanvasLabel:
+    """Small Label-compatible facade for a transparent Canvas text item.
+
+    Tk labels always paint an opaque rectangular window. VB ``BackStyle=0``
+    labels do not, which matters on the covers' artwork and line grids. This
+    facade keeps the widget methods used by actions/tests while the text is
+    actually drawn into the same canvas as the background.
+    """
+
+    def __init__(self, canvas, parent, ctrl, **options):
+        self.canvas = canvas
+        self.master = parent
+        self._ctrl = ctrl
+        self._place = _place_kwargs(ctrl)
+        self._options = dict(options)
+        self._options.setdefault("state", "normal")
+        self._visible = True
+        self._bindings = {}
+        self._tag = f"ern_label_{id(self)}"
+        self._item = canvas.create_text(
+            0, 0, tags=(self._tag, "ern_transparent_label"))
+        self._redraw()
+
+    def _redraw(self):
+        x = int(self._place.get("x", 0))
+        y = int(self._place.get("y", 0))
+        width = int(self._place.get("width", 0) or 0)
+        align = self._options.get("anchor", "nw")
+        if align == "ne":
+            tx, anchor = x + width - theme.s(2), "ne"
+        elif align == "n":
+            tx, anchor = x + width // 2, "n"
+        else:
+            tx, anchor = x + theme.s(2), "nw"
+        kwargs = {
+            "text": self._options.get("text", ""),
+            "font": self._options.get("font"),
+            "fill": self._options.get("fg", theme.WINDOW_TEXT),
+            "anchor": anchor,
+            "justify": self._options.get("justify", "left"),
+            "state": ("hidden" if not self._visible else
+                      "disabled" if self._options.get("state") == "disabled"
+                      else "normal"),
+        }
+        wrap = int(self._options.get("wraplength", 0) or 0)
+        if wrap:
+            kwargs["width"] = wrap
+        self.canvas.coords(self._item, tx, y + theme.s(1))
+        self.canvas.itemconfigure(self._item, **kwargs)
+
+    def config(self, **kwargs):
+        aliases = {"foreground": "fg", "background": "bg"}
+        for key, value in kwargs.items():
+            key = aliases.get(key, key)
+            if key == "state":
+                self._options[key] = value
+                self.canvas.itemconfigure(
+                    self._item, state="disabled" if value == "disabled"
+                    else ("normal" if self._visible else "hidden"))
+            elif key != "bg":
+                self._options[key] = value
+        self._redraw()
+
+    configure = config
+
+    def cget(self, key):
+        key = {"foreground": "fg", "background": "bg"}.get(key, key)
+        if key == "bg":
+            return _parent_bg(self.master)
+        return self._options.get(key, "")
+
+    def bind(self, sequence=None, func=None, add=None):
+        if sequence is None:
+            return tuple(self._bindings)
+        if func is None:
+            return self._bindings.get(sequence, "")
+
+        def dispatch(event, callback=func):
+            if not self._visible or self._options.get("state") == "disabled":
+                return None
+            x = int(self._place.get("x", 0))
+            y = int(self._place.get("y", 0))
+            w = int(self._place.get("width", 0) or 0)
+            h = int(self._place.get("height", 0) or 0)
+            if x <= event.x < x + w and y <= event.y < y + h:
+                callback(event)
+                return "break"
+            return None
+
+        bind_id = self.canvas.bind(sequence, dispatch, add="+")
+        self._bindings[sequence] = bind_id or self._tag
+        return bind_id
+
+    def event_generate(self, sequence, **kwargs):
+        kwargs["x"] = int(self._place.get("x", 0)) + int(kwargs.get("x", 0))
+        kwargs["y"] = int(self._place.get("y", 0)) + int(kwargs.get("y", 0))
+        return self.canvas.event_generate(sequence, **kwargs)
+
+    def place(self, **kwargs):
+        if kwargs:
+            self._place.update(kwargs)
+        self._visible = True
+        self._redraw()
+
+    def place_configure(self, **kwargs):
+        self.place(**kwargs)
+
+    def place_forget(self):
+        self._visible = False
+        self.canvas.itemconfigure(self._item, state="hidden")
+
+    def place_info(self):
+        return {key: str(value) for key, value in self._place.items()}
+
+    def winfo_class(self):
+        return "Label"
+
+    def winfo_x(self):
+        return int(self._place.get("x", 0))
+
+    def winfo_y(self):
+        return int(self._place.get("y", 0))
+
+    def winfo_width(self):
+        return int(self._place.get("width", 0) or 0)
+
+    def winfo_height(self):
+        return int(self._place.get("height", 0) or 0)
+
+
+class _CanvasImage(_CanvasLabel):
+    """Label-compatible facade for a VB Image drawn on its parent canvas."""
+
+    def __init__(self, canvas, parent, ctrl, photo):
+        self.canvas = canvas
+        self.master = parent
+        self._ctrl = ctrl
+        self._place = _place_kwargs(ctrl)
+        if not ctrl.get("stretch"):
+            # A VB Image with Stretch=False assumes the bitmap's natural
+            # extent; it may extend beyond the design-time control rectangle.
+            self._place["width"] = photo.width()
+            self._place["height"] = photo.height()
+        self._options = {"image": photo, "state": "normal"}
+        self._visible = True
+        self._bindings = {}
+        self._tag = f"ern_image_{id(self)}"
+        self._item = canvas.create_image(
+            0, 0, anchor="nw", image=photo, tags=(self._tag,))
+        self._redraw()
+
+    def _redraw(self):
+        self.canvas.coords(self._item,
+                           int(self._place.get("x", 0)),
+                           int(self._place.get("y", 0)))
+        self.canvas.itemconfigure(
+            self._item,
+            image=self._options.get("image"),
+            state=("hidden" if not self._visible else
+                   "disabled" if self._options.get("state") == "disabled"
+                   else "normal"))
+
+    def config(self, **kwargs):
+        if "state" in kwargs:
+            self._options["state"] = kwargs["state"]
+        if "image" in kwargs:
+            self._options["image"] = kwargs["image"]
+        self._redraw()
+
+    configure = config
+
+    def cget(self, key):
+        return self._options.get(key, "")
+
+
 def _build_button(fw, parent, ctrl, canvas):
     kw = _place_kwargs(ctrl)
     photo = fw._photo(ctrl.get("picture")) if ctrl.get("picture") else None
-    label, underline = _parse_amp(ctrl.get("caption") or "")
+    caption = ctrl.get("caption") or ""
+    label, underline = _parse_amp(caption)
+    # ERNSC2-5's ``&&`` Wingdings caption is blank in the original Windows
+    # capture (the command-control mnemonic processing consumes it).  Keep
+    # that compatibility quirk instead of inventing a visible book glyph.
+    is_wingdings = str((ctrl.get("font") or {}).get("name") or "").casefold() \
+        == "wingdings"
+    label = "" if is_wingdings and caption == "&&" else \
+        _map_legacy_symbols(label, ctrl.get("font"))
     btn = tk.Button(
         parent, text=label, underline=underline,
         font=theme.resolve_font(ctrl.get("font")),
@@ -597,22 +876,32 @@ def _build_label(fw, parent, ctrl, canvas):
     align = ctrl.get("alignment") or 0
     anchor = {0: "nw", 1: "ne", 2: "n"}.get(align, "nw")
     justify = {0: "left", 1: "right", 2: "center"}.get(align, "left")
-    lbl = tk.Label(
-        parent, text=_control_text(fw, ctrl),
-        font=theme.resolve_font(ctrl.get("font")),
-        fg=ctrl.get("fore_color") or theme.WINDOW_TEXT,
-        bg=_bg_for(fw, ctrl, parent, theme.BUTTON_FACE),
-        anchor=anchor, justify=justify,
-        bd=(1 if ctrl.get("border_style") else 0),
-        relief=("solid" if ctrl.get("border_style") else "flat"),
+    options = {
+        "text": _map_legacy_symbols(_control_text(fw, ctrl), ctrl.get("font")),
+        "font": theme.resolve_font(ctrl.get("font")),
+        "fg": ctrl.get("fore_color") or theme.WINDOW_TEXT,
+        "bg": _bg_for(fw, ctrl, parent, theme.BUTTON_FACE),
+        "anchor": anchor,
+        "justify": justify,
+        "bd": (1 if ctrl.get("border_style") else 0),
+        "relief": ("solid" if ctrl.get("border_style") else "flat"),
+    }
+    transparent_canvas = (
+        ctrl.get("back_style") == 0
+        and canvas is not None
+        and getattr(canvas, "master", None) is parent
+        and not ctrl.get("border_style")
     )
+    lbl = (_CanvasLabel(canvas, parent, ctrl, **options)
+           if transparent_canvas else tk.Label(parent, **options))
     # VB labels always wrap at the control width (WordWrap only affects
     # vertical autosizing), except when AutoSize grows them horizontally.
     if ctrl.get("w") and not (ctrl.get("auto_size") and not ctrl.get("word_wrap")):
         lbl.config(wraplength=theme.s(int(ctrl["w"])))
     if not _flag(ctrl, "enabled"):
         lbl.config(state="disabled")
-    lbl.place(**kw)
+    if not transparent_canvas:
+        lbl.place(**kw)
     fw._register(ctrl, lbl, kw)
     fw._wire_click(lbl, ctrl, "bind")
 
@@ -665,16 +954,29 @@ def _build_textbox(fw, parent, ctrl, canvas):
 
 def _build_image(fw, parent, ctrl, canvas):
     kw = _place_kwargs(ctrl)
+    # Stretch=True uses the design-time control extent. With Stretch=False VB
+    # paints the bitmap at its natural size (which can exceed that rectangle).
+    # Drawing Images on the Canvas preserves both that overflow and alpha.
     size = None
     if ctrl.get("stretch") and ctrl.get("w") and ctrl.get("h"):
         size = (int(ctrl["w"]), int(ctrl["h"]))
     photo = fw._photo(ctrl.get("picture"), size=size) if ctrl.get("picture") else None
+    if (photo is not None and canvas is not None
+            and getattr(canvas, "master", None) is parent):
+        image = _CanvasImage(canvas, parent, ctrl, photo)
+        fw._register(ctrl, image, image._place)
+        fw._wire_click(image, ctrl, "bind")
+        return
     lbl = tk.Label(parent, image=photo, bd=0,
-                   bg=_bg_for(fw, ctrl, parent, theme.BUTTON_FACE))
+                   bg=_bg_for(fw, ctrl, parent, _parent_bg(parent)))
     if photo is None:
         lbl.config(text=ctrl.get("caption") or "", compound="center")
-    lbl.place(**kw)
-    fw._register(ctrl, lbl, kw)
+    place_kw = dict(kw)
+    if not ctrl.get("stretch"):
+        place_kw.pop("width", None)
+        place_kw.pop("height", None)
+    lbl.place(**place_kw)
+    fw._register(ctrl, lbl, place_kw)
     fw._wire_click(lbl, ctrl, "bind")
 
 
@@ -690,7 +992,12 @@ def _build_picturebox(fw, parent, ctrl, canvas):
     frame.pack_propagate(False)
     frame.grid_propagate(False)
     inner_canvas = canvas
-    photo = fw._photo(ctrl.get("picture")) if ctrl.get("picture") else None
+    photo_size = None
+    if ctrl.get("picture") and ctrl.get("w") and ctrl.get("h"):
+        # PictureBox dimensions include its classic two-pixel sunken border.
+        photo_size = (max(int(ctrl["w"]) - 4, 1),
+                      max(int(ctrl["h"]) - 4, 1))
+    photo = fw._photo(ctrl.get("picture"), size=photo_size) if ctrl.get("picture") else None
     if photo is not None or has_shapes:
         inner_canvas = tk.Canvas(frame, highlightthickness=0, bd=0, bg=bg,
                                  width=theme.s(int(ctrl.get("w", 0) or 0)),
@@ -769,12 +1076,15 @@ def _vb_color(value, default=None):
 def _build_line(fw, parent, ctrl, canvas):
     raw = ctrl.get("raw") or {}
     try:
-        x1 = int(float(raw.get("X1", raw.get("_x1", ctrl.get("x", 0)))))
-        y1 = int(float(raw.get("Y1", raw.get("_y1", ctrl.get("y", 0)))))
-        x2 = int(float(raw.get("X2", raw.get("_x2", ctrl.get("x", 0)))))
-        y2 = int(float(raw.get("Y2", raw.get("_y2", ctrl.get("y", 0)))))
+        x1 = float(raw.get("X1", raw.get("_x1", ctrl.get("x", 0))))
+        y1 = float(raw.get("Y1", raw.get("_y1", ctrl.get("y", 0))))
+        x2 = float(raw.get("X2", raw.get("_x2", ctrl.get("x", 0))))
+        y2 = float(raw.get("Y2", raw.get("_y2", ctrl.get("y", 0))))
     except (TypeError, ValueError):
         return
+    x_scale, y_scale = _vb_line_scales(fw.form)
+    x1, x2 = round(x1 * x_scale), round(x2 * x_scale)
+    y1, y2 = round(y1 * y_scale), round(y2 * y_scale)
     color = (ctrl.get("fore_color") or _vb_color(raw.get("BorderColor"))
              or "#000000")
     try:
@@ -784,6 +1094,30 @@ def _build_line(fw, parent, ctrl, canvas):
     if canvas is not None:
         canvas.create_line(theme.s(x1), theme.s(y1), theme.s(x2), theme.s(y2),
                            fill=color, width=width)
+
+
+def _vb_line_scales(form):
+    """Convert VB Line coordinates to the manifest's design-pixel space.
+
+    Line.X1/Y1/X2/Y2 are expressed in the form's ``ScaleMode`` rather than in
+    twips like a control's Left/Top.  Several ERN covers use ScaleMode=Pixel
+    with a 120-DPI logical canvas (for example 501 units across a 401-pixel
+    client).  Applying the client/logical ratio reproduces the coordinates
+    that VB6 rasterized on the Windows reference system.
+    """
+    raw = form.get("raw") or {}
+    if str(raw.get("ScaleMode", "")).strip() != "3":
+        return 1.0, 1.0
+    try:
+        logical_w = float(raw.get("ScaleWidth"))
+        logical_h = float(raw.get("ScaleHeight"))
+        client_w = float(form.get("client_w"))
+        client_h = float(form.get("client_h"))
+    except (TypeError, ValueError):
+        return 1.0, 1.0
+    if logical_w <= 0 or logical_h <= 0 or client_w <= 0 or client_h <= 0:
+        return 1.0, 1.0
+    return client_w / logical_w, client_h / logical_h
 
 
 # VB Shape property: 0 Rect, 1 Square, 2 Oval, 3 Circle, 4 RoundedRect,
@@ -1115,6 +1449,37 @@ def _parse_amp(caption):
         out.append(ch)
         i += 1
     return "".join(out), underline
+
+
+# Microsoft/Unicode Wingdings mappings used by the preserved magazines.  VB
+# stored these as CP1252 characters and selected the symbol font at render
+# time; displaying the raw letters under a fallback sans-serif font changes
+# both their meaning and the look of the ERNSC2-5 cover.
+_WINGDINGS_TO_UNICODE = {
+    # U+1F4D6 is the formal mapping for Wingdings 0x26, but on common Linux
+    # desktops it is available only as a colored emoji.  U+1F56E is the
+    # monochrome book glyph from the same Dings repertoire and is visually
+    # much closer to the original Windows button.
+    "&": "\U0001F56E",  # monochrome book
+    "/": "\U0001F4ED",  # open mailbox with lowered flag
+    ">": "\u2707",      # tape drive
+    "?": "\u270D",      # writing hand
+    "B": "\U0001F58F",  # turned OK hand sign
+    "E": "\u261C",      # left pointing index
+    "F": "\u261E",      # right pointing index
+    "N": "\U0001F56D",  # skull and crossbones
+    "ý": "\U0001F5F7",  # ballot box with bold script X
+    "ÿ": "\u229E",      # Windows logo has no Unicode mapping; close proxy
+}
+
+
+def _map_legacy_symbols(text, font_dict):
+    """Translate the Wingdings byte encoding when that font is unavailable."""
+    if str((font_dict or {}).get("name") or "").strip().casefold() != "wingdings":
+        return text
+    if theme.font_available("Wingdings"):
+        return text
+    return "".join(_WINGDINGS_TO_UNICODE.get(ch, ch) for ch in text)
 
 
 # VB menu shortcut codes -> (accelerator label, tk binding)

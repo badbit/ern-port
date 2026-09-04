@@ -16,6 +16,8 @@ import sys
 import tempfile
 import contextlib
 
+from PIL import Image, ImageDraw
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
@@ -83,6 +85,47 @@ def main():
     actions.webbrowser = _FakeBrowser
     actions.filedialog.asksaveasfilename = _fake_saveas
 
+    # 0) legacy cover conversion -------------------------------------------
+    print("[legacy cover rendering]")
+    legacy_form = {"raw": {"_picture_frx": "Form1.frx:0000"}}
+    mono_source = Image.new("RGB", (800, 600), "white")
+    ImageDraw.Draw(mono_source).rectangle((0, 0, 500, 599), fill="black")
+    prepared = engine._prepare_form_picture(
+        mono_source, legacy_form, 400, 300)
+    check(prepared.size == (400, 300),
+          "legacy metafile uses the client logical extent")
+    check(prepared.getpixel((350, 150))[3] == 0,
+          "flattened monochrome canvas becomes transparent")
+    check(prepared.getpixel((1, 150)) == (0, 0, 0, 255),
+          "legacy GDI outline is retained")
+
+    color_source = Image.new("RGB", (800, 600), "navy")
+    ImageDraw.Draw(color_source).rectangle((0, 0, 500, 599), fill="black")
+    prepared_color = engine._prepare_form_picture(
+        color_source, legacy_form, 400, 300)
+    check(prepared_color.getpixel((350, 150)) == (0, 0, 128, 255),
+          "colored form-picture background is preserved")
+    ordinary = Image.new("RGB", (20, 10), "red")
+    check(engine._prepare_form_picture(ordinary, {}, 400, 300) is ordinary,
+          "ordinary bitmap backgrounds are not rewritten")
+    check(engine._WINGDINGS_TO_UNICODE["&"] == "🕮" and
+          engine._WINGDINGS_TO_UNICODE["?"] == "✍",
+          "legacy Wingdings bytes have Unicode fallbacks")
+    check(engine._WINGDINGS_TO_UNICODE["B"] == "🖏" and
+          engine._WINGDINGS_TO_UNICODE["ý"] == "🗷",
+          "Wingdings hand and ballot-box bytes use their canonical symbols")
+    px_form = {
+        "client_w": 401, "client_h": 384,
+        "raw": {"ScaleMode": "3", "ScaleWidth": "501",
+                "ScaleHeight": "480"},
+    }
+    x_scale, y_scale = engine._vb_line_scales(px_form)
+    check(round(270 * x_scale) == 216 and round(150 * y_scale) == 120,
+          "VB pixel-mode Line coordinates honor the logical canvas scale")
+    check(engine._vb_line_scales({"client_w": 400, "client_h": 300}) ==
+          (1.0, 1.0),
+          "twip/default Line coordinates retain their extracted pixels")
+
     # 1) launcher discovery -------------------------------------------------
     print("[launcher]")
     app = Launcher(SAMPLE)
@@ -133,6 +176,31 @@ def main():
         check(btn.winfo_class() == "Button", "cmdArticulo is a Button")
         lbl, _ = portada.find_control("lblTitle")
         check(lbl.winfo_class() == "Label", "lblTitle is a Label")
+        check(getattr(lbl, "canvas", None) is portada.base_canvas,
+              "transparent Label shares the background canvas")
+        logo, _ = portada.find_control("imgLogo")
+        check(getattr(logo, "canvas", None) is portada.base_canvas,
+              "VB Image shares the canvas for correct alpha and Z-order")
+        # Stretch=False is not a request to fit the bitmap into the control
+        # rectangle: VB6 paints it at its native extent.  This matters in the
+        # real ERNSC2-2 cover, whose graffiti deliberately overflows its box.
+        natural_ctrl = {
+            "type": "Image", "name": "imgNaturalTest",
+            "x": 0, "y": 0, "w": 20, "h": 10,
+            "picture": "assets/logo.png", "stretch": False,
+        }
+        engine._build_image(portada, portada.top, natural_ctrl,
+                            portada.base_canvas)
+        natural, _ = portada.find_control("imgNaturalTest")
+        check(natural.winfo_width() == 160 and natural.winfo_height() == 60,
+              "unstretched VB Image keeps the bitmap's natural extent")
+        stretched_ctrl = dict(natural_ctrl, name="imgStretchedTest",
+                              stretch=True)
+        engine._build_image(portada, portada.top, stretched_ctrl,
+                            portada.base_canvas)
+        stretched, _ = portada.find_control("imgStretchedTest")
+        check(stretched.winfo_width() == 20 and stretched.winfo_height() == 10,
+              "stretched VB Image uses the design-time control extent")
         check(lbl.cget("wraplength") == 360, "lblTitle wraplength applied")
         opt_a, _ = portada.find_control("optA")
         opt_b, _ = portada.find_control("optB")
@@ -206,6 +274,20 @@ def main():
         check(portada.top.cget("bg") == "#123456" and
               portada.base_canvas.cget("bg") == "#123456",
               "set_prop can change a form background")
+        before_gradient = portada.base_canvas.find_withtag("gradient")
+        actions.run_ops([{"op": "gradient", "requires_state": "combined",
+                          "from": "#000000", "to": "#0000ff"}],
+                        portada.ctx)
+        check(not before_gradient and
+              not portada.base_canvas.find_withtag("gradient"),
+              "guarded Form.Resize gradient stays inactive initially")
+        actions.run_ops([{"op": "gradient", "remember_state": "combined",
+                          "from": "#000000", "to": "#0000ff"}],
+                        portada.ctx)
+        check(portada._action_state.get("combined") and
+              bool(portada.base_canvas.find_withtag("gradient")),
+              "combined click enables and draws its persistent gradient")
+        portada.base_canvas.delete("gradient")
         actions.run_ops([{"op": "set_prop", "target": "Missing.lblTitle",
                           "prop": "caption", "value": "NO DEBE CAMBIAR"}],
                         portada.ctx)

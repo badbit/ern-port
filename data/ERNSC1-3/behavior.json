@@ -70,6 +70,7 @@
       "op": "gradient",
       "from": "#040000",
       "to": "#0400FF",
+      "remember_state": "combined_gradient",
       "_note": "Degradado negro→azul reconstruido del bucle Line/RGB original."
      }
     ],
@@ -154,6 +155,7 @@
       "op": "gradient",
       "from": "#040000",
       "to": "#0400FF",
+      "requires_state": "combined_gradient",
       "_note": "Degradado negro→azul reconstruido del bucle Line/RGB original."
      }
     ],

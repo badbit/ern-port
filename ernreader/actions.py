@@ -245,6 +245,12 @@ def _op_gradient(op, ctx):
         resolved, _, _ = ctx.resolve(target)
         if resolved is not None:
             form = resolved
+    required_state = op.get("requires_state")
+    if required_state and not form._action_state.get(required_state):
+        return
+    remembered_state = op.get("remember_state")
+    if remembered_state:
+        form._action_state[remembered_state] = True
     canvas = getattr(form, "base_canvas", None)
     if canvas is None:
         return

@@ -105,14 +105,7 @@
       "form": "cadena"
      }
     ],
-    "Form.Resize": [
-     {
-      "op": "gradient",
-      "from": "#040000",
-      "to": "#0400FF",
-      "_note": "Degradado negro→azul reconstruido del bucle Line/RGB original."
-     }
-    ],
+    "Form.Resize": [],
     "frasee.Click": [
      {
       "op": "msgbox",

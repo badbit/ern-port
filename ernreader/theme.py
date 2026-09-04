@@ -13,7 +13,10 @@ import tkinter.font as tkfont
 
 # --- Classic Win95 system palette -------------------------------------------
 # These mirror the values the extractor resolves for &H8000000X& system colors.
-BUTTON_FACE = "#C0C0C0"      # 0F ButtonFace  -- the iconic grey
+# The preserved Windows reference captures render native command faces with
+# the later classic-Windows value below.  Extracted explicit VB system colors
+# remain untouched in manifests; this is the runtime default for controls.
+BUTTON_FACE = "#D4D0C8"
 BUTTON_SHADOW = "#808080"    # 10 ButtonShadow
 BUTTON_HILIGHT = "#FFFFFF"   # 14 ButtonHighlight
 BUTTON_TEXT = "#000000"      # 12 ButtonText
@@ -25,8 +28,9 @@ DESKTOP = "#008080"          # 01 Desktop (teal)
 ACTIVE_TITLE = "#000080"     # 02 ActiveTitle
 INACTIVE_TITLE = "#808080"   # 0A InactiveTitle
 
-# Convenience aliases used by the launcher chrome.
-FACE = BUTTON_FACE
+# Convenience aliases used by the launcher chrome.  The launcher is new UI
+# deliberately styled with the older Win95 grey documented in PORTING.md.
+FACE = "#C0C0C0"
 SHADOW = BUTTON_SHADOW
 LIGHT = BUTTON_HILIGHT
 DARK = "#000000"
@@ -46,6 +50,11 @@ _FONT_CANDIDATES = {
     "courier": ["Courier New", "Liberation Mono", "DejaVu Sans Mono", "Courier"],
     "fixedsys": ["FixedSys", "Liberation Mono", "DejaVu Sans Mono", "Courier"],
     "terminal": ["Terminal", "Liberation Mono", "DejaVu Sans Mono", "Courier"],
+    # Wingdings stores symbols behind legacy byte values.  The renderer maps
+    # those bytes to Unicode; prefer a broad monochrome symbol font on systems
+    # where Microsoft's original font is unavailable.
+    "wingdings": ["Wingdings", "Noto Sans Symbols2", "Segoe UI Symbol",
+                   "Noto Sans Symbols", "DejaVu Sans"],
     "system": ["Liberation Sans", "DejaVu Sans", "Helvetica"],
     "times new roman": ["Times New Roman", "Liberation Serif", "DejaVu Serif",
                         "Times"],
@@ -99,6 +108,12 @@ def init_theme(root) -> None:
     except Exception:
         _available_families = None
     _resolved_cache.clear()
+
+
+def font_available(name: str) -> bool:
+    """Whether Tk reported an exact installed font family."""
+    return (_available_families is not None
+            and str(name or "").strip().lower() in _available_families)
 
 
 def _pick_family(vb_name: str | None) -> str:

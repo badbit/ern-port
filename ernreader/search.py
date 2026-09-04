@@ -269,6 +269,11 @@ class SearchWindow:
         self.status.pack(fill="x", pady=(theme.s(6), 0))
 
         self.entry.focus_set()
+        # When the launcher is withdrawn, some X11 window managers ignore a
+        # focus request made before the new Toplevel is mapped.  Repeat it on
+        # the idle queue: the user opened Search explicitly, so its query box
+        # should be ready for typing (and Return) immediately.
+        self.top.after_idle(self.entry.focus_force)
 
     # -- behaviour -------------------------------------------------------
     def _focus_first_result(self, _event=None):
