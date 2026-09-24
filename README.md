@@ -36,6 +36,33 @@ El port preserva con fidelidad el original:
 Nada de esto se ha "arreglado" ni embellecido. Si un número tenía un botón
 que no hacía nada o un texto con una errata, sigue teniéndolo aquí.
 
+## Idiomas y traducciones preliminares
+
+El selector **Idioma** del lanzador ofrece **Español, English y Français**.
+Traduce la interfaz del lector (colección, fechas, búsqueda y mensajes) y
+recuerda la selección para el siguiente arranque. También puedes iniciar con
+`python3 -m ernreader --language en` o `--language fr`; esta opción se aplica
+al arranque, y la selección desde el menú guarda la preferencia.
+`--no-restore` omite la sesión de lectura, pero conserva el idioma preferido.
+
+El botón **Traducciones** abre una vista de comparación del original y su
+traducción al inglés o francés, con notas en español para la revisión.
+Se incluyen **cinco textos del primer número en ambos idiomas** como muestra:
+presentación, aclaración, créditos de «Acerca de», editorial y «Bienvenidos I».
+Son **borradores pendientes de revisión**, no una traducción completa de la
+colección. Las ventanas y los textos históricos siguen conservándose tal cual;
+la búsqueda general consulta los originales.
+
+Los borradores se editan en `data/<número>/translations/<en|fr>/<formulario>.json`.
+Cada archivo contiene `form`, `title`, `text`, `notes`, `status` (`draft` o
+`reviewed`) y `source_sha256`. Pulsa **Recargar** después de editarlo para ver los
+cambios. Cambia el estado a `reviewed` solo después de revisar la traducción.
+La huella corresponde al texto original extraído por
+`ernreader.translations.source_text`; permite advertir si el original cambió.
+Los textos se reúnen siguiendo el orden visual de los controles, incluidos los
+contenedores. No se sustituyen los archivos originales ni se traduce mediante
+servicios externos durante la lectura.
+
 ## Instalación y ejecución
 
 Requisitos en cualquier plataforma: **Python 3.10 o superior** y la

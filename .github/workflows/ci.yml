@@ -46,6 +46,9 @@ jobs:
       - run: python -c "import tkinter"
       - run: xvfb-run -a python tests/test_engine.py
       - run: xvfb-run -a python tests/test_features.py
+      - run: xvfb-run -a python -m unittest discover -s tests -p test_languages.py
+        env:
+          ERN_TEST_GUI: "1"
       - run: xvfb-run -a python tests/test_interactive.py
 
   package:

@@ -12,8 +12,9 @@ import re
 import time
 import tkinter as tk
 
-from . import theme, search, state
+from . import theme, search, state, i18n
 from .engine import IssueSession, load_json, log
+from .translations import TranslationWindow
 
 
 # Rough month table to normalize dates parsed from version_comments.
@@ -49,13 +50,13 @@ def parse_comments(text):
 _ROMAN = {1: "I", 2: "II"}
 
 
-def issue_label(issue_id):
+def issue_label(issue_id, language="es"):
     """ERNSC1-3 -> ('Año I, Nº 3', (1, 3)); unknown -> (issue_id, (99, 99))."""
     m = re.match(r"ERNSC(\d+)-(\d+)", issue_id or "")
     if not m:
         return issue_id, (99, 99)
     year, num = int(m.group(1)), int(m.group(2))
-    return f"Año {_ROMAN.get(year, year)}, Nº {num}", (year, num)
+    return i18n.tr("issue", language, year=_ROMAN.get(year, year), number=num), (year, num)
 
 
 def discover_issues(data_dir):
@@ -93,13 +94,15 @@ def discover_issues(data_dir):
 class Launcher:
     """The main application window (the Tk root)."""
 
-    def __init__(self, data_dir, scale="auto", restore=True):
+    def __init__(self, data_dir, scale="auto", restore=True, language=None):
+        self.language = language if language in i18n.LANGUAGES else i18n.load_language()
         self.data_dir = data_dir
         self.restore = restore
         self.root = tk.Tk()
-        self.root.title("El Radiaktivo Newz -- Colección")
+        self.root.title("El Radiaktivo Newz -- " + self._tr("collection"))
         theme.init_scale(self.root, scale)
         theme.init_theme(self.root)
+        self._translation_window = None
         self.session = None
         self.issues = discover_issues(data_dir)
 
@@ -120,6 +123,29 @@ class Launcher:
         self.root.bind("<Control-f>", lambda e: self.open_search())
         self.root.bind("<Control-F>", lambda e: self.open_search())
 
+    def _tr(self, key, **values):
+        return i18n.tr(key, self.language, **values)
+
+    def _change_language(self, name):
+        language = next(code for code, label in i18n.LANGUAGES.items() if label == name)
+        if language == self.language:
+            return
+        self.language = language
+        i18n.save_language(language)
+        self.root.title("El Radiaktivo Newz -- " + self._tr("collection"))
+        if self._search_window is not None and self._search_window.top.winfo_exists():
+            self._search_window.set_language(language)
+        # Rebuild only launcher widgets, leaving open issue/search windows intact.
+        for child in self.root.winfo_children():
+            if not isinstance(child, tk.Toplevel):
+                child.destroy()
+        self._focus_rows.clear()
+        geometry = self.root.geometry()
+        self._build_ui()
+        self.root.geometry(geometry)
+        if self._translation_window is not None and self._translation_window.top.winfo_exists():
+            self.open_translations()
+
     # -- UI ------------------------------------------------------------------
     def _build_ui(self):
         self.root.configure(bg=theme.BUTTON_FACE)
@@ -134,15 +160,33 @@ class Launcher:
                  font=theme.ui_font(14, bold=True),
                  fg="#FFFFFF", bg=theme.ACTIVE_TITLE).pack(anchor="w", padx=10,
                                                            pady=(6, 0))
-        tk.Label(header, text="e-zine hacker mexicana  ·  1998-2000",
+        tk.Label(header, text=self._tr("tagline"),
                  font=theme.ui_font(8), fg="#C0C0C0",
                  bg=theme.ACTIVE_TITLE).pack(anchor="w", padx=10)
+
+        language_row = tk.Frame(self.root, bg=theme.BUTTON_FACE)
+        language_row.pack(fill="x", padx=8, pady=(6, 0))
+        tk.Label(language_row, text=self._tr("language"), bg=theme.BUTTON_FACE, fg=theme.WINDOW_TEXT,
+                 font=theme.ui_font(8)).pack(side="left")
+        self._language_var = tk.StringVar(value=i18n.LANGUAGES[self.language])
+        language_menu = tk.OptionMenu(
+            language_row, self._language_var, *i18n.LANGUAGES.values(),
+            command=self._change_language)
+        language_menu.configure(bg=theme.BUTTON_FACE, fg=theme.WINDOW_TEXT,
+                                activebackground=theme.BUTTON_FACE,
+                                activeforeground=theme.WINDOW_TEXT,
+                                font=theme.ui_font(8))
+        language_menu["menu"].configure(bg=theme.BUTTON_FACE, fg=theme.WINDOW_TEXT)
+        language_menu.pack(side="left", padx=6)
+        tk.Button(language_row, text=self._tr("translations"),
+                  bg=theme.BUTTON_FACE, fg=theme.WINDOW_TEXT, font=theme.ui_font(8),
+                  command=self.open_translations).pack(side="right")
 
         # sunken panel that holds the issue list (classic inset look)
         body = tk.Frame(self.root, bg=theme.BUTTON_FACE, bd=0)
         body.pack(side="top", fill="both", expand=True, padx=8, pady=8)
 
-        tk.Label(body, text="Selecciona un número:",
+        tk.Label(body, text=self._tr("select"),
                  font=theme.ui_font(8), bg=theme.BUTTON_FACE,
                  fg=theme.WINDOW_TEXT).pack(anchor="w", pady=(0, 4))
 
@@ -172,18 +216,17 @@ class Launcher:
         count = len(self.issues)
         self.status = tk.Label(
             footer,
-            text=(f"{count} número(s) en «{os.path.basename(self.data_dir)}»"
-                  if count else
-                  f"Sin números en «{self.data_dir}»"),
-            font=theme.ui_font(8), bg=theme.BUTTON_FACE, anchor="w",
+            text=(self._tr("count", count=count, path=os.path.basename(self.data_dir))
+                  if count else self._tr("empty", path=self.data_dir)),
+            font=theme.ui_font(8), bg=theme.BUTTON_FACE, fg=theme.WINDOW_TEXT, anchor="w",
             bd=1, relief="sunken", padx=4)
         self.status.pack(side="left", fill="x", expand=True)
-        tk.Button(footer, text="Salir", font=theme.ui_font(8),
-                  bg=theme.BUTTON_FACE, relief="raised", bd=2, width=10,
+        tk.Button(footer, text=self._tr("exit"), font=theme.ui_font(8),
+                  bg=theme.BUTTON_FACE, fg=theme.WINDOW_TEXT, relief="raised", bd=2, padx=8,
                   command=lambda: self._on_app_close()).pack(
             side="right", padx=(6, 0))
-        tk.Button(footer, text="Buscar…", font=theme.ui_font(8),
-                  bg=theme.BUTTON_FACE, relief="raised", bd=2, width=10,
+        tk.Button(footer, text=self._tr("search_button"), font=theme.ui_font(8),
+                  bg=theme.BUTTON_FACE, fg=theme.WINDOW_TEXT, relief="raised", bd=2, padx=8,
                   command=self.open_search).pack(side="right", padx=(6, 0))
 
     def _populate_list(self):
@@ -193,8 +236,7 @@ class Launcher:
                 self._add_continue_row(issue)
         if not self.issues:
             tk.Label(self._list_frame,
-                     text="No se encontraron números.\n"
-                          "Genera data/ con el extractor (Fase 1).",
+                     text=self._tr("missing"),
                      font=theme.ui_font(9), bg=theme.WINDOW, fg="#606060",
                      justify="left", padx=12, pady=20).pack(anchor="w")
             return
@@ -211,12 +253,12 @@ class Launcher:
         inner = tk.Frame(row, bg=theme.HIGHLIGHT)
         inner.pack(fill="x", padx=6, pady=4)
 
-        prompt = tk.Label(inner, text="Continuar donde te quedaste:",
+        prompt = tk.Label(inner, text=self._tr("continue"),
                           font=theme.ui_font(8), bg=theme.HIGHLIGHT,
                           fg="#D0D0FF", anchor="w")
         prompt.pack(anchor="w", fill="x")
         issue_label_widget = tk.Label(
-            inner, text=issue["label"], font=theme.ui_font(10, bold=True),
+            inner, text=issue_label(issue["id"], self.language)[0], font=theme.ui_font(10, bold=True),
             bg=theme.HIGHLIGHT, fg="#FFFFFF", anchor="w")
         issue_label_widget.pack(anchor="w", fill="x")
 
@@ -253,8 +295,8 @@ class Launcher:
                          fg=theme.ACTIVE_TITLE, anchor="w")
         title.pack(anchor="w", fill="x")
 
-        sub = issue["date"] or issue["comments"]
-        subtitle = tk.Label(inner, text=f"{issue['label']}   ·   {sub}",
+        sub = i18n.translate_date(issue["date"], self.language) or issue["comments"]
+        subtitle = tk.Label(inner, text=f"{issue_label(issue['id'], self.language)[0]}   ·   {sub}",
                             font=theme.ui_font(8), bg=theme.WINDOW,
                             fg="#404040", anchor="w")
         subtitle.pack(anchor="w", fill="x")
@@ -435,7 +477,14 @@ class Launcher:
                 pass
         self._search_window = search.SearchWindow(
             self.root, self._search_index, on_open=self._on_search_result,
-            label_fn=lambda issue_id: issue_label(issue_id)[0])
+            label_fn=lambda issue_id: issue_label(issue_id, self.language)[0],
+            language=self.language)
+
+    def open_translations(self):
+        window = self._translation_window
+        if window is not None and window.top.winfo_exists():
+            window.top.destroy()
+        self._translation_window = TranslationWindow(self.root, self.data_dir, self.language)
 
     def _on_search_result(self, issue_id, form_name):
         self.open_issue_form(issue_id, form_name)

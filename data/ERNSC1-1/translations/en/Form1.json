@@ -1,0 +1,8 @@
+{
+  "form": "Form1",
+  "title": "Welcome to El Radiactivo News",
+  "status": "draft",
+  "source_sha256": "91b96a2cd0a243377adfc93a76fff6a83855dc1e1a67b8975f12ab84c3968690",
+  "text": "Welcome to El Radiactivo News (sometimes Olds). This magazine covers hacking, programming, games, piracy, and other stuff. For now I’m writing it all myself, and I agree that the program is full of bugs, but it gets the information across, which is what matters. At least it’s more comfortable than reading a 500 KB text file. In this issue you’ll find some slightly dated articles, but they’re still useful. Let’s get started.",
+  "notes": "«News (a veces olds)» conserva el juego de palabras News/Olds. «Buggiento» se adapta a «full of bugs», una formulación coloquial sin añadir una grosería."
+}
