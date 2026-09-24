@@ -20,7 +20,7 @@ import unicodedata
 import tkinter as tk
 from dataclasses import dataclass, field
 
-from . import theme, i18n
+from . import theme
 
 
 _INLINE_MIN_LEN = 200   # matches the extractor's threshold for text_file vs text
@@ -211,15 +211,14 @@ class SearchIndex:
 class SearchWindow:
     """Non-modal search window. Stays open while an article is being read."""
 
-    def __init__(self, master, index: SearchIndex, on_open, label_fn, language="es"):
-        self.language = language
+    def __init__(self, master, index: SearchIndex, on_open, label_fn):
         self.index = index
         self.on_open = on_open
         self.label_fn = label_fn
         self._results: list = []
 
         self.top = tk.Toplevel(master)
-        self.top.title(i18n.tr("search_title", self.language))
+        self.top.title("Buscar en la colección")
         self.top.configure(bg=theme.FACE)
         self.top.geometry(f"{theme.s(440)}x{theme.s(360)}")
         self.top.minsize(theme.s(320), theme.s(240))
@@ -236,21 +235,17 @@ class SearchWindow:
 
         entry_row = tk.Frame(body, bg=theme.FACE)
         entry_row.pack(fill="x", pady=(0, theme.s(6)))
-        self.search_label = tk.Label(entry_row, text=i18n.tr("search_label", self.language), font=theme.ui_font(8),
-                 bg=theme.FACE, fg=theme.WINDOW_TEXT)
-        self.search_label.pack(side="left")
+        tk.Label(entry_row, text="Buscar:", font=theme.ui_font(8),
+                 bg=theme.FACE, fg=theme.WINDOW_TEXT).pack(side="left")
         self.entry = tk.Entry(entry_row, font=theme.ui_font(9),
-                              bg=theme.WINDOW, fg=theme.WINDOW_TEXT,
-                              insertbackground=theme.WINDOW_TEXT,
                               relief="sunken", bd=2)
         self.entry.pack(side="left", fill="x", expand=True,
                        padx=(theme.s(6), theme.s(6)))
         self.entry.bind("<Return>", lambda e: self._do_search())
         self.entry.bind("<Down>", self._focus_first_result)
-        self.search_button = tk.Button(entry_row, text=i18n.tr("search", self.language), font=theme.ui_font(8),
-                 bg=theme.FACE, fg=theme.WINDOW_TEXT, relief="raised", bd=2, padx=8,
-                 command=self._do_search)
-        self.search_button.pack(side="left")
+        tk.Button(entry_row, text="Buscar", font=theme.ui_font(8),
+                 bg=theme.FACE, relief="raised", bd=2, width=10,
+                 command=self._do_search).pack(side="left")
 
         list_panel = tk.Frame(body, bg=theme.WINDOW, bd=2, relief="sunken")
         list_panel.pack(fill="both", expand=True)
@@ -268,7 +263,7 @@ class SearchWindow:
         self.listbox.bind("<Double-Button-1>", lambda e: self._open_selected())
         self.listbox.bind("<Escape>", lambda e: self.close())
 
-        self.status = tk.Label(body, text=i18n.tr("hint", self.language),
+        self.status = tk.Label(body, text="Escribe un término y pulsa Buscar",
                                font=theme.ui_font(8), bg=theme.FACE,
                                fg=theme.WINDOW_TEXT, anchor="w")
         self.status.pack(fill="x", pady=(theme.s(6), 0))
@@ -279,13 +274,6 @@ class SearchWindow:
         # the idle queue: the user opened Search explicitly, so its query box
         # should be ready for typing (and Return) immediately.
         self.top.after_idle(self.entry.focus_force)
-
-    def set_language(self, language):
-        self.language = language
-        self.top.title(i18n.tr("search_title", language))
-        self.search_label.configure(text=i18n.tr("search_label", language))
-        self.search_button.configure(text=i18n.tr("search", language))
-        self._do_search()
 
     # -- behaviour -------------------------------------------------------
     def _focus_first_result(self, _event=None):
@@ -306,11 +294,11 @@ class SearchWindow:
                 else f"{label} · {r.title}"
             self.listbox.insert("end", line)
         if not query:
-            self.status.configure(text=i18n.tr("hint", self.language))
+            self.status.configure(text="Escribe un término y pulsa Buscar")
         else:
             n = len(self._results)
             self.status.configure(
-                text=i18n.tr("result_one" if n == 1 else "result_many", self.language, count=n))
+                text=f"{n} resultado{'s' if n != 1 else ''}")
 
     def _open_selected(self):
         sel = self.listbox.curselection()
