@@ -39,6 +39,8 @@ def main(argv=None):
     parser.add_argument("--no-restore", action="store_true",
                         help="No ofrecer restaurar la última sesión de "
                              "lectura")
+    parser.add_argument("--language", choices=("es", "en", "fr"),
+                        help="Idioma de la interfaz: es, en o fr")
     args = parser.parse_args(argv)
 
     data_dir = os.path.abspath(args.data) if args.data else default_data_dir()
@@ -46,7 +48,8 @@ def main(argv=None):
         print(f"[ernreader] aviso: no existe el directorio de datos "
               f"{data_dir!r}; se mostrará el lanzador vacío.", file=sys.stderr)
 
-    app = Launcher(data_dir, scale=args.scale, restore=not args.no_restore)
+    app = Launcher(data_dir, scale=args.scale, restore=not args.no_restore,
+                   language=args.language)
     app.run()
     return 0
 

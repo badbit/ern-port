@@ -1,0 +1,8 @@
+{
+  "form": "Aclaración",
+  "title": "ACME-brand disclaimer",
+  "status": "draft",
+  "source_sha256": "90fb764178dfb43826ddcc55ec2922dd6c917f005b8adee7f5fa1da89033d69a",
+  "text": "Before you do anything, I want to make this clear: I am NOT responsible for any actions or consequences resulting from the use of the information in this magazine. It’s fine to keep it around to learn more, but some of the techniques presented here should not be put into practice because they can damage other people’s property or harm people directly or indirectly. Some of the tips here are illegal in some countries.\n\nI’m writing this to save my own skin in case you decide to do something you shouldn’t and then come crying that I told you to do it. Everyone knows what they’re doing.",
+  "notes": "«Salvar mi pellejo» → «save my own skin»; «andes llorando» → «come crying». «Cada quién sabe lo que hace» se conserva cerca del literal, aunque también expresa responsabilidad personal. ACME se conserva como referencia humorística del título."
+}
