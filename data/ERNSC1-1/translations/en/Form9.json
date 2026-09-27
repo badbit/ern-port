@@ -1,0 +1,21 @@
+{
+  "form": "Form9",
+  "title": "Form9",
+  "status": "draft",
+  "source_sha256": "c32c726ce4b4841ff0e43ffce21d5679ff4f1e4fc83441070ea34d993d7e2087",
+  "text": "           True hackers are disgusted at the way things are in this world. All the wonderful technology of the world costs three arms and four legs to get these days. It costs a fortune to call up a board in an adjoining state! So what pay for it? To borrow something from a file I will name later, why pay for what could be \"dirt cheap if it wasn't run by profiteering gluttons\"? Why be forced, due to lack of the hellacious cash flow it would require to call all the great places, to stay around a bunch of schmuck losers in your home town? Calling out and entering a system you've never seen before are two of the most exhilirating experiences known to man, but it is a pleasure that could not be enjoyed were it not for the ability to phreak...\n\n            True hackers are still. I don't mean they talk at about .5 dB, I mean they keep their mouths shut and don't brag. The number one killer of those the media would have us call hackers is bragging. You tell a friend, or you run your mouth on a board, and sooner or later people in power will find out what you did, who you are, and you're gone...\n\n              I honestly don't know what purpose this file will serve, maybe someone somewhere will read it, and know the truth about hackers. Not the lies that  the ignorant spread. To the true hackers out there, I hope I am portraying what you are in this file... If I am not, then I at least am saying what I think a true hacker should be. And to those wanna-be's out there who like the label of \"HACKER\" being tacked onto them, grow up, would ya?\n\n              Oh yeah, the file I quoted from... It has been given two times. \"The Hacker's Manifesto\" or \"Conscience of a Hacker\" are the two names I've seen it given.  (A file by itself, and part of an issue of Phrack) Either way, it was written by The Mentor, and it is absolutely the best thing ever written on the subject of hackers. Read it, it could change your life.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos. Las citas extensas detectadas en inglés se conservan en la versión inglesa y se traducen directamente del inglés en la versión francesa; la detección del idioma también requiere revisión.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 20,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations": 15,
+    "english_quotations_checked": true
+  }
+}

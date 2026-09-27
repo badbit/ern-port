@@ -1,0 +1,20 @@
+{
+  "form": "Form25",
+  "title": "Software Review",
+  "status": "draft",
+  "source_sha256": "b9b5f3c6441fa3c12e8c67cbfbd9c6961810fdd3422fca7b2f8c8f6e05a984bf",
+  "text": "          One of the reasons they say Windows 98 is faster than Windows 95 is their utilities. Of course, Microsoft had to get into the utility field to make companies like Norton disappear, these are the futilitys it includes:\n\nSystem File Checker: This Czech program makes all DLL files, OCX, SYS etc. in good condition. All she does is see her size and CRC, that's all.\n\nUnit Converter to FAT32: This I recognize is a little useful, but there are programs that do this job much better (like PartitionMagic). What this program does is convert hard drives to FAT32 format to have more space in it.\n\nDisk Defragmenter: This program is similar to Windows 95 Defrag, but this one brings an option to speed up the load of programs (the truth does not accelerate anything). What happens is the following: The programs are recorded on the hard drive like this: 1, 2, 3, 4, 5 etc. But the computer accesses them this way: 3, 5, 2, 7, 1, etc. What the defragment does is put them in that order on the hard drive (in other words fragment it more).\n\nDisk Space Liberator: This program can be considered the most useless of all. When your hard drive is about to burst with so much information, this program is supposed to free up space, what does it erase? The contents of the Temporary Internet Files directory only. Something you can do alone.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 12,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

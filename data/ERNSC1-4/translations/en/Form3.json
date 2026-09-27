@@ -1,0 +1,20 @@
+{
+  "form": "Form3",
+  "title": "Editorial. (Companie with milk)",
+  "status": "draft",
+  "source_sha256": "514035f932d53670c927981f47c8bf7e7276c726119cf6b99307461f462b5277",
+  "text": "                Now yes. I found a way to make the magazines, I already improved my technique so I did this magazine in a two by three, maybe it's because I pirated most of the articles, but it was necessary.\n\n                Target and DJ-HELL helped me a lot this time, but we're still alone, we're taking care of your help. Now that we have Internet pages, it will be easier to reach more hackers and therefore more collaborations. Probably a friend joins the team. Wait for him.\n\n                I hope you enjoy this pretty funny number, even if it looks bad on most computers. Thank you for supporting us.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 7,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

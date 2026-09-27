@@ -1,0 +1,20 @@
+{
+  "form": "Form7",
+  "title": "Les lois de Ctrl + Alt + Del",
+  "status": "draft",
+  "source_sha256": "2e5f84c167b737a0c892c139aead756279e2a684f1df27f80a9771f97efeb9f0",
+  "text": "Quand vous appelez le BBS, la ligne est occupée et quand vous répondez, le BBS tombe.\n\nPlus un programme vous sera utile, moins vous le trouverez au BBS.\n\nLorsque vous trouvez le fichier à télécharger, vous n'avez pas assez de crédits ou de temps pour le faire.\n\nLorsque vous arrivez enfin à télécharger un fichier BBS, la connexion est perdue dans les derniers octets.\n\nTout programme qui commence bien, ça finit mal.\n\nTout programme qui commence mal finit pire.\n\nJe travaille toujours en équipe en faisant un programme, ça donne l'occasion de blâmer quelqu'un d'autre.\n\nSi le debuggear est le processus de retrait des bugs, alors le programmer doit être le processus de les mettre.\n\nPour chaque bug que vous supprimez d'un programme, 3 supplémentaire apparaîtra.\n\nLa programmation, c'est comme le sexe, un féroce, et il faut le supporter pour le reste de la vie.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 10,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

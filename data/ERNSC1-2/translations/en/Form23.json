@@ -1,0 +1,20 @@
+{
+  "form": "Form23",
+  "title": "The rules of gold",
+  "status": "draft",
+  "source_sha256": "f6206eaa9104ff643c32d679819e89eef88fd0701f30a60e46bc2874cc0c4ece",
+  "text": "1. Never damage any system! 2. Never alter any system file, only those that require alteration to not be detected and gain access to the system again 3. Don't share information about your projects with anyone you don't trust with. 4. Never put specific details about your activities to BBSs, because they are monitored. 5. Never post to a BBS using real names or real phone numbers as 6 will catch you. Never leave your signature on any system you hack, it feels chilly at first but it won't be so chilly when you meet your cell company. 7. Don't hack into government computers, they have more resources and funds than any company. 8. Don't talk about projects on your home phone, but if you do use a code. 9. It's paranoid to keep your files safe, 2 m. underground or what *your* you create best. 10. You have to hack to call yourself a hacker.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 10,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

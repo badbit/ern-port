@@ -1,0 +1,20 @@
+{
+  "form": "Form22",
+  "title": "Perdus dans le (cyber) espace.",
+  "status": "draft",
+  "source_sha256": "0a28151fa80dd11bdbdfc90768627cd1bef2a1359ba8eeb9c1418685d369078b",
+  "text": "              c) Contre-culture.- Ce sont des manifestations de groupes sociaux opposés aux modes de pensée, de sensation et d &apos; action de la culture dominante. Ce sont des groupes considérés / marginaux/ par les groupes dominants. Les groupes contre-culturels expriment leur non-conformité à leurs conditions sociales de rejet ou de pauvreté.\n\n              La contre-culture s'exprime dans les vêtements, les idées, la musique et l'action. Les cas typiques sont les cholos, les graffitis, les punks, les gays, les transvestis, les \"hackers\" et d'autres.\n\n              Ça veut dire qu'on est contre-culturels... Je n'aime pas le terme, car je critique beaucoup la société actuelle et je n'aime rien comme il fonctionne, mais je ne parle pas des détails (comme la corruption politique et les mugres), mais de la taille. Et quelque chose qui vient assez proche de ce sujet sont les phrases suivantes écrites par Azrael de NuKE et incluses dans le NuKE Randomic Life Generator:\n\n  \"T'ES HERMOSE, TRÈS INTELIGENT ET PARFAIT... C'EST LA MEILLEURE PERSONNE QUE LA MÈRE peut EXISTER\n\n  \"C'EST UN STUPIDE... S'il y a ces computatrices à la merde... Il n'y a jamais de fille, pas de partie de foot. MARICON ! \" LE PAPA\n\n  \"SIMPLEMENT UN CAS PERDU\" LE PSICOLOGIQUE\n\n  \"On va le garder à l'enfoiré de pute...\"\n\n  \"GRRRR... MMRGRRRR ....\" LE CHIEN\n\n  \"TOUTES ONT UNE LIMITE !\" Dieu\n\n  \"M001000000000000000...!!!!\" LE PROFESSEUR DE 6 ANNÉE\n\n  \"Il n'y a pas de problème... ALF\n\n  \"Lastime qui ne se lave pas...\" \"Les amis\n\n  \"LE TESSSSSSSSSSSORO\" GOLLUM\n\n  \"HAYYYYY... SI JE SUPE ASSEMBLER\" XUXA\n\n  \"BLAHH, BLAH BLAAHH... JE SUIS UNIVERSITAIRE !\" G.I.S.V.I\n\n  \"001001000101100\"\n               MON PC\n\n  \"VALIDAME PLEEEASE\" YOU\n\n  \"L'AMÉLIORATION ET L'AMI D'UNE PEUE\" LUCIFER\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 31,
+    "pipeline_version": 2,
+    "preserved_characters": 20,
+    "english_quotations_checked": true
+  }
+}

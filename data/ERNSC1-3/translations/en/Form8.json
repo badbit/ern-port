@@ -1,0 +1,20 @@
+{
+  "form": "Form8",
+  "title": "DJ-HELL Report",
+  "status": "draft",
+  "source_sha256": "353b15043003307aababf460a6abe82319c7e8d66be826df1abf2d514ac77b52",
+  "text": "El Radiaktivo Newz Team Presents:\n^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                            <DJ-HELL REPORT>\n\nHello readers of the $RADIACTIVE$ news,aveses olds writes to them your friend:\n \nName:DJ-HELL.\n\nAlias:666 or hell.\n\nPhrase: What fish?\n\nRecidivist in:Mexicali (The hottest city in the world)\n\nOffice:Professional idle and nuker\n\nCommunication:mirc32, mail.\n\nServer:chalnet:The Angels.\n\nChannel: #mexico, #mexico, #beginner, #Latinos, #mexico_inn.\n\nMail:djhell@yahoo.com\n\n                        Favorites applications:\n\nMirc23,wingeno,winshok,nukenever,antinuk,bccBomb,nuke detector,mastermx ipqueri,etc...\n\nINTRO:\nnuke:program commonly used by disastrous people of mirc(chat) to hurt pc and internet connections with the internet connection address(ip) which do not allow connection to chat or the internet temporarily.\n\nchat:channel to chat with many people in a window of different countries cities around the world.\n\nip:number with which they have an internet connection control and give it to your machine when you open your internet account.\n\n#I write to keep you up to date on the nukeo news, if you save anything from nukers you must already know that these people are idle from the network and have nothing to do, so they get into the channels of chat and search for innocent poor people who have no protections or scripts (mirc programs) and nukean restricting the connection temporarily or permanently to the network, and then they give a super lock to the maqueinas who send them directly to a Scandisk, in these number I include some covers ports (antinukes) for protection, and in the next number of the *RADIACTIVE* some advices of the nukers ok\n\natt.DJ-HELL (666)\n\nPD:Any doubts? Write to djhell@yahoo.com\n\nThanks Specials: BadBit, Target, Sky, jetzzy, master,itzal.\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 23,
+    "pipeline_version": 2,
+    "preserved_characters": 88,
+    "english_quotations_checked": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "form": "Form3",
+  "title": "Editorial. (Can cause permanent blindness)",
+  "status": "draft",
+  "source_sha256": "b29f82d2ed6bde18db8a36804cdf82bcbd1565aa09cc51b3e5442b7e87e973b3",
+  "text": "                Well, this is the last number of the year... They say that new year, new life, because I've been thinking about re-writing El Radiaktivo Newz completely and moving it to another league, but that would take a long time and delay the departure of the new number. What I want to do is an interface with more striking and futuristic colors (which would take more space). Well, I accept suggestions from anyone with ideas, etc.\n\n                What else can I say to fill the space? Well, I also ask you if you can pass us some interesting directions to put the Lost column in Cyberspace. Until the next issue that will be the Year II Number 1",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 7,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

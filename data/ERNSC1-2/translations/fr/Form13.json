@@ -1,0 +1,20 @@
+{
+  "form": "Form13",
+  "title": "Ça n'a aucun sens.",
+  "status": "draft",
+  "source_sha256": "a1430e1fa068cf89f78902f07d2f5ed286cdcca4be3c926bdc4f0078c868d012",
+  "text": "      Cette nouvelle section sera d'une grande utilité pour les personnes qui vivent sur le CRI, mais pour l'instant, je vais vous dire des choses de base pour votre survie dans ce collyre romain qui est le chat.\n\n      Le sujet à traiter sur ce canal est comment vous faire battre, c'est-à-dire, vous faire écouter, car ils vous ignorent presque toujours comme un chien vagabond. Mais grâce à mes conseils, ils vous écouteront moins de .5 nanosecondes et tomberont à vos pieds (bien, pas tant).\n\n      Pour commencer, je veux clarifier quelques choses pour une meilleure compréhension de cette colonne, d'abord: je me connecte généralement aux groupes RedLatina spécifiquement aux serveurs que j'inclus (cliquez sur le bouton Info). Deuxièmement, cette colonne s'appelle #Banano'sBar parce que c'est ma chaîne. Troisièmement, cette colonne est empirique (vous vous souvenez du secondaire).\n\n      Voici plusieurs buffers de platiques très intéressants ou qui servent d'exemple. Pour que vous compreniez mieux les buffers et la colonne, je vous recommande d'utiliser MIRC. Fin de la présentation, on a commencé.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 9,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

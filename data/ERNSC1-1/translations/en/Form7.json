@@ -1,0 +1,21 @@
+{
+  "form": "Form7",
+  "title": "The ethics of hacking",
+  "status": "draft",
+  "source_sha256": "b9d6bfa754568ba6e904b6729996932ae28ff1072e4702e232bab22f021bbedc",
+  "text": "         I went up to a college this summer to look around, see if it was where I wanted to go and what not. The guide asked me about my interests, and when I said computers, he started asking me about what systems I had, etc. And when all that was done, the first thing he asked me was \"Are you a hacker?\"\n\n        For those who don't know better, the news media (and even comic strips) have blown it way out of proportion... A hacker, by wrong-definition, can be anything from a computer-user to someone who destroys everything they can get  their evil terminals into.\n\n         And the idiotic schmucks of the world who get a Commodore Vic-20 and a 300 baud modem (heh, and a tape drive!) for Christmas haven't helped hackers' reputations a damn bit. They somehow get access to a really cool system and find some files on hacking... Or maybe a friendly but not-too-cautious hacker helps the loser out, gives him a few numbers, etc. The schmuck gets onto a system somewhere, lucks up and gets in to some really cool information or programs, and deletes them. Or some of the more greedy ones capture it, delete it, and try to sell it to Libya or something. Who gets the flame?",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos. Las citas extensas detectadas en inglés se conservan en la versión inglesa y se traducen directamente del inglés en la versión francesa; la detección del idioma también requiere revisión.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 11,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations": 10,
+    "english_quotations_checked": true
+  }
+}

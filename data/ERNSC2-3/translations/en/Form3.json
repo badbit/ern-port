@@ -1,0 +1,20 @@
+{
+  "form": "Form3",
+  "title": "Editorial. (Companie with milk)",
+  "status": "draft",
+  "source_sha256": "cfe000fcb827094dcf7489b051acffc0e287d47e550043388714aa8a594292e6",
+  "text": "It seems that these days, in Mexico it is fashionable to be \"Parista de la UNAM\". I don't really know what you want, nor will I know until you talk to one, because you can't trust mass media, such as television, radio and the press.\n\nWhat does make me weird, is indulgence with them. They attack the U.S. embassy and the government forgives them all. They graffiti, smash cars, burn things, etcetera and do nothing to them... well, almost nothing, because you have to remember the parists who put them in jail for being old enough, and the minors were released... \"Oh! Wait a minute!, the minors are coming back, they ask us to put them in jail as solidarity with their fellow prisoners, it's amazing!\" I have to tell you something: THAT YOU ARE STUPID! They had a chance to get rid of the well-deserved jail sentence they had but NO! They felt like revolutionaries who would betray the homeland... \"It's better to die standing than to live on your knees! Even if they forgive us our condemnation we want her... we don't want her filthy forgiveness!\"\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 12,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

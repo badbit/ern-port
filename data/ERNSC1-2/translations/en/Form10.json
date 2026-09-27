@@ -1,0 +1,20 @@
+{
+  "form": "Form10",
+  "title": "Computers in the cinema",
+  "status": "draft",
+  "source_sha256": "3479d5eab2f678ed468eb4f8c8c9b15976bf6205d168648456c29e8547219cc3",
+  "text": "12. A hacker can enter the world's most sensitive computer without being understood, and discover the password in two seconds.\n13. Every message of REVENUE is a CANCELAR function. (I didn't understand.)\n14. The complex calculations and the burden of enormous information contidades are carried out in less than three seconds. In the cinema, modems broadcast at 2 Gb. per second.\n15. When the power plant anywhere is overheated, all control panels explode, as well as the entire building.\n16. If you open a file and someone deletes it from another point of the network, the file will disappear from your view. There is no way to copy a backup file and there is no undelete command.\n17. If a disk contains encrypted files, the system automatically asks for a password when you try to access them.\n18. No matter what type of floppy disk you use: you can always read it in any system where you enter it. All applications run on all platforms.\n\n19. The more modern the equipment, the more buttons it has. However, everyone must be very well trained, because the buttons are not labeled.\n20. No matter how small they are, most computers have an impressive three-dimensional reality, work at real time and are capable of displaying photorealistic animated graphics.\n21. For some strange reason, laptops always seem to have amazing real-time video capabilities, and Deep Blue's sleepiness.\n22. When the letters are displayed on the screen, the image is so bright that it is projected towards the user's face.\n23. Computers never hang during difficult tasks or intense work. Humans who operate them never make mistakes under stress situations.\n24. The programs are Machiavellianally perfect and never have bugs that hinder the work.\n25. You can get a thorough detail of any image and zoom as far as you want.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 19,
+    "pipeline_version": 2,
+    "preserved_characters": 56,
+    "english_quotations_checked": true
+  }
+}

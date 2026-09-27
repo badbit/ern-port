@@ -1,0 +1,20 @@
+{
+  "form": "Form17",
+  "title": "Black Section - El Radiaktivo Newz",
+  "status": "draft",
+  "source_sha256": "547b0d2c112c9d059226a045e786acfe770df803432984dc4d1bb13607b23ded",
+  "text": "      There have already been staff cuts, or we are accepting members but very CAREFULLY, not everyone will enter, it needs to taste good. So you're going to study to fill out the application to join the team, you're not going to regret it.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 2,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

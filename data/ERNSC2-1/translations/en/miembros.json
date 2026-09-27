@@ -1,0 +1,20 @@
+{
+  "form": "miembros",
+  "title": "ERN Membership Area",
+  "status": "draft",
+  "source_sha256": "45b302ecc85a64875a4b69a0c9d0db12e2c89b5e78f9014e00c40d44e551dade",
+  "text": "#####  ##        \n##     ##        \n####   ##\n%%     %%        \n%%%%%  %%%%%\n\n#####      ###    #####   ##    ###    ##  ##  #######  ##  ##   ##   ####\n##  ##   ##   ##  ##  ##  ##  ##   ##  ## ##   #######  ##  ##   ##  ##  ##\n#####    #######  ##  ##  ##  #######  ####      ###    ##  ##   ##  ##  ##\n%%  %%   %%   %%  %%  %%  %%  %%   %%  %% %%     %%%    %%   %% %%   %%  %%\n%%   %%  %%   %%  %%%%%   %%  %%   %%  %%  %%    %%%    %%    %%%     %%%%\n\n##   ##  #####  ##      ##  #######\n###  ##  ##     ##      ##     ###\n#### ##  ####   ##  ##  ##    ###\n%% %%%%  %%      %% %% %%    %%%\n%%  %%%  %%%%%    %%%%%%    %%%%%%%\n\n---------------------------------------------------------------------------\n\nWhat's new?\n\nWell, as you may have noticed, El Radiaktivo Newz has a new image. He has more drawings and he looks like something else.Kibitzer and Karn put ideas in my head that ERN's interface was very old-fashioned and needed something new, because here they have it. El Radiaktivo Newz changed, but not so much for you to say How gross, how it changed!\n\nAnd one thing that surprised me is that one of the applications came in full. I said, \"Oh, somebody reads the magazine.\" I set out to read it and realized that it was from DeatHVN, a friend of the team, and I thought it was good that so far he is encouraged to enter the ERNT. But his answers weren't very consistent, they were even licking... At first I thought I'd reject it, but then I thought it'd be nice to put wannabe's and newbies together that have potential but they've never had a good education in hacking and since they have a good level to have them in our favor and not against us. Besides that he lives on the other side of the border, very close to the rest of the team (exept of acri and the recently removed aikyx). Well, if he gets on the team. And there's also going to be a acquaintance of me (BadBit), DJ-HELL and Komex who went to our high school, their nick is Candy, to see what she writes about. And another kibitzer acquaintance named Z_master could also come in, I really don't know him and I can't say anything about him. All new members live in Mexicali or Calexico.\n\nBadBit\n\nUntil the next Radioktivo Newz.\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 15,
+    "pipeline_version": 2,
+    "preserved_characters": 712,
+    "english_quotations_checked": true
+  }
+}

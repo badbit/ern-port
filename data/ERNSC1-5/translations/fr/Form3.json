@@ -1,0 +1,20 @@
+{
+  "form": "Form3",
+  "title": "Editorial. (Viens avec du lait)",
+  "status": "draft",
+  "source_sha256": "57aef4d9e34699025ddc6dad234f98553642c4a73a2c42069ef97561818451c5",
+  "text": "                Maintenant, je veux vous parler d'un programme GENIAL qui est la meilleure chose qui ait pu arriver à Windows, il est appelé LiteStep, qui est un programme qui change l'apparence de Windows et le rend plus digérable. Enlevez la barre des tâches et mettez une barre avec des boutons (très voyants d'ailleurs). Outre cela, QUADRUPLICA l'espace de moniteur faisant 4 bureaux virtuels, est INDISPENSABLE pour les pirates qui doivent se conformer à Windows tout en recherchant Linux.\n\n                Pour descendre ce programme incroyable, allez à: www.litestep.org et en passant si vous savez d'où descendre Linux DIGANOUS!!!!",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 4,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

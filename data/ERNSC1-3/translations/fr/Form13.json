@@ -1,0 +1,20 @@
+{
+  "form": "Form13",
+  "title": "???????????",
+  "status": "draft",
+  "source_sha256": "20ba903765f9b8680f515b47a7315dfe1b6d8a4597def1d2f3c89e6ecb5ec724",
+  "text": "Parlez de 2 ostentieux du pire... faites quelque chose de profit. atte: votre conscience. TeenGDL buffer saved on Wed Aug 12 13:47:14 1998\n<TeenGDL> Qu'est-ce qui t'est arrivé ?\n<TeenGDL> Comme si tu avais pris tes winditows.\n<dj-hell> C'est une blague.\n<TeenGDL> Bien quand tu vas me nuker\n<dj-hell> C'est quoi, antinuke ?\n<TeenGDL> es mcAfee firewall\n<dj-hell> D'où je le descends ?\n<TeenGDL> Mon père l'a acheté à office depot.\n<dj-hell> T'es chilo.\n<TeenGDL> Je ne saurais pas vraiment te dire où le descendre.\n<TeenGDL> Chilo ?\n<dj-hell> Ça marche que quand on te nuke ?\n<TeenGDL> Je crois que oui.\n<TeenGDL> Je pense aussi que quand quelqu'un veut voir des informations confidentielles\n<dj-hell> Tu l'as activé ou tu l'as activé tout seul ?\n<TeenGDL> est activé seul\n<dj-hell> Tu as des nukes.\n<dj-hell> ?\n<TeenGDL> Oui, tu penses que je t'ai envoyé il y a longtemps.\n<TeenGDL> le nuke de l'écran bleu d'erreur\n<dj-hell> Où l'as-tu trouvé ?\n<TeenGDL> Mon frère lui installe toutes ces mères.\n<dj-hell> Dites-lui de me l'envoyer.\n<dj-hell> Si possible ?\n<TeenGDL> Il n'est pas parti de fainéant.\n<dj-hell> Je te laisse mon courrier pour qu'il me l'envoie.\n<dj-hell> ?\n<TeenGDL> Des gens qui sont bien des nomas se lamentent.\n<TeenGDL> Voyons si elle ne t'envoie pas de virus.\n<TeenGDL> Mais donne-le-moi.\n<dj-hell> eeeeeeeee????????????\n<dj-hell> djhell@yahoo.com\n<TeenGDL> enveloppes\n<dj-hell> Mais dis-lui que je suis compa\n<TeenGDL> bon\n<TeenGDL> Pas très NuCker.\n<dj-hell> Mais toi si tu es équipé\n<TeenGDL> Quel modem as-tu ?\n<dj-hell> Non ?\n<TeenGDL> Si vous avez un de moins de 33.6Kbps vous l'avez déjà pelé\n<dj-hell> Choisissez une bictima (opérateur et nucciones)\n<TeenGDL> Tu veux que je nukee\n<dj-hell> de cyberchat (v)\n<TeenGDL> V ne peut pas être nuké\n<dj-hell> bon\n<dj-hell> Fsol ?\n<TeenGDL> Ok.\n<dj-hell> Il a le même ip que le tien.\n<TeenGDL> similaire\n<TeenGDL> Mais pas comme ça.\n<TeenGDL> Et je ne peux pas le nuker parce qu'il a une protection.\n<dj-hell> Si je ne le sens pas, tu seras aussi bien.\n<dj-hell> Qu'est-ce qu'ils t'ont frappé ?\n<TeenGDL> aja\n<dj-hell> Tuez-le.\n<TeenGDL> Je suis déjà en colère contre Nukear.\n<dj-hell> Veda que si\n<dj-hell> Écoutez comment vous donnez op\n<dj-hell> ?\n<TeenGDL> D'abord tu dois être op\n<dj-hell> Oui, mais comme\n<TeenGDL>  ainsi: /set +o <nick dont vous voulez lui donner op>\n<TeenGDL> Je m'en vais.\n<TeenGDL> Au revoir.\n<TeenGDL> Que tu t'en sors bien\n<dj-hell> sale vay End of TeenGDL buffer Wed Aug 12 13:47:14 1998\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 68,
+    "pipeline_version": 2,
+    "preserved_characters": 661,
+    "english_quotations_checked": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "form": "bbar",
+  "title": "#Banano'sBar",
+  "status": "draft",
+  "source_sha256": "f5ad67e40649ae7f2d4fd38d1d027b582f3df9a1b4c95588dd6f827992f24816",
+  "text": "*** You have now entered #mejico -K9- Good deals to #MeJiCo!! -K9- PaGiNa DeL cAnAl: -=http://muchachas.guapas.org=- -K9- If TiEnEs AlGuNa DuDa The E-mAil Es -=cpp@anarquia.net=- -K9- LaS rEgLaS sOn: NO flood, NOT insult and Comic Chat in a way TEXTO -K9- HaBeR sI sAlEs ViVo De AqUi... WuAjAjA...\n* Nick MMx1_6 now is: Mafi0z0\n* Salio Mafi0z0  ⁇ MasterMx@t2s193.data.net.mx>\n* Enter Desconoci <Desconocid@194.30.126.161>\n<Desconoci> Hello badbit\n<BadBit> Hello.\n<BadBit> What are you doing?\n<Desconoci> Being home\n<BadBit> Ahh!!!!!!!!\n<BadBit> Very interesting.\n<Desconoci> where you are from\n<BadBit> Mexicali\n<Desconoci> I have some friends there, Ruben and Carina.\n<Desconoci> They got married in summer\n<Desconoci> How old are you?\n<BadBit> 16\n<BadBit> And you?\n<Desconoci> 17\n<Desconoci> Boy or Girl sincerely\n<Desconoci> What are you talking about in other halls?\n<BadBit> Man\n<Desconoci> I'm from Barcelona too, you know where it is?\n* Enter FloWers <BANASHEQ@200.33.196.68>\n* Salio \u00031,4,%\u00034,1%'\u00031,1-\u00036,0 FloWerS \u00034<\u0002\u000312BANASHEQ@200.33.196.68\u0002\u00034>\n<BadBit> Yes\n<BadBit> I'm not ignorant in geography.\n<Desconoci> No offenses, but when you talk to people from the US and ask them where this spain is, and they answer me that if it is an island, understand that I ask in other countries.\n<Desconoci> What, is it hot out there?\n<BadBit> Yes\n<BadBit> It's the hottest city in the world\n<BadBit> even if you don't believe it\n<Desconoci> I thought it was the angels.\n<Desconoci> But I believe it.\n<BadBit> Every summer some die that have no cooling\n<BadBit> Mm.\n<Desconoci> Fuck.\n<BadBit> Angels aren't that hot.\n<Desconoci> I heard you could fry eggs on the asphalt\n<Desconoci> # Appears as ANNA\n<Desconoci> (#G010E856RM1) Why don't you answer?\n<BadBit> Well, yes.\n<BadBit> Are you a man or a woman?\n* I enter baby <gonena@ppp-220.tnt-1.hou.smartworld.net>\n<Desconoci> (#G210E;10M1) man\n<BadBit> Ah.\n* Salio baby <gonena@ppp-220.tnt-1.hou.smartworld.net>\n<BadBit> I don't answer because I'm doing other things.\n<BadBit> I hate to waste the internet.\n<BadBit> I have to do a lot of things at the same time\n<Desconoci> (#G610E=10M1) ah\n<Desconoci> (#G=10E@10M1) as though\n<Desconoci> (#G>10EA10M1)\n<BadBit> Lower canions\n<BadBit> songs\n<BadBit> Download Programs\n<Desconoci> (#G010E010M1) What kind of music do you listen to?\n<Desconoci> (#G210E114RM1) You like Britney Spears\n<Desconoci> (#G610E210M3) I think I'm wasting the money\n<Desconoci> (#G56:E566RM1) <Chr>\n<Desconoci> (#G610E;10M1) vaaaaa\n<Desconoci> (#G=10E856RM1) vaaaa\n<BadBit> Huh?\n<BadBit> Butdon\n<Desconoci> (#G>10E476RM1) vaaaa!\n<Desconoci> (#G92:E<26RM3) Sing up little song down......\n<BadBit> I'm a multitasker.\n<Desconoci> (#G=10E=10M1TBadBit) before I was dumping the trailer from The Matrix, you liked me.\n<BadBit> I don't like *** offline\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 67,
+    "pipeline_version": 2,
+    "preserved_characters": 729,
+    "english_quotations_checked": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "form": "spanish",
+  "title": "English for Gringos",
+  "status": "draft",
+  "source_sha256": "6dc9307a440824bd4ae715256476bdac542044f1b70d7fff0b77dfc13d931000",
+  "text": ": This was originally an e-mail for me\n\nTo get them to study!!!!\n\nSpanish for Gringos There's always somethnig new to learn and try. For example, if you say \"PAIR DONE\", Mexicans will understand: \"PERDON\";.( Sorry). Try the next ones.\n 1. BOY AS N R *VOY TO CENAR I'm gonna have dinner\n 2. N L C JOHN * IN THE SILLON ON THE ARMBAIR\n 3. BE A HOPE AND SON *VIEJO PANZON Fat Old man\n 4. THIS S POOR AS STUNT AIR E US *DICES PURAS TONTERIAS You're saying dumb things\n 5. S TOY TREE STONE *ESTOY TRISTON I'm kinda sad\n 6. LOST TRAP EAT TOSS * THE TRAITS The little rags\n 7. A KEY EYE POOR AGREE JUG *AQUI THERE'S PURA GRILLA There's only politics around here\n 8. DESK CAN SAW *DESCANSA (You) rest\n 9. AS SAY TOON AS *ACEITUNAS Olives\n 10. CELL EYE JUG, ONE A WHAT TOE *CELAYA GUANAJUATO Celaya, Guanajuato (a City in central Mexico)\n 11. BE A HAS R WHEN THERE US OLD GUYS FOLLOWING Arguing Bitches\n 12. EAT AT LOSS UGH WACK CAT TESS *COME THE WATER EAT THE AVOLVED\n 13. THE HEAD THE STAR MALL LESS STAN DOE\n * # Stop being muffled Stop bugging me #\n 14. KIT AT TELL LOSS WAR AT CHESS *Remove the EARTHS take off your sandals\n 15. BALL ADD THE PAY JAZZ SAD US *SILLY STuff PAYING BALL\n 16. NO CHIN CHESS\n * NO CHANGES Quit fucking around\n 17. T N S L P P B N T S O *THE PIPE IS GOOD YOU HAVE A HARD ONE 18.- POOH ROW PED O\n * PURE PEDO Its all bull shit 19.- S TAZ PEN THE JOH\n * ESTAS PENDEJO You are a dumb ass 20.- RASCAL P TOW\n * Scratch the dick 21.- TABOO N O\n * 'TA GOOD IT's ok 22.- A KEY'S TATOO ONE CUM ON EIGHT\n * AQUI 'STA TU JUAN CAMANEY Your lover is here 23.- PASS A LASS SHELL ASS\n * PASS THE CCHELAS Pass the beer 24.- S TOY SO LAP ASS\n * I'm all alone 25.- Pass to LASS ALL SAW\n * PASS THE SALSA Pass the willow 26.- EAT TOSS\n * COMES LOS TAQUITOS You eat the little tacos 27.- EYE HALL IS CONE O TEAR A HESS\n * AY JALISCO DOESN'T RAY YOU Famous Mexican saying 28.- KIT AT TELL LOSS CAN L LOSS\n * QUITATE LOS CANELOS Take of your panties 29.- L GATT E TOW\n * The kitten 30.- WELL S TO SOAP O\n * SOUNDS TO SOPO You small like sweet 31.- A PEST ASS ALL COLE\n * You stick like alcohol 32.- TELL OR LAB AS\n * TE LO LAVAS Wash it (as in your ass) 33.- TEN GO SAP AT TOSS EAT TALL E AN OZ\n * TENGO ZAPATOS ITALIANOS I have italian shoes 34.- BE GOAT TESS THE RAN CHAIR O\n * BIGOTES DE RANCHERO Red neck moustache 35.- TEAR EGG ALL OR LASS CAN E KEY TAZ\n * TE REGALO LAS CANIQUITAS I give you the little marbles 36.- S TAZ B N GORE DOUGH\n * ESTAS BIEN GORDO You are very fat 37.- SOME US LOSS MASS CHIN GUN S\n * SOMOS LOS MAS CHINGONES We are the best of the best 38.- LAW S TAZ SUE RAN DOUGH\n * LA ESTAS ZURRANDO You are fucking it up 39.- TELL O PRO MET O\n * I promise you I promise you 40.- DOES TACK EAT TOSS E FREE HALL S\n * Two little tacos and beans 41.- Low ASS M oz N TWO WHAT TOE?\n * WE DO IT IN YOUR FOURTH? Shall we make it in your room? 42.- L WHO GO RAN C O\n * THE RANCE PLAY The rotten juice 43.- MASS CAR EAT A SAW GRAD AH\n * MASCARITA SAGRADA Name for famous wrestler in Mexico 44.- TELL O BOY A IN CRUISE TAR\n * TE LO VOY A INCRUSTAR I'm going to insert it in you 45.- S TOY AS TALL A MAD RE\n * I'M UP TO MOTHER I'M FED UP.\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos. Las citas extensas detectadas en inglés se conservan en la versión inglesa y se traducen directamente del inglés en la versión francesa; la detección del idioma también requiere revisión.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 53,
+    "pipeline_version": 2,
+    "preserved_characters": 166,
+    "english_quotations": 17,
+    "english_quotations_checked": true
+  }
+}

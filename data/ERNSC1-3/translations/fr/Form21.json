@@ -1,0 +1,26 @@
+{
+  "form": "Form21",
+  "title": "La musique que vous entendez dans le Limbo",
+  "status": "draft",
+  "source_sha256": "be8057ebdcd4a2cf302d4b7000338303551e2525897ed05eb7c2a8483df91e9c",
+  "text": "             Mais pourtant, Radiohead est un bon groupe, avec de la bonne musique (en ce moment je suis en train d'écouter Subterranean Homesick Alien).\n\n               Pourquoi je fais tout ça ? Pourquoi je brûle mes cils en regardant des lettres microscopiques d'un livret ? Dans cette vie, celui qui ne pense pas perd. Il faut garder les yeux ouverts, voir TOUT. Et être un peu paranoïaque aide après tout. Si vous pensez que tout cela est délirant, regardez le film Conspiracy Theory (Le complot) et mourez de peur.\n\nplus heureux plus productif confortable ne pas boire trop d'exercice régulier à la gyn (3 jours par semaine) obtenir sur un meilleur avec votre employé associé contemporains à l'aise manger bien (plus de dîners à micro-ondes et de graisses saturées) un patient meilleur conducteur une voiture plus sûre (le sourire de bébé dans le siège arrière) bien dormir (pas de mauvais rêves) pas de paranoïa prudent à tous les animaux (ne jamais laver les araignées dans le trou) garder en contact avec de vieux amis (joy un verre de temps en temps) va frecuently vérifier crédit à (moral) banque (trou dans le mur) favorise pour les faveurs fond mais pas dans l'amour charité ordres debout le dimanche ring road supermarché (pas tuer des papillons ou mettre de l'eau bouillante sur les fourmis) lavage de voiture (également un dimanche) pas peur de l'ombre sombre ou midi rien si ridicule adolescent ou désespéré rien si enfantine à un meilleur rythme plus lent et plus calculé aucune chance d'échapper maintenant travailleur indépendant concerné (mais impuissant) un membre habilité et informé de la société (pragmatisme pas idéalisme) ne pleurera pas en public moins de chances de maladie pneus qui s'accrochent dans le humide (shot de bébé attaché dans le siège arrière) un bon souvenir pleure encore à un bon film embrasse toujours avec salive pas vide et frénétique comme un chat attaché à un bâton qui s poussé dans la merde d'hiver gelée (la capacité de rire de faiblesse) installateur calme, guéri et plus productif un porc dans une cage sur antibiontics\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos. Las citas extensas detectadas en inglés se conservan en la versión inglesa y se traducen directamente del inglés en la versión francesa; la detección del idioma también requiere revisión.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 10,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations": 3,
+    "english_quotations_model": {
+      "model": "Helsinki-NLP/opus-mt-en-fr",
+      "conversion": "michaelfeil/ct2fast-opus-mt-en-fr",
+      "revision": "55bcef18761227161433d86b81bbbcd9d813b429"
+    },
+    "english_quotations_checked": true
+  }
+}

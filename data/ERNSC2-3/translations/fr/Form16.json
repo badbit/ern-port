@@ -1,0 +1,20 @@
+{
+  "form": "Form16",
+  "title": "Info",
+  "status": "draft",
+  "source_sha256": "9d0576ee36891b6bd118cffaa9d70cac1ea6fb71e88463bcddc7063e1c35f8ba",
+  "text": "L'expulsé a été... Pour des raisons qui ont déjà été expliquées dans d'autres articles. aCiDBoy est le suivant, à moins que vous ne fassiez quelque chose pour vous sauver d'une expulsion sûre...\n\nSi vous pensez que vous méritez d'être dans ERNT et que vous pouvez faire quelque chose pour lui, n'hésitez pas et remplissez la demande qui a été incluse dans El Radiaktivo Newz passé. Dans ce numéro, il ne vient pas parce que Karn Evil 9 m'a posé de nouvelles questions que nous pouvons ajouter, mais pour des raisons de temps, je n'ai pas pu... Donc tu sais...\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 5,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

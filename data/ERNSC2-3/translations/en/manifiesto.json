@@ -1,0 +1,20 @@
+{
+  "form": "manifiesto",
+  "title": "FEEDBACK",
+  "status": "draft",
+  "source_sha256": "f728a76d6ddcc3ba3db0d677d77823319ea5910f8cf7584229af3415f28b3b12",
+  "text": "FEEDBACK\n\nNow it was something practically dead — pity, it seems our four readers did not want to write.\n\n---------------------------------\nFrom anonso Fri Dec 10 17:39:16 1999 X-Appearly-To: badbit@yahoo.com via mdd103.yahoomail.com X-Sender: eralo@la-cronica.com.mx Date: Fri, 10 Dec 1999 17:39:16 -0800 To: badbit@yahoo.com From: anonso <eralo@la-cronica.com.mx> Subject: What is it????\n\nDear Badbit, first of all don't stain your life with a betrayal, second we thank you very much for your collaborations, but at no time did we promise you to publish how much article you sent, if I remember correctly the article you sent did not say anything concrete just limited to making a short story of the subject and left the story incomplete... Rule number one in journalism: When you start a terminal story, don't leave it in continuation and short use language to make it common for all people.. And never write something thinking that the reader already knows some of the information. As long as you make a note you try to make it complete, without missing any details, because this is precisely what gives us advantage over other media...\n\nWell waiting for another article that documents us better and just add I say goodbye in the most friendly way...\n\n---------------------------------\n<BadBit> Well, this is an answer to an email I sent him saying that if they didn't publish my articles they would wish they weren't born etc. because I hadn't published the phraking article I made especially for the chronicle.And I privately answered this post with another article (a summary version of the article \"Linux\" that appears in this same Radiaktivo.) I hope that if \"it documents us better.\" Ah! And I thought it was quite right of me to have violated precisely the number one rule of journalism.\n\nUnfortunately this was all that came... by mail, as I held talks in person with DEPRAVADO (as I mention in \"What's New?\") with a certain Adrian and other readers. I'll have to write something about it...\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 12,
+    "pipeline_version": 2,
+    "preserved_characters": 77,
+    "english_quotations_checked": true
+  }
+}

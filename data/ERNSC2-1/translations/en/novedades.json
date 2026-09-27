@@ -1,0 +1,20 @@
+{
+  "form": "novedades",
+  "title": "News: Episode II",
+  "status": "draft",
+  "source_sha256": "7077520b8fca3b0f5f06b3489c8565a81f2a1257587f66eadfc968f8f1f69679",
+  "text": "The empire has won the war of the clones. Anakin Gates has fallen on the dark side and has become Darth Gates, Microsoft owns the domain of Operational Sites. Gates has helped chase down and eliminate Hackers, the Guardians of Peace and Online Justice.\n\nThe empire has prepared its new deadly workstation: Windows 2000, an Operating System capable of making useless even the fastest microprocessor 686. The situation becomes desperate and rebellion is formed.\n\nAmong the rebels are reborn the almost extinct Hackers and the group \"El Radiaktivo Newz Team\" is formed that will try to fix the conflict...\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 6,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "form": "manifiesto",
+  "title": "What are Easter Eggs?",
+  "status": "draft",
+  "source_sha256": "8d2221fc48293e448c04473191fbb6d8e18a59c0d53e34a2428aecac6299f24d",
+  "text": "Friday 30 April (congratulations :P) 1999 at 7:56 p.m.\n      \n                  \n                         +-----------------+                                  \n                         |\"lOs eAsTeR eGgS\"|\n                         +-----------------+                                    \n    \n        \n            :P pOr: \"kIbItZeR\"\n\n\tIMaGiNaTe kE LleGaS a Un lUgAr dEsKoNoCiDo Y dEjAs tU mArKa En aLgUn lUgAr pArA kE oTrO vEa kE eStUvIsTe aHi y kE eStAs bieN k-BrOwN... Or kOmO lOs gRaFfItErOs, kE kIeReN rAyAr eL lUgAr mAs aLtO pArA kE tOdOs sEpAn kE eLlOs fUeRON..\n\n   POS mAs O mEnOs Es Lo kE pIeNsAn lOs pRoGrAmAdOrEs dE sOfTwArE kUaNdO hAcEn uN pRoGrAmA nUeVo, dEjAn sU hUeLLA eN aLgUn lUgAr rEcOnDiTo dEl pRoGRAmIlLa, pArA kE aLgUiEn lO vEa (sI eS kE lO eNkUeNtRa). eErO wHy tHe hElL eLlOs hIcIeRoN eSa iNsIgNiFiKaNtE kOsA? pOs kIeN sAbE, pErO eL hAcEr aLgO kE hA lLeVaDo mUcHo tIeMpO and eSfUeRzO, dEbE sEnTiRsE pArEcIdO A lA lA lUnA pOr pRiMeRa vEz, and:\n\n<pRoGrAmAdOr1> Oye kOmPa, hAy kE dEjAr nUeStRa hUeLLA!\n<pRoGrAmAdOr2> pOs arRe cArNaL, pErO nO nOs dEjAn,\n<pRoGrAmAdOr1> And kE tAl sl lO eSkOnDeMoS!\n<pRoGrAmAdOr2> SaLe Pues!! a l 'tA JuImOnOs!\n\nsEgUrAmEnTe eSo eS lO kE pIeNsAn lOs pRoGrAmAdOrEs aL tErMiNaR eL pRoGrAmA... kOmO lO kE pAsO kUaNdO sE dEsKuBrIo eL \"Hall oF tOrTuReD sOuLs\", kE eStAbA eL eXcThe 95, and kE hiZo kE tOdOs kReYeRaN kE Bill gAtE eRa l antIcRistO (yO tO tOdAvIa kReO).\n\n---------------rEkIsItOs pArA sEr uN eAsTeR eGg.-----------------------\n\n1.- kE nO eStE dIcHo eN eL mAnUaL dEl pRoGrAm o eN lOs .hlp\n\n2.- kE eN tOdAs lAs mAkInAs sIrVa iGuAl.\n\n3.-kE eNtReTengA!! :P\n\n4.- iNtErErEsAdOs pReSentArSe kOn sOlIcItUd lLeNa a..... :P jAjA!\n-----------------------------------------------------------------------\n\npArA eL kE kIeRa dIvErTiRsE, vIsItEn eStA dIrEcCiOn,+ dOnDe vIeNe uNa dOtAcIoN kOmPlEtA de \"hUeVoS dE PAsKUA\" dE tOdOs lOs ⁇ sOFtWareS HaBiDoS and pOr HaBeR...\n                                    |\n                                                    |\n---------------------------www.eeggs.com------------+------------------\n\nsO, sOrRy kE lEs eSkRiBa kOn mAyusKuLaS and mInUsKuLaS pErO aLgO lE pAsA a mI pC, tAlVeZ pOr sEa pOrKE lE pArPadeA eL fOkIllLo dEl \"cAps lOcK\"\n\nsI tieNeS aLgUnA dUdA, eSkRiBeMe to:\n++++++++++++++++++++++++++||||||||||||||||||||+++++++++++++++++++++++++\n++++++++++++++++++++++++++++kIbItZr@yAhOo.CoM++++++++++++++++++++++++++\n++++++++++++++++++++++++++||||||||||||||||||||+++++++++++++++++++++++++\n                                                                              \n  \n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 19,
+    "pipeline_version": 2,
+    "preserved_characters": 772,
+    "english_quotations_checked": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "form": "Form15",
+  "title": "#Banano'sBar",
+  "status": "draft",
+  "source_sha256": "bc70d0858e0123b23c4aa4e929ebd84ce737daf1de92839c0ca999913d5b1295",
+  "text": "*** FaS has equit IRC (ping timeout for FaS[154.135.002.5] ⁇ )\n\n<BadBit> Being mysterious takes advantage of another human psychological behavior: CURIOSITY, human beings cannot bear to ignore something or remain in doubt.\n\n<BadBit> Exactly, that's what I got the most attention to, and I keep doing it. For example, I've been saying inconsistent things, but mysterious things and people stick to you like flies.\n\n<BadBit> I've also sung the whole Banana's Bar song and everyone's asking me what it is. Another idea is to send weird files through the dcc, and you're not going to finish it off from so many private ones that they're going to make you. One of the best ideas is to tell jokes (good), so you get the attention completely.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 7,
+    "pipeline_version": 2,
+    "preserved_characters": 27,
+    "english_quotations_checked": true
+  }
+}

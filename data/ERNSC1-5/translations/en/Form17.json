@@ -1,0 +1,20 @@
+{
+  "form": "Form17",
+  "title": "Yellow Section - El Radiaktivo Newz",
+  "status": "draft",
+  "source_sha256": "c762f4c917b2c728657af155176179e5b381124fbf0a498578d284f8a80d2a39",
+  "text": "      El Radiaktivo Newz requests helpers, we also have a life outside the computer even if it doesn't look like it. Those interested please send an email to ernt@bigfoot.com telling which area they specialize in. Read the Solicitud.txt file to answer the questionnaire.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 3,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

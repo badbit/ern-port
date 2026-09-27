@@ -1,0 +1,20 @@
+{
+  "form": "Form8",
+  "title": "Les lois de Ctrl + Alt + Del",
+  "status": "draft",
+  "source_sha256": "ab820b4c3707e78b332c17ec5dc0f8e94287d1116c49c4b408409b766541117c",
+  "text": "Les deux phrases les plus répétées et les plus fausses de la programmation: \"Cette occasion va bien se passer\" et \"Je viens de trouver le dernier bug.\"\n\nTous les programmeurs sont optimistes, jusqu'à ce qu'ils terminent leur programme.\n\nChaque programme intéressant a au moins une variable, une procédure, un loop... et des forces un bug.\n\nLes ordinateurs ont toujours une excuse, pas les programmeurs.\n\nPeu importe combien de temps vous avez essayé la version finale d'un programme, les bugs apparaîtront dans la présentation au public. (loi Microsoft).\n\nTout programme a au moins deux objectifs: l'un pour lequel il a été écrit et l'autre pour lequel il ne l'a pas été.\n\nL'utilité d'un logiciel est inversement proportionnelle au nombre d'utilisateurs.\n\nIl est impossible de faire un programme 100% contre des idiots, car ceux-ci sont très ingénieux.\n\nLe pire des programmes est la documentation.\n\nD'habitude, plus d'un programmeur est nécessaire pour changer un foyer.\n\nLes programmeurs ne meurent pas, ils ne sont perdus que dans le processus.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 11,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

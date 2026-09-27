@@ -1,0 +1,20 @@
+{
+  "form": "Form2",
+  "title": "Résumé",
+  "status": "draft",
+  "source_sha256": "3cf3865e79b38549a5bf489cab972a74bb71b57f0504eb0ff031d17346b3cce7",
+  "text": "          Bienvenue dans ce nouveau numéro de El Radiaktivo Newz. Cette section était auparavant l'index, mais je l'ai remplacé par le résumé du contenu de ce numéro, mais avant, les changements du premier numéro à celui-ci.\n\n           Premier: Le nom. Comme je sais que tu ne l'as pas remarqué, je vais te dire que le nom du magazine est passé de \"El Radiactivo News\" à \"El Radiaktivo Newz,\" super-différence, mais je pense que c'est mieux. DJ-HELL a déjà écrit un article insignifiant (666) et ce sera sa colonne. Dans ce numéro, j'ai négligé le temps que j'avais pour le faire, et j'ai passé un bon moment à te jeter si je faisais quoi que ce soit pour le magazine, jusqu'à ce que j'ai réalisé que le mois de septembre était déjà terminé et je voulais que le magazine sorte en octobre (presque peu importe que personne ne le lise).\n\n            Et devinez quoi ? Le menton Target a écrit l'article qu'il m'a dit de faire. Bien que je n'aie pas pu mettre tout ce que je voulais, j'ai appris des choses assez belles au cours des deux mois qui ont suivi la revue, et je les lui montrerai dans le prochain numéro.\n\n             Maintenant à la raison de cette section, le résumé. Le premier article des lois de l'informatique est très comique, il traite des choses qui arrivent toujours, elles sont inévitables. Quelque chose sur les virus et un dictionnaire sur le CRI, j'ai maintenant donné beaucoup d'espace à la nouvelle colonne #Banano'sBar, parce que l'un des domaines où vous ne pouvez pas arrêter d'apprendre est le CRI. Au sujet des virus, je vais écrire plus, maintenant ce n'était que l'introduction, la zone avec password était pour des raisons de (ma propre) sécurité, un hacker doit être parano (bien que je sois schizophrène simple paranoïde, plus que suffisant.)\n\n             J'ai parlé avec des gens sur le chat et j'attends une réponse d'un hacker que j'ai rencontré qui pourrait écrire sur le magazine. J'espère dépasser les limites de Visual Basic et faire un magazine avec plus de contenu et moins d'espace disque.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 15,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

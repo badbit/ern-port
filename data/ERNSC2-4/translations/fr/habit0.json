@@ -1,0 +1,20 @@
+{
+  "form": "habit0",
+  "title": "HaBit0",
+  "status": "draft",
+  "source_sha256": "f5ff7e642b1fc4f9bee4114d835b06993e44f0c5a1f99f9a5a94e9574813a2d4",
+  "text": "Les Aventures de HaBit0\n\nPar BadBit CHAPITRE VI - La bibliothèque fantôme\n-----------------------------------\n\n- Il a pensé à HaBit0- Eh bien, peu importe, tôt ou tard, il va me trouver.\n\nHaBit0 a suivi la route indiquée sur la carte, il n'y a pas eu de complication supplémentaire, mais quand il est arrivé à l'endroit marqué, il n'y avait pas de bibliothèque, même aucun signe d'entrée.\n\n- Quoi ?\n\nHaBit0 a revu la carte, oui, elle était au bon endroit, mais... il n'y avait pas de bibliothèque. Il y avait peut-être une trappe sur le sol pour l'accéder. HaBit0 a examiné avec prudence.\n\n- Rien...\n\nEnsuite, il a demandé à quelqu'un, mais il n'était pas sûr. Bien qu'ignorant les hackers, il a supposé que ce n'était pas un sujet qui devait crier aux quatre vents.\n\nIl a décidé qu'il valait mieux revenir avec sa thèse et lui dire ce qui s'est passé. Peut-être y avait-il une erreur (une chose très improbable dans un monde aussi précis).\n\nAprès un moment, HaBit0 est revenu dans le salon de la renommée, mais il s'est passé quelque chose d'étrange: il n'y avait pas de thèse... quelque chose de très étrange était en train de se passer.\n\nHaBit0 a décidé de retourner au lieu indiqué sur la carte. Il a attendu qu'un de ces programmes de protection et de confinement soit mis en place et a demandé.\n\n- Désolé, j'ai eu cette carte et on m'a dit qu'il y avait une bibliothèque ici, mais il n'y a rien ici, le programme a gardé un silence anormal.\n- - Il a répondu en interrompant HaBit0 - Pourquoi essayais-tu d'entrer ?\n- Ils m'ont dit que je trouverais toutes les connaissances que je voulais.\n- Ils t'ont dit des mensonges: Il n'y a rien d'autre que des traîtres! Maintenant, va-t'en et n'y pense plus. Ce n'est pas sain pour un enfant de ton âge.\n\nHaBit0 a obéi par peur de se mettre dans d'autres problèmes. Apparemment, il n'y a pas de bibliothèque... s'il y en a eu, il n'y en a plus. Pourquoi la thèse vous a-t-elle dit où se trouvait une bibliothèque inexistante et interdite ?\n\nIl y avait HaBit0 dans ces vibrations, quand plusieurs de ces processus de protection et de confinement sont arrivés. Ils se sont approchés de HaBit0. Qu'est-ce qu'ils voulaient ? Et après ce qui semblait être une vérification, on lui a demandé:\n\n- C'est toi qui cherchais la bibliothèque ?\n- Oui. Pourquoi ?\n- Tu vas devoir venir avec nous.\n- Où ? Je ne peux pas...\n\nAprès ce court dialogue, HaBit0 a été emmené dans un type de centre d'information, a enregistré toutes ses données, CRC, longueur, âge, etc., et a été averti qu'il n'y avait plus aucune enquête sur cette bibliothèque ou sur les pirates. Ils l &apos; ont ensuite sorti du centre d &apos; information et l &apos; ont laissé dans un endroit totalement inconnu. Ça ne ressemblait pas à ceux que j'avais vus auparavant.\n\n- Et maintenant plus perdu que je n'étais avant. - Il pensait HaBit0.\n\n\n-----------------------\nContinuez...\n\n\nCommentaires, suggestions, etc <badbit@yahoo.com>\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 42,
+    "pipeline_version": 2,
+    "preserved_characters": 84,
+    "english_quotations_checked": true
+  }
+}

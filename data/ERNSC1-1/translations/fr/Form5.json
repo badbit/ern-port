@@ -1,0 +1,20 @@
+{
+  "form": "Form5",
+  "title": "El Radioactivo News - Bienvenue ][",
+  "status": "draft",
+  "source_sha256": "7c41ecf2772e5a6b7c891f3b1c3c54c9f14dd60c455bec3e218cf562167ad60f",
+  "text": "                   En plus des informations que vous trouverez ici, je compte ajouter des fichiers, dont certains seront chiffrés avec le programme Crypt - o - Text, que j'essaierai de vous fournir plus tard. Voici un exemple de fichier chiffré avec Crypt - o Text :\n\n                Je n'intégrerai pas beaucoup de fichiers de ce genre dans la revue, pour qu'elle reste peu volumineuse. Au cas où, vous pouvez télécharger Crypt - o - Text à l'adresse www.owt.com/users/rsavard/software.html. Cette adresse est un peu ancienne, mais je crois qu'elle fonctionne encore.\n\n                      Chaque édition de cette revue qui n'est pas distribuée sur Internet contiendra pas mal de fichiers, car je ne peux pas me permettre de transmettre autant de mégaoctets sur Internet. En compensation, j'inclurai de petits fichiers dans chaque numéro ; une fois réunis, ils formeront un gros programme.\n\n             J'espère pouvoir ajouter un écran spécial pour tous les fichiers et l'exclure, au moins en partie, de la version Internet. Beaucoup de ces fichiers sont dangereux et ne doivent pas être ouverts ni exécutés sans avoir lu les instructions.\n\n             Outre les rubriques consacrées aux hackers, aux crackers, etc., il y en aura d'autres, plus ou moins liées à ces sujets. Elles pourraient porter sur la fabrication de bombes, la fraude à la carte bancaire, etc.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos. Revisión parcial: «nos se deben» se interpreta como errata de «no se deben»; se restituye la negación. Se corrigieron también formulaciones de la traducción automática. El original permanece intacto.",
+  "generation": {
+    "editorial_changes": true,
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 10,
+    "pipeline_version": 2,
+    "preserved_characters": 0
+  }
+}

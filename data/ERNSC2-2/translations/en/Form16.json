@@ -1,0 +1,20 @@
+{
+  "form": "Form16",
+  "title": "Info",
+  "status": "draft",
+  "source_sha256": "b97e8e8e8d1dc83644424fd0e02c4a613fc3f07046036d7908e3bad99b762a2d",
+  "text": "It goes without saying that many people were expelled without warning, because they did nothing and entered with a lever. We won't have loose members again, or they don't know much (so take care of the rest). If you were a member of ERNT and you don't get on the list anymore, Sorry, that's my life.\n\nBut, now that there's been a lot of people cut, we're asking for people again. So this is your chance to stand out for something. We are also willing to absorb small groups that were beginning.\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 6,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

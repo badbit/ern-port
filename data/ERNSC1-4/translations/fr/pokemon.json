@@ -1,0 +1,20 @@
+{
+  "form": "pokemon",
+  "title": "POKÉMON",
+  "status": "draft",
+  "source_sha256": "102fb1bdf0595e39dfc4fe0003eb66e1eee72cae26cf5aa53cc00beeb0c32e30",
+  "text": "                  POKéMON et un jeu vidéo qui a provoqué la sensation en japon, mais n'a pas été si populaire en Amérique, en fait, c'est un jeu excellent. Sa plate-forme originale était le Game Boy, mais il a eu tellement de succès, qu'il y a des versions pour Nintendo 64. Quelque chose de curieux de ce jeu, c'est que malgré avoir plus de trois ans de sortir, il continue à vendre (et pirater) comme nouveau.\n\n                 Le nom du jeu provient de \"Pocket Monster\" ou Mountruo de poche (ne pas confondre avec \"Monsters in my pocket\"). Le jeu consiste à \" écrire \" à des créations appelées POKéMON, que certaines personnes utilisent comme animaux de compagnie, mais vous les utilisez pour combattre.\n\n                 Chaque fois qu'un pokemon se bat contre un autre pokemon, le pokemon vainqueur obtient des points d'expérience qui, lorsqu'ils sont accumulés, se rendent au pokemon le plus fort, le plus agile, etc.\n\n                   Tu ne peux pas te permettre de ne pas jouer à ce jeu. Il est excellent. Vous pouvez le télécharger sur Internet en forme de ROM et le jouer avec l'émulateur. Une autre chose curieuse, c'est qu'il existe plusieurs versions du jeu: La rouge, La verte, La jaune, La bleue, et l'or. Chacune d'entre elles me semble identique, je ne les ai pas trouvées très différentes.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 11,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

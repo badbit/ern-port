@@ -1,0 +1,20 @@
+{
+  "form": "Form3",
+  "title": "Editorial. (Company with uranium)",
+  "status": "draft",
+  "source_sha256": "794d4c30bf16c32e9d51a668fd6e806a1e35ba0d08c1278d692231cacddf259e",
+  "text": "With the server hacking boom, you don't know what to think. More and more news shows that hackers have knocked down more servers, destroyed more pages and erased more information... Hackers are bad, then!\n\nI think I'm getting more and more away from destructive practices to get into constructive ones. I still see some people asking, \"How can I get into another computer?\" or \"How do I get passwords?\"\n\nWhat for? To enter and erase everything for the sole purpose of nothing? No, gentlemen, that's not funny. Anyone can do it. But I would like you to learn how to program to do your own things and not depend on others. We live in a world full of lickers and kiddies scripts...\n\nEven everyone's idol, Kevin Mitnick, doesn't follow the ethics of hackers, but of course, that has nothing to do with the injustices they've done to him. Anyway, I intend to refrain from doing destructive hacking. I'd rather do things for good, like this...\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 14,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

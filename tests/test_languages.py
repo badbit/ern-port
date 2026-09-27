@@ -12,6 +12,7 @@ from unittest.mock import patch
 from ernreader import i18n, state
 from ernreader.launcher import Launcher, issue_label
 from ernreader.translations import load_drafts, source_text
+from ernreader.search import build_index
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -38,11 +39,14 @@ class LanguageTests(unittest.TestCase):
                 self.assertTrue(i18n.tr(key, language, count=2, year='I', number=1, path='data'))
 
     def test_bundled_drafts_match_originals(self):
+        expected = {(d.issue_id, d.form_name) for d in build_index(str(ROOT / 'data'))}
+        self.assertEqual(len(expected), 245)
         for language in ('en', 'fr'):
             drafts = load_drafts(ROOT / 'data', language)
-            self.assertEqual(len(drafts), 5)
+            self.assertEqual({(d['issue_id'], d['form']) for d in drafts}, expected)
+            self.assertEqual(len(drafts), len(expected))
             self.assertTrue(all(not d['stale'] for d in drafts))
-            self.assertTrue(all(d['status'] == 'draft' for d in drafts))
+            self.assertTrue(all(d['status'] in ('draft', 'reviewed') for d in drafts))
             self.assertTrue(all(d['notes'] for d in drafts))
         # VB serializes controls in reverse order; read from top to bottom.
         source = source_text(ROOT / 'data/ERNSC1-1', 'Form3')
@@ -86,11 +90,18 @@ class LanguageGUITests(unittest.TestCase):
                 app.open_translations()
                 window = app._translation_window
                 app.root.update()
-                self.assertEqual(len(window.records), 5)
+                self.assertEqual(len(window.records), 245)
                 self.assertIn('awaiting review', window.status.cget('text'))
+                window.wrap_check.invoke()
+                app.root.update()
+                self.assertEqual(window.original.cget('wrap'), 'none')
+                self.assertEqual(window.translated.cget('wrap'), 'none')
+                self.assertTrue(all(bar.winfo_ismapped() for bar in window._horizontal_scrollbars))
+                window.wrap_check.invoke()
+                self.assertEqual(window.translated.cget('wrap'), 'word')
                 window.language_var.set('fr')
                 window.reload()
-                self.assertEqual(len(window.records), 5)
+                self.assertEqual(len(window.records), 245)
                 app._change_language('Français')
                 app.root.update()
                 self.assertEqual(search.top.title(), 'Rechercher dans la collection')

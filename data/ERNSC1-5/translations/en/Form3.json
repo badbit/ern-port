@@ -1,0 +1,20 @@
+{
+  "form": "Form3",
+  "title": "Editorial. (Companie with milk)",
+  "status": "draft",
+  "source_sha256": "57aef4d9e34699025ddc6dad234f98553642c4a73a2c42069ef97561818451c5",
+  "text": "                Now I want to tell you about a GENIAL program that is the best thing that could have happened to Windows, it's called LiteStep, which is a program that changes the look of Windows and makes it more digestible. It takes the taskbar off and puts a bar with buttons (very eye-catching by the way). Apart from that, CUADRUPLICA the monitor space making 4 virtual desktops, is INDISPENSABLE for hackers who have to settle for Windows while searching for Linux.\n\n                To download this amazing program, go to: www.litestep.org and pass if you know where to download Linux Tell us!!!!",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 4,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

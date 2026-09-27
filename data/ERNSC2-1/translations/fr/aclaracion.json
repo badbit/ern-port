@@ -1,0 +1,20 @@
+{
+  "form": "aclaracion",
+  "title": "Clarification marque Diablo",
+  "status": "draft",
+  "source_sha256": "481b532c884ea4da7d6d069fa26bfc29a61c0e22f5950c105999a3a2325b836b",
+  "text": "Avant de faire quoi que ce soit, je voudrais préciser que: Nous ne sommes pas responsables des actions et des conséquences que l'utilisation (et l'utilisation abusive) des informations contenues dans ce magazine entraîne. Il est bon de l'avoir pour en savoir plus, mais certaines techniques présentées ici ne doivent pas être pratiquées parce qu'elles peuvent causer des dommages à des biens d'autrui, des dommages directs ou indirects à des personnes. Certains conseils sont illégaux dans certains pays.\n\n             J'écris ça pour sauver notre peau au cas où tu aurais pu faire quelque chose d'insouciant, et puis tu pleures que je te l'ai dit. Chacun sait ce qu'il fait. En outre, je ne garantis pas le fonctionnement de ce programme ni les informations qui y sont contenues, si vous êtes déchiré l'ordinateur, là-bas tuuuu!\n\n             Si vous voulez copier l'un de ces articles, vous pouvez le faire, mais vous devez juste mentionner où vous l'avez pris et mentionner qui l'a écrit, si vous avez dit que vous avez écrit nos articles, vous mourrez, maintenant que vous passez une bonne journée.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 7,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

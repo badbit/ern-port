@@ -87,6 +87,13 @@ class TranslationWindow:
                                bg=theme.BUTTON_FACE, fg=theme.WINDOW_TEXT,
                                font=theme.ui_font(9))
         self.status.pack(fill="x", padx=8)
+        self.wrap_var = tk.BooleanVar(value=True)
+        self.wrap_check = tk.Checkbutton(
+            self.top, text=i18n.tr("wrap_lines", language), variable=self.wrap_var,
+            command=self._set_wrap, bg=theme.BUTTON_FACE, fg=theme.WINDOW_TEXT,
+            font=theme.ui_font(8))
+        self.wrap_check.pack(anchor="w", padx=8)
+        self._horizontal_scrollbars = []
         panes = tk.PanedWindow(self.top, orient="horizontal", sashwidth=8, bg=theme.BUTTON_FACE)
         panes.pack(fill="both", expand=True, padx=8, pady=8)
         self.original = self._pane(panes, i18n.tr("original", language))
@@ -100,11 +107,24 @@ class TranslationWindow:
         frame = tk.Frame(parent, bg=theme.BUTTON_FACE)
         tk.Label(frame, text=title, anchor="w", bg=theme.BUTTON_FACE,
                  fg=theme.WINDOW_TEXT, font=theme.ui_font(9, bold=True)).pack(fill="x")
-        text = ScrolledText(frame, wrap="word", width=40, font=theme.ui_font(10),
+        text = ScrolledText(frame, wrap="word", width=40, font=theme.mono_font(theme.s(10)),
                             bg=theme.WINDOW, fg=theme.WINDOW_TEXT)
+        horizontal = tk.Scrollbar(frame, orient="horizontal", command=text.xview)
+        text.configure(xscrollcommand=horizontal.set)
         text.pack(fill="both", expand=True)
+        self._horizontal_scrollbars.append(horizontal)
         parent.add(frame, stretch="always")
         return text
+
+    def _set_wrap(self):
+        wrap = self.wrap_var.get()
+        for widget in (self.original, self.translated):
+            widget.configure(wrap="word" if wrap else "none")
+        for scrollbar in self._horizontal_scrollbars:
+            if wrap:
+                scrollbar.pack_forget()
+            else:
+                scrollbar.pack(side="bottom", fill="x")
 
     @staticmethod
     def _set(widget, value):

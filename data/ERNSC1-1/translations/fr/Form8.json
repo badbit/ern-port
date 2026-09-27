@@ -1,0 +1,26 @@
+{
+  "form": "Form8",
+  "title": "The ethics of hacking",
+  "status": "draft",
+  "source_sha256": "32ba8e1d6c3ccb74962826df073614ce3694e0045841f2d9d40d3a629d081ebe",
+  "text": "            Tout d'abord, certaines personnes peuvent ne pas penser que je suis entièrement qualifié pour dire, principalement parce que je ne me considère pas encore comme un hacker. J'apprends encore les cordes, mais je pense avoir une très bonne idée de ce qu'est un vrai hacker. If I'm wrong, let one correct me...\n\n            Les vrais hackers sont intelligents, ils doivent l'être. Soit ils font vraiment très bien à l'école parce qu'ils n'ont rien de mieux à faire, soit ils ne font pas si bien parce que l'école est terriblement ennuyeux. Et ceux qui s'ennuient ne sont pas comme ça parce qu'ils se fichent d'apprendre quoi que ce soit. A true hacker wants to know everything. Ils s'ennuient parce que les écoles enseignent les mêmes choses ternes encore et encore, rien de nouveau, rien de difficile.\n\n             Les vrais hackers sont curieux et patients. Si vous ne l'êtes pas, comment pouvez-vous travailler si dur à pirater un seul système pour même un petit PEEK à ce qui peut être sur elle?\n\n              Un vrai hacker NE PAS entrer dans le système pour tout tuer ou vendre ce qu'il obtient à quelqu'un d'autre. Les vrais hackers veulent apprendre, ou veulent satisfaire leur curiosité, c'est pourquoi ils entrent dans le système. Pour chercher dans un endroit où ils n'ont jamais été, pour explorer tous les petits coins de monde et les crans d'un monde si contrairement à la fosse à fosses ennuyeuses dans laquelle nous vivons. Pourquoi détruire quelque chose et enlever le plaisir que vous avez eu à quelqu'un d'autre ? Pourquoi faire tomber le monde entier sur les quelques vrais hackers qui ne croisent pas les lignes téléphoniques avec une intention malveillante ?",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos. Las citas extensas detectadas en inglés se conservan en la versión inglesa y se traducen directamente del inglés en la versión francesa; la detección del idioma también requiere revisión.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 15,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations": 13,
+    "english_quotations_model": {
+      "model": "Helsinki-NLP/opus-mt-en-fr",
+      "conversion": "michaelfeil/ct2fast-opus-mt-en-fr",
+      "revision": "55bcef18761227161433d86b81bbbcd9d813b429"
+    },
+    "english_quotations_checked": true
+  }
+}

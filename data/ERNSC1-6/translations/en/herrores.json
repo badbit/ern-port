@@ -1,0 +1,20 @@
+{
+  "form": "herrores",
+  "title": "Secrets!!!!",
+  "status": "draft",
+  "source_sha256": "7295b050f306e2322263793a818accc808eac321f73f441ad8c8c2e89e041b46",
+  "text": "============================================================================\n\n                      Section for Secrets per acri\n\n============================================================================\n\nHey, guys!\n\nFirst of all I would like to tell you, that this is my first edition in El Radioaktivo Newz!!! So I want to give you a good impression:)\n\nThis section of the Newz, is going to be dedicated to the secrets of the compu-tadora, and all those things you love to know, and of course to be the hacker in front of your friends. Well, now I'm giving up some chats and showing you a few little things...\n\n\nCHANGE OF ENVIRONMENT Never happened to you that you are already bored, to see the welcome screen of Windows 3.11/95/98/nt ?? I do! If you want to change it for whatever you want... *Go to the MSpaint. *Go to file/open *Choose in 'Type Files', 'All Files'. *Search for c: (if it is not in c: it may be in c:\\windows) a file called 'logo.sys'. *Open it *You will see that you have in your hands the welcome drawing of windows... yes!!! that one that the clouds appear! *You can change everything you want, except the name :) *The changes made, you can see them when you start Windows! What happens is that many .Sys files hide bitmaps in them, and they can be opened with paint. Try it.. you'll like it!!!\n\nacri\n\n-Next edition: Secrets of the mIRC, (Internet Relay Chat)\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 13,
+    "pipeline_version": 2,
+    "preserved_characters": 154,
+    "english_quotations_checked": true
+  }
+}

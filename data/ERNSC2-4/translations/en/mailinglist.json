@@ -1,0 +1,20 @@
+{
+  "form": "mailinglist",
+  "title": "Email List of El Radiaktivo Newz",
+  "status": "draft",
+  "source_sha256": "ceaf3aad684308dbdb8d142e97c38a2a1f4d07be3afde6ad40eb3154fe9e8ba0",
+  "text": "    How to subscribe to the ERN mailing list.\n\nThrough this mailing list, news about ERNT and the Newz Radioks will be regularly delivered to your Inbox on the very day of their release to the public!!!!\n\nOr To subscribe, send a blank message to: ernt-suscribe@eGroups.com OR To unsubscribe, send a blank message to: ernt-unsuscribe@eGroups.com OR To send an e-mail to the list owner (BadBit): ernt-owner@eGroups.com\n\nFurther information on this issue will be forthcoming.\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 4,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

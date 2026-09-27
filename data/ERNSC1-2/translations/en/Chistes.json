@@ -1,0 +1,20 @@
+{
+  "form": "Chistes",
+  "title": "Joker",
+  "status": "draft",
+  "source_sha256": "d17284bfcc5c11d92fa6baa4438f9162b1fbd96f7143fdaf1169d2b3c67c220f",
+  "text": "                              C H AND S T E Z Next comes a good collection of jokes, it took me a lot of work to put them together, I hope they won't laugh at them. One sailor says to another:\n- Hey, it's true that sailor Juan Perez died yesterday.\n- That's right, rest on fish.\n- Don't you mean rest in peace?\n- No, it's just that a shark ate it. One man goes to a canteen and says to another:\n- He said hello to you, Tomas.\n- What Tomas?\n- Whiskey. And no way, he had to give him his Whisky, he goes the same man to the bar but the next day he says to the last one:\n- Yesterday I went hunting, shot a rabbit and hit him in the babies.\n- What are you drinking?\n- Another whisky until the lord had had enough and went with his relatives to get the whiskeys he had given him together. The family ball arrives:\n- We're here to charge you what you owe us.\n- Alone?\n- Yeah, just us.\n- Oh, well, I'll get a whisky, Bill Gates dies and goes to St. Peter's.\n- I don't know what I'm going to do with you Bill, you did good things like MS-DOS, Office, but you also did bad things, like Windows, monopolize internet browsers etc... well, I'm gonna let you choose between heaven and hell, look at them and tell me which one you're going to choose. Bill Gates looks up into the sky and sees angels, clouds, all very tender, then looks into hell and sees parties, drunkenness, prostitutes, in short, a whole party. St. Peter's back.\n- Well, Bill, what are you going to choose? Bill thought through half a nanosecond and said,\n- Hell\n- Okay, but there's no coming back. They take Bill to hell, and after ten minutes, they hear him screaming:\n- St. Peter! St. Peter! It was Bill Gates tied up with pure chains and pierced with a bright red spear.\n- \"What do you want, Bill?\" answered San Pedro.\n- I saw that hell was so soft, why is it like this?\n- Ah! You just saw the Beta vision.\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 34,
+    "pipeline_version": 2,
+    "preserved_characters": 44,
+    "english_quotations_checked": true
+  }
+}

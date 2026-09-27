@@ -1,0 +1,20 @@
+{
+  "form": "Form9",
+  "title": "Les ordinateurs du cinéma",
+  "status": "draft",
+  "source_sha256": "9f38763547c1bc5cb5a51b696470b401d4e5c2b0d6611e21347fee5ecc298c2e",
+  "text": "Fais-toi du pop-corn parce que ce que tu vas lire, tu l'as vu des milliers de fois dans les films, les émissions, etc. C'est un signe de l'inimagination des écrivains, etc.\n\n1. Les processeurs de texte n'ont jamais de curseur.\n2. Tu n'utiliseras jamais la barre d'espace pour écrire de longues phrases.\n3. Tous les moniteurs affichent des létres de 10 centimètres.\n4. Les super-ordinateurs du type utilisé par la CIA et la NASA ont des interfaces graphiques faciles à comprendre jusqu'à un idiot.\n5. ...et celles qui ne le font pas ont des interphases de ligne de commande incroyablement puissantes qui peuvent comprendre correctement, et exécuter les commandes typées en anglais simple.\n6. Corolaire: Vous pouvez accéder à n'importe quelle information que vous souhaitez en écrivant simplement: \"ACCEDER TOUS LES ARCHIVES SECRETS\" sur n'importe quel clavier.\n7. De même, vous pouvez infecter un ordinateur avec un virus superdestructeur en écrivant \"SUBIR VIRUS.\" Les virus élèvent la température des ordinateurs comme les virus biologiques chez l'homme. Un instant plus tard, les disques et les moniteurs commencent à fumer.\n\n8. Tous les ordinateurs sont connectés. Vous pouvez accéder à l'information stockée sur l'ordinateur du méchant du film, y compris si personne ne l'a allumée. 9.Les ordinateurs puissants laissent entendre un bip lorsque vous appuyez sur une touche ou lorsque l'écran change. Certaines réduisent la vitesse de sortie à l'écran pour ne pas être trop rapide pour la lecture. Les ordinateurs *réellement* avancés émulent même le son d'une imprimante de matrice de points pendant que les caractères sortent à l'écran.\n10. Tous les panneaux d'ordinateurs abritent des centaines de volts et de vrais fours sous leur pont. Les dégâts sont indiqués par un feu, un souffle de fumée, une pluie d'étincelles et une explosion qui force l'utilisateur à reculer d'un coup.\n11. Les gens qui écrivent sur un ordinateur, l'éteignent sans sauver l'information.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 18,
+    "pipeline_version": 2,
+    "preserved_characters": 32,
+    "english_quotations_checked": true
+  }
+}

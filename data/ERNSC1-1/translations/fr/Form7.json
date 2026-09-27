@@ -1,0 +1,26 @@
+{
+  "form": "Form7",
+  "title": "The ethics of hacking",
+  "status": "draft",
+  "source_sha256": "b9d6bfa754568ba6e904b6729996932ae28ff1072e4702e232bab22f021bbedc",
+  "text": "         Je suis allé à l'université cet été pour regarder autour de moi, voir si c'était là où je voulais aller et quoi pas. Le guide m'a interrogé sur mes intérêts, et quand j'ai dit ordinateurs, il a commencé à me demander quels systèmes j'avais, etc. Et quand tout cela a été fait, la première chose qu'il m'a demandé était \"Tu es un hacker ?\"\n\n        Pour ceux qui ne savent pas mieux, les médias (et même les bandes dessinées) l'ont fait exploser de façon disproportionnée... Un hacker, par définition erronée, peut être n'importe quoi, d'un utilisateur d'ordinateur à quelqu'un qui détruit tout ce qu'il peut obtenir leurs terminaux maléfiques.\n\n         Et les idiots du monde qui obtiennent un commodore Vic-20 et un modem baud 300 (heh, et un lecteur de cassette!) pour Noël n'ont pas aidé la réputation des hackers un peu. Ils ont accès à un système vraiment cool et trouvent des fichiers sur le piratage... Ou peut-être qu'un pirate amical mais pas trop prudent aide le perdant, lui donne quelques chiffres, etc. Le schmuck arrive sur un système quelque part, chance et entre dans des informations ou des programmes vraiment cool, et les supprime. Ou certains des plus gourmands le capturent, le suppriment et essaient de le vendre à la Libye. Who gets the blame?",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos. Las citas extensas detectadas en inglés se conservan en la versión inglesa y se traducen directamente del inglés en la versión francesa; la detección del idioma también requiere revisión.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 11,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations": 10,
+    "english_quotations_model": {
+      "model": "Helsinki-NLP/opus-mt-en-fr",
+      "conversion": "michaelfeil/ct2fast-opus-mt-en-fr",
+      "revision": "55bcef18761227161433d86b81bbbcd9d813b429"
+    },
+    "english_quotations_checked": true
+  }
+}

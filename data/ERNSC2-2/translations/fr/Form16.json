@@ -1,0 +1,20 @@
+{
+  "form": "Form16",
+  "title": "Info",
+  "status": "draft",
+  "source_sha256": "b97e8e8e8d1dc83644424fd0e02c4a613fc3f07046036d7908e3bad99b762a2d",
+  "text": "Il n'y a rien de plus à dire que beaucoup de gens ont été expulsés sans préavis, parce qu'ils ne faisaient rien et sont entrés avec un levier. Nous n'aurons plus de membres faibles ou peu de connaissances (c'est pourquoi ceux qui restent s'occupent de vous). Si tu étais membre de l'ERNT et que tu ne t'es plus inscrit sur la liste, Sorry, c'est comme ça que la vie est mijo.\n\nMais maintenant qu'il y a eu de bonnes réductions, nous demandons de nouveau des gens. Donc c'est votre chance de vous démarquer sur quelque chose. Nous sommes également prêts à absorber de petits groupes qui commençaient.\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 6,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

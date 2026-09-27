@@ -1,0 +1,20 @@
+{
+  "form": "Form3",
+  "title": "Editorial. (Viens avec du lait)",
+  "status": "draft",
+  "source_sha256": "514035f932d53670c927981f47c8bf7e7276c726119cf6b99307461f462b5277",
+  "text": "                Maintenant, si. J'ai trouvé un moyen de faire les magazines, j'ai déjà amélioré ma technique pour ce que j'ai fait ce magazine dans un deux par trois, peut-être parce que j'ai piraté la plupart des articles, mais c'était nécessaire.\n\n                Target et DJ-HELL m'ont beaucoup aidé cette fois-ci, mais nous sommes restés seuls, nous avons pris soin de votre aide. Maintenant que nous avons des pages d'Internet, il sera plus facile d'atteindre plus de pirates et donc plus de collaborations. Un ami va probablement rejoindre l'équipe. Attendez-le.\n\n                J'espère que vous apprécierez ce nombre assez drôle, même s'il a l'air mauvais sur la plupart des ordinateurs. Merci de nous avoir soutenus.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 7,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

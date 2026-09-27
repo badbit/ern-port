@@ -1,0 +1,20 @@
+{
+  "form": "Form23",
+  "title": "Les règles d'or",
+  "status": "draft",
+  "source_sha256": "f6206eaa9104ff643c32d679819e89eef88fd0701f30a60e46bc2874cc0c4ece",
+  "text": "1.Aucun dommage système ! 2. Ne jamais modifier aucun fichier système, seulement ceux qui nécessitent d'être modifiés pour ne pas être détecté et gagner accès au système à nouveau 3. Ne partagez aucune information sur vos projets avec quiconque à qui vous ne confierez pas votre vie. 4. Ne jamais donner de détails sur vos activités aux BBSs, car elles sont surveillées. 5. Ne jamais poster sur une BBS en utilisant de vrais noms ou numéros de téléphone réels car ils vous cacheront 6. Ne laissez jamais votre signature dans aucun système que vous hackez, vous vous sentez chial au début, mais ne soyez pas si chile quand vous connaissez votre companyer de cellule. 7. Ne pirate pas les ordinateurs du gouvernement, ils ont plus de ressources et de fonds que n'importe quelle compagnie. 8. Ne parlez pas de projets sur votre téléphone, mais si vous le faites, utilisez un code. 9. Paranoïde gardez vos fichiers sécurisés, 2 m. sous terre ou ce que *tu* crées mieux. 10. Tu dois pirater pour t'appeler hacker.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 10,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

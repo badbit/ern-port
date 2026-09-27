@@ -1,0 +1,20 @@
+{
+  "form": "Form10",
+  "title": "Les ordinateurs au cinéma",
+  "status": "draft",
+  "source_sha256": "3479d5eab2f678ed468eb4f8c8c9b15976bf6205d168648456c29e8547219cc3",
+  "text": "12. Un hacker peut entrer dans l'ordinateur le plus sensible du monde sans être incepté, et découvrir le pasword en deux secondes.\n13. Chaque message de PERMISO REÇUE a une fonction de CANCELAR. (Je ne l'ai pas compris).\n14. Les calculs complexes et la charge d'énormes contes d'information sont effectués en moins de trois secondes. Au cinéma, les modems transmettent à raison de 2 Gb. par seconde.\n15. Lorsque l'usine électrique de n'importe quel endroit est surchauffée, tous les panneaux de contrôle explosent, ainsi que le bâtiment entier.\n16. Si vous ouvrez un fichier et que quelqu'un le supprime d'un autre point du réseau, le fichier disparaîtra de votre vue. Il n'y a aucun moyen de copier un fichier de sauvegarde et la commande undelete n'existe pas.\n17. Si un disque contient des fichiers cryptés, le système vous demande automatiquement un password lorsque vous essayez d'y accéder.\n18. Peu importe le type de disquette que vous utilisez: vous pouvez toujours le lire sur n'importe quel système où vous l'introduisez. Toutes les applications sont exécutées sur toutes les plates-formes.\n\n19. Plus l'équipe est moderne, plus il y a de boutons. Cependant, tout le monde doit être très bien formé, parce que les boutons ne sont pas marqués.\n20. Quelle que soit leur taille, la plupart des ordinateurs ont une réalité en trois dimensions impressionnante, travaillent en temps réel et sont en mesure de montrer des graphiques animés photoréalistes.\n21. Pour une raison étrange, les ordinateurs portables semblent toujours avoir des capacités vidéo étonnantes en temps réel, et le désespoir de Deep Blue.\n22. Lorsque les lettres sont affichées sur l'écran, l'image est si brillante qu'elle est projetée vers le visage de l'utilisateur.\n23. Les ordinateurs ne sont jamais suspendus pendant des tâches difficiles ou de travail très intense. Les humains qui les opèrent ne commettent jamais d'erreurs dans des situations de stress.\n24. Les programmes sont machiavéliquement parfaits et n'ont jamais de bugs qui entorsent le travail.\n25. Vous pouvez obtenir un détail détaillé de n'importe quelle image et faire zoom autant que vous le souhaitez.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 19,
+    "pipeline_version": 2,
+    "preserved_characters": 56,
+    "english_quotations_checked": true
+  }
+}

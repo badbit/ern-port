@@ -1,0 +1,20 @@
+{
+  "form": "Form6",
+  "title": "The eternal doubt answered",
+  "status": "draft",
+  "source_sha256": "cc742d7c1c8a2e6e2d52da4ff7af29ba93807041421cd986c28c3be96c930157",
+  "text": "Take a little test for me now. Tell me if you fit this description. You got your account online several months ago. You've been surfing the network, and you're laughing at those reports from the information superhighway. You have a network box, you don't have to pay for your phone calls. You have a crackerjack, and you ran it in the password cache on the UNIX where you got your account. Everyone in your school is impressed with your computer knowledge, you're the one that teachers ask about things. Does it sound like you? You're not a hacker.\n\n        There's thousands like you out there. You buy 2600 and you do prguntas. You read phrack and ask questions. You join #hack and ask questions. You ask all those questions, and you ask what's wrong with it? After all, being a hacker is asking questions, isn't it? But you don't want knowledge. You want answers. You don't want to learn how things work. You want answers. You don't want to explore. All you want to know is the answer to your damn questions. You're not a hacker. Hacking isn't about answers. It's about the way to get to them. If you want help, don't expect answers, wait for a pointer to the path to get the answers by yourself. Because it's not people with answers who are hackers, it's people who travel the way.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 26,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

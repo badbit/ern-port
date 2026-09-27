@@ -1,0 +1,21 @@
+{
+  "form": "Form21",
+  "title": "The music they hear in the Limbo",
+  "status": "draft",
+  "source_sha256": "be8057ebdcd4a2cf302d4b7000338303551e2525897ed05eb7c2a8483df91e9c",
+  "text": "             But despite everything, Radiohead is a good band, with good music (at this moment I am listening Subterranean Homesick Alien).\n\n               Why am I doing all this? Why do I burn my eyelashes by seeing microscopic letters from a little book? In this life the one who does not think loses. You have to keep your eyes wide open, see EVERYTHING. And being a little paranoid helps after all. If you think all this is delusional persecution, watch the film Conspiracy Theory and die of fear.\n\nfitter happier more productive comfortable not drinking too much regular exercise at the gyn (3 days a week) getting on a better with your associate employee contemporaries at ease eating well (no more microwave dinners and saturated fats) a patient better driver a safer car (baby smiling in back seat) sleeping well (no bad dreams) no paranoia careful to all animals (never washing spiders down de plughole) keep in contact with old friends (enjoy a drink now and then) will frecuently check credit at (moral) bank (hole in wall) favours for favours fond but not in love charity standing orders on sundays ring road supermarket (no killing moths or putting boiling water on the ants) car wash (also un sundays) no longer afraid of the dark or midday shadows nothing so ridiculously teenage or desperate nothing so childish at a better pace slower and more calculated no chance of escape now self-employed concerned (but powerless) an empowered & informed member of society (pragmatism not idealism) will not cry in public less chance of illness tyres that grip in the wet (shot of baby strapped in back seat) a good memory still cries at a good film still kisses with saliva no longer empty and frantic like a cat tied to a stick that s driven into frozen winter shit (the ability to laugh at weakness) calm fitter, healtier and more productive a pig in a cage on antibiontics\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos. Las citas extensas detectadas en inglés se conservan en la versión inglesa y se traducen directamente del inglés en la versión francesa; la detección del idioma también requiere revisión.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 10,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations": 3,
+    "english_quotations_checked": true
+  }
+}

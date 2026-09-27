@@ -1,0 +1,20 @@
+{
+  "form": "Form15",
+  "title": "#Banano'sBar",
+  "status": "draft",
+  "source_sha256": "bc70d0858e0123b23c4aa4e929ebd84ce737daf1de92839c0ca999913d5b1295",
+  "text": "*** FaS has quit IRC (ping timeout for FaS[154.135.002.5]\n\n<BadBit> En étant mystérieux, on profite d'une autre conduite psychologique humaine: la CURISITÉ, les êtres humains ne peuvent pas supporter d'ignorer quelque chose ou de rester dans le doute.\n\n<BadBit> Exactement, c'est avec ça que j'ai attiré l'attention, et je continue de le faire. Par exemple, je me suis mis à dire des choses incohérentes, mais mystérieuses et les gens se tapent comme des mouches.\n\n<BadBit> J'ai aussi chanté toute la chanson Banano's Bar et tout le monde me demande ce que c'est. Une autre idée est d'envoyer des fichiers bizarres pour le dc, et tu ne vas pas finir avec tant de personnes privées qui vont te faire. L'une des meilleures idées est de vous mettre à raconter des blagues (bones), donc vous attirez l'attention complètement.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 7,
+    "pipeline_version": 2,
+    "preserved_characters": 27,
+    "english_quotations_checked": true
+  }
+}

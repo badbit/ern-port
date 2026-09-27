@@ -1,0 +1,20 @@
+{
+  "form": "Acerca",
+  "title": "À propos de El Radiaktivo Newz",
+  "status": "draft",
+  "source_sha256": "ce81826e34066e139787a905416a489f16cfc0f51c32c1c3fe0a1af555fa2909",
+  "text": "             NE PAS nous rendre responsables de l'usage que vous donnez aux informations présentées ici ou des causes qui en découlent.\n\n            Fait par El Radiaktivo Newz Team, juillet de 1999. Numéro 6 Année I. Inscriptions, commentaires, plaintes, rappels (dans le mauvais sens du mot) à ernt@bigfoot.com.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 4,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

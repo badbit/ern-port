@@ -1,0 +1,20 @@
+{
+  "form": "Form20",
+  "title": "Limbo's Music",
+  "status": "draft",
+  "source_sha256": "2230480190824f0ffa3be6c62c46f49cab05e5931f3c19393eb8e32ec162bf45",
+  "text": "\"Qu'est-ce que la musique a à voir avec les ordinateurs ?,\" m'a dit ma conscience et je lui ai répondu \"Je ne sais pas,\" et m'a dit: \"Où veux-tu en venir ?\" et j'ai répondu \"Je ne sais pas,\" \"Non,\" \"Non,\" et maintenant je te demande, mon seul lecteur: Tu sais où tu vas ? Est-ce qu'il faut que je te raconte l'histoire d'Esapo ? Eh bien, même si tu ne veux pas, voilà: Le maître d'Esapo (Jantype) lui a dit: \"Va aux toilettes, et si il y a peu de gens, nous nous baignerons,\" alors va Esapo et sur le chemin se trouve à la patrouille d'Athènes, \"Où vas-tu ?,\" lui demandent-ils, Esopo répond: \"Qu'est-ce que je vais ?, je ne sais pas, \"Tu ne sais pas eh !, alors va en prison !,\" \"Je disais que je ne savais pas où j'allais, je croyais aller aux toilettes, mais regarde où je suis venu pour aller en prison.\"\n\nEh bien, après cette présentation, je peux continuer, maintenant je vais parler de Plastilina Mosh, dans un texte destiné aux Perdus dans le cyberespace.\n\nMaintenant, je veux vous parler de Plastilina Mosh      ♪ Plastilina quoi... ♪, attendez-moi, c'est ce dont je veux vous parler. Ils voudront d'abord savoir (si vous ne savez pas) ce que c'est que Plastilina Mosh... car c'est un groupe musical.\n\nPlastilina Mosh est un groupe mexicain (Regiomontano) composé de 2 membres, Rosso et \"Jonás\" , mais qui peuvent faire eux-mêmes ? , même si vous ne le croyez pas presque tout seuls, Rosso joue du clavier et Jonas guitare, les deux composent leurs chansons, bien sûr qu'ils ont besoin d'aide avec les divers intrusions qu'ils contiennent dans leurs chansons, parmi lesquelles: harmonica, piano, pandero, remixes, cloches, etc. Et ils utilisent des mélanges de rythmes inclinables, c'est pourquoi ils ne sont inclus dans aucune sorte de musique, juste dans un: \"Plastilina Mosh.\"\n\nSes chansons les plus connues sont (en ordre d'apparition): \"Enfant pompe,\" \"Mr. P-MOSH, Afroman et Monster truck, vous les avez probablement entendus. La chanson Enfant est un jeu de mots en spanglish, ils ne signifient presque rien, selon Jonas, reflète la violence des nouvelles de télévison. La chanson a une histoire bien structurée du début à la fin, je vais vous la raconter: Pour commencer, l'enfant-bombe n'est pas un enfant, mais un adolescent (très intelligent) qui voit la situation de son pays et de son président, voit qu'il y a corruption et décide d'y mettre fin une fois pour toutes, fait une bombe, l'attache au corps et va chercher le président pour le tuer. Quand le président descend de sa voiture, l'enfant bombe passe aux reporters, s'embrasse au président et explose la bombe. D'après la chanson \"Le petit bombarde le président, le petit bombarde la nation.\"",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 14,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

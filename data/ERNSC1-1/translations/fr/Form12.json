@@ -1,0 +1,26 @@
+{
+  "form": "Form12",
+  "title": "How I knew I was a hacker",
+  "status": "draft",
+  "source_sha256": "60e06e7afb23b5a6237a1617485380d86e22d8e658e4b1ac956a170adc08aa5f",
+  "text": "        Puis j'ai commencé à recevoir une tonne de E-Mail demandant le fichier et me posant diverses questions sur le piratage et le phréaking. J'ai répondu à chacun d'eux avec fierté et bonheur, parce que c'est ce qu'est être un hacker. Il s'agit du pursuel de la connaissance, de l'aide des autres, et de s'amuser. Il ne s'agit pas de propager des virus ou des systèmes d'écrasement, comme le public semble le penser. Quand j'ai compris tout ça, et que j'ai appris plus sur les ordinateurs en quelques années, puis la plupart des gens apprennent dans une vie, j'ai commencé à réaliser qui étaient vraiment les hackers, et j'étais l'un d'eux. J'ai compris que le piratage n'est pas juste un passe-temps, c'est un mode de vie. Tu ne peux pas juste décider un jour que tu veux être un hacker... tu dois travailler dessus pendant très longtemps. Même si vous \"retirez\" du piratage, vous serez toujours un hacker au cœur.\n\n        J'espère que vous comprendrez ce qu'est le piratage, et que vous saurez quand vous serez devenu un vrai hacker. Rappelez-vous que la connaissance est le pouvoir, et que seuls les ignorants la tiennent pour acquise. Peut-être qu'un jour le gouvernement se rendra compte que nous ne faisons de mal à personne, et que nous ne voulons que la connaissance. J'espère vous avoir aidé dans votre recherche de connaissances sur le piratage.\n\n        Gardez un œil sur la page d'accueil de la LOA qui arrive en octobre. It will have everything!!! De plus, notre magazine trimestriel en ligne intitulé « Trop de secrets » sort, alors vérifiez aussi. If you have any questions or comments please email me, Revelation, at: revelationmail@usa.pipeline.com",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos. Las citas extensas detectadas en inglés se conservan en la versión inglesa y se traducen directamente del inglés en la versión francesa; la detección del idioma también requiere revisión.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 16,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations": 14,
+    "english_quotations_model": {
+      "model": "Helsinki-NLP/opus-mt-en-fr",
+      "conversion": "michaelfeil/ct2fast-opus-mt-en-fr",
+      "revision": "55bcef18761227161433d86b81bbbcd9d813b429"
+    },
+    "english_quotations_checked": true
+  }
+}

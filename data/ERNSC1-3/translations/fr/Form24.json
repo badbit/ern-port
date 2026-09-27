@@ -1,0 +1,20 @@
+{
+  "form": "Form24",
+  "title": "Examen du logiciel: Windows 98",
+  "status": "draft",
+  "source_sha256": "197d9041eefa8f594b51b51f36cad30275d641b86098739e54af4b7629aae18f",
+  "text": "           En fait, la sortie de ce nouveau système d'exploitation a été assez retardée, mais nous l'avons ici: Windows 98. Son prédécesseur a provoqué une émeute qui a provoqué le monde, des milliers de gens auraient payé n'importe quoi pour l'avoir. Par contre, cette nouvelle version n'est pas l'ombre de Windows 95.\n\n          Et qu'est-ce qui a encore amélioré ce système ? Pour nous, rien. C'est une sale merde. Ça ne sert à rien. Sauvez-vous tant que vous le pouvez et ne l'installez pas sur vos machines ! Et pour que vous sachiez pourquoi ces recommandations, vous lisez:\n\n           Je [BadBit] suis venu en utilisant Windows 98 depuis longtemps et au début j'étais excité d'avoir le plus nouveau et le premier que tout le monde (j'ai commencé à utiliser les bêtas) mais j'ai bientôt regretté. J'avais lu de nombreux magazines qui disaient que Windows 98 courait plus vite, s'intégrait à Internet et beaucoup d'autres choses. Mais c'est tout le contraire: Travaille plus lentement, 5 se met en panne plusieurs fois par jour (minimum), vous enlève tout le contrôle que vous avez sur votre ordinateur et vous avez des milliers de distracteurs.\n\n             Windows 98 est une grave erreur de Microsoft et peut vous coûter le peu de respect que nous avons tous. Windows 98 n'est pas seulement inutilisable, mais il est également irréalisable, car en voyant de quoi il s'agissait Windows 98 vous vouliez désinstaller immédiatement et (oh surprise) vous ne pouvez pas. Donc c'est comme ça que ma situation est... J'espère que vous ne vendez pas votre âme à Microsoft en installant Windows 98 sur votre machine. Si vous voulez un système d'exploitation fiable et conçu pour les pirates, je vous recommande Linux. Maintenant, nous allons faire un examen plus approfondi de cette merde appelée Memphis:",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 18,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

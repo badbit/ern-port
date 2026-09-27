@@ -1,0 +1,20 @@
+{
+  "form": "Disctract",
+  "title": "Microsoft Report - Choque.doc",
+  "status": "draft",
+  "source_sha256": "7eb3da6e3f1700ec8703f6f8bd88a8a31b21d3c1a49c84bd57292555e92e8bf5",
+  "text": "Choque\n\n\tLa conservation de la quantité de mouvement trouve sa plus grande application dans l'étude des interactions, dans lesquelles deux corps ou plus exercent mutuellement de très grandes forces qui durent, cependant, un très petit intervalle de temps. Ces forces sont appelées forces impulsives et apparaissent, par exemple, lorsque des explosions ou des collisions se produisent entre deux corps.\n\n\tLes collisions entre deux particules, par exemple entre deux boules de billard, sont habituellement classées comme suit: si les particules se déplacent sur une même droite avant et après la collision, nous disons que le choc est central ou direct, nous parlons plus encore d'une collision unidimensionnelle. Si cela n'arrive pas, nous disons que la collision est oblique. D'autre part, si l'énergie microbiologique des particules, avant la collision, est égale à l'énergie cinétique totale, après la collision, nous avons un choc élastique. En cas de collision élastique, l'énergie cinétique est conservée. Dans le cas contraire, la collision est inélastique. L'énergie cinétique finale peut être plus ou moins élevée que l'énergie initiale. Si l'énergie généalogique augmente, il y a une source d'énergie qui fournit cette augmentation, pendant l'interaction. Si l'énergie cinétique diminue, il peut y avoir des apparitions de chaleur ou de déformations permanentes dans les corps qui s'écrasent. Une partie de l'énergie cinétique du système est utilisée dans la réalisation de l'ail pour produire ces déformations, ou est transformée en chaleur. Évidemment, l'énergie totale est toujours conservée. Enfin, si après la collision les particules se déplacent avec la même vitesse, nous avons une collision complètement inélastique. Dans cette collision, il se produit la plus grande dissipation possible d'énergie cinétique, c'est-à-dire la plus grande dissipation d'énergie microbiologique compatible avec la conservation de la quantité de mouvement. Quand deux voitures se heurtent et restent attachées après le choc, nous avons une collision complètement inélastique.\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 16,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

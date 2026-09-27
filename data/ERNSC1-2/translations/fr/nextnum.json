@@ -1,0 +1,20 @@
+{
+  "form": "nextnum",
+  "title": "Dans le prochain numéro...",
+  "status": "draft",
+  "source_sha256": "8469e424941bf50dee2be87f51ef99b356e39353856451a53c4b257300a2f1be",
+  "text": "             Le prochain numéro sera une spéciale de Noël. Il aura une histoire magnifique intitulée \"L'incroyable homme chat coq,\" raconte les terribles escroqueries commises par les nombreux cirques ambulants et la déception infantile, ne la manquez pas.\n\n              Introduction à l'anarchie, connaissez tout ce que vous voulez savoir et lisez si vous osez. L'introduction aux Kronikas de la bakteria schizophrène viendra également. Et plus de virus pour votre collection. Vous pourrez profiter de nombreux commentaires et textes que nous avons préparés pour vous!!!!.\n\n              Vous ne pouvez pas manquer les blagues 300 qui vont sortir le prochain numéro, tous plus drôle que le précédent. Parmi eux figurent les titres: \"Trois jours,\" \"Sang pour Detroit,\" \"Les désirs maudits\" et beaucoup d'autres mondes inconnus.\n\n              Des infos ultraconfidentielles et Top-Secret !, ne rentrez pas si vous ne voulez pas être pris par la NASA ! Parmi ces informations, on peut citer: \"La fausse alerte sur Bill Gates,\" \"Alien autopsy: Fiction!!!\", \"Ce qui s'est réellement passé à Roswell,\" \"Ouvre les yeux!\" \"Le rapport starter\" \"Armageddon's comming!\" et d'autres choses non-approuvées par la CIA!!! Cette information est si secrète que nous vous mettons beaucoup de signes d'admiration !!!!!",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 11,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "form": "habit0",
+  "title": "HaBit0",
+  "status": "draft",
+  "source_sha256": "f5ff7e642b1fc4f9bee4114d835b06993e44f0c5a1f99f9a5a94e9574813a2d4",
+  "text": "The Adventures of HaBit0\n\nBy BadBit CHAPTER VI - The Ghost Library\n-----------------------------------\n\n- Hell,\" thought HaBit0- Well, it doesn't matter much, sooner or later he'll find me.\n\nHaBit0 followed the route indicated on the map, there was no further complication, but when it reached the marked place, there was no library, not even any hint of entry.\n\n- What?\n\nHaBit0 re-checked the map, yes, it was in the right place, only... there was no library. Maybe there was some trapdoor on the floor to access it. HaBit0 checked cautiously.\n\n- Nothing...\n\nThe next thing he thought of asking someone, but he wasn't very sure. Despite being ignorant of hackers, he assumed that it was not a subject that should be proclaimed to the four winds.\n\nHe decided it was best to go back with the thesis and tell him what happened. Perhaps there was some mistake (something very unlikely in such an accurate world).\n\nAfter a while, HaBit0 came back to the hall of fame, but something strange happened: There was no thesis... something very strange was happening.\n\nHaBit0 decided to return to the location indicated on the map. He waited for one of those protection and containment programs to pass and asked him.\n\n- Listen, I'm sorry... they gave me this map and told me there was a library here, but there's nothing here...\n- \"I heard you,\" replied the program interrupting HaBit0. \"Why were you trying to get in there?\"\n- Well... I was told I'd find all the knowledge I wanted.\n- For they told you lies: There was nothing but traitors there! And now go away and never think about it again. It's not healthy for a child your age.\n\nHaBit0 obeyed for fear of getting into more trouble. Apparently there is no library... if there was, there is no library anymore. Why did the thesis tell you the location of a non-existent and prohibited library?\n\nHaBit0 was in these cavilations, when several of those processes of protection and containment arrived. They got close and made it to HaBit0. What the hell did they want? And after what seemed like a checkup, they asked him:\n\n- You were the one looking for the library?\n- Yeah. Why?\n- You're gonna have to come with us.\n- Where to? I can't...\n\nAfter that short dialogue, HaBit0 was taken to a type of information center, recorded all of his data, CRC, length, age, etc., and warned not to investigate anything about that library or hackers again. He was later taken out of the information centre and left in a completely unknown place. It didn't look like anything I'd been before...\n\n- And now more lost than I was before. - He thought HaBit0.\n\n\n-----------------------\nIt will continue...\n\n\nComments, suggestions, etc. <badbit@yahoo.com>\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 42,
+    "pipeline_version": 2,
+    "preserved_characters": 84,
+    "english_quotations_checked": true
+  }
+}

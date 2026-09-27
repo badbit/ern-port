@@ -1,0 +1,21 @@
+{
+  "form": "Form26",
+  "title": "Software Review",
+  "status": "draft",
+  "source_sha256": "ee4d5c29085dab9ee3d7248cf2cd5483e66706a465361022bc31ef8415079cba",
+  "text": "RegistryScan: This useless thing scans the Windows registry for invalid values. (If you don't know what the Windows registry is, run Regedit.exe from the Windows directory.)\n\nThese are some of the system tools included with Windows 98. If you look at them closely, you'll realize they do things you can do yourself (provided you're an expert like us, of course). A word of advice to Microsoft: stay out of the system tools business and leave it to other, more competent companies. We know you want a monopoly on everything, but don't overdo it. There's something else I want to say: when they released Windows 98, they said they'd fixed 3000 errors dating back to Windows 95 (not even half of the errors it actually has), but they added another 9000 errors to Windows 98. How dare they sell that filthy mess? El Radiaktivo Newz has fewer bugs than Windows.\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos. Revisión parcial: se corrigieron el término Windows registry/registre de Windows, la errata «momopolio», el coloquialismo «marranero» y un marcador residual del motor. Las afirmaciones históricas del autor se conservan sin verificarlas ni actualizarlas.",
+  "generation": {
+    "editorial_changes": true,
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 4,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

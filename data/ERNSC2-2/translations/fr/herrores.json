@@ -1,0 +1,20 @@
+{
+  "form": "herrores",
+  "title": "Internet par câble",
+  "status": "draft",
+  "source_sha256": "5964ccd53e56a25534fa862f6f2f7d351d398ba18d957477d7ad003ed6206762",
+  "text": ".............................................................................\n                      INTERnEt X TelevIsiOn et kaBle\n'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''\n                             \"Pour KiBItzeR\"\n•••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••\n\nIl fait raTo guacHe EN EL PeriodIko que en mEXikali, tijuana Y OtRas paRTES déjà IBA a LLEGAR INTERNET x kAbLe, Y TAMBIEN pOr TeLe. no Le puse mucha ATENCiOn pomKE no VENIA eL PRECIO.. J'AI VOTRE MÉDIO Bara (Pense) J'AI TERRE LUEGO ME Fije Y J'ai vu KE deCiA EN Lettre quee KostaBa $ 350 Par mois, TA OK ET KE il y a des dIferentes pLaNes et BLA BLA BLA, ET KE lA COMPañia allait être KABLEMAS. EstAbA kON eL bAdbit Y me dijO ke LA VELoCIDAD IBa a Ser De A MeGa POR MIN. o aLgo aSI deSKomUnal. ke!????!!!! MegA pOR mINUTO???!!! si JE PLENE MA DISKO EN UN diA et Kon kOsAs UTILES... lO UniKO QUE vA a cOsTar karITO EST LE MODEM, ke TiENE KE ser EsPECiAL pArA el KAblE, AHi DeCia eN El PeriOdIko Ke la VeLOcIDAD VA A ser dE 300 A 500 KbPS. wEno, haSta orIta, t HAs De pReGuntAr? Et PA KE Skribiste Ce p1NCh3 aRtIkulo?. PoS Nomas porke me DIO lA REGALADA GANA. y eSKE tOy EMOCIONADO, dIJo MA APA QUE SI JUNTO UNA FERIA, le KOMPLeta lO dEMaS. iNTERNET Pa ToDo le tEam!!! MAIS weno toDavia falta UN WEN RatO. TOUS LES LOS DIAS PIENSO kON TENEZ INTERNET PORT kABLE. YA me iMagino: Arrivé de la SChool, Prendo LA PC, lE DIT à Mon ama kE vOacer lA tAREA, AbRO eL MasterMX, quelques quantos naVIGators Et je mets à cHatear, Mp3'Z, Pelliculas, courts de STARWARS, et Todo Lo Ke KIERA, SiN PREOKUPARME DE LO KE ME VA LÈGER PAR téléphone, mANDAS Beaucoup A TelnOR KON SU awelita!!! VOA SER FAMOSO DANS LE MIRC!! jejE. TOUS LOS DIAS POR Au moins 3 Hrs. Dans ConEctado aL Chatnet!!, Pero NIMoDO, est Solo UN SEUño et vALE la PENA ESPeRar Pa kE sE KUMPLA. JE VAIS VOTRE VOA DORMIR PORKE YA SON LAS once, SEgurAmEnTE VOUS VOUS VOUS VOUS VOUS RÊVEZ CON LA KOCHINA konExion DE INTERNET.\n\nVous ? KeJas ?\n--------------------------------------------------------------------------\npOs no sKRibas a:\n\n================\nkIBItZr@YAhOO.cOM\n\nMa FiRMa (VeLa CoN El ms-DOS eDitor):\n\n\t\t\t\t+kiáÂ'z & #160;:\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 20,
+    "pipeline_version": 2,
+    "preserved_characters": 344,
+    "english_quotations_checked": true
+  }
+}

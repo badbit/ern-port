@@ -1,0 +1,20 @@
+{
+  "form": "pokemon",
+  "title": "POKéMON",
+  "status": "draft",
+  "source_sha256": "102fb1bdf0595e39dfc4fe0003eb66e1eee72cae26cf5aa53cc00beeb0c32e30",
+  "text": "                  POKéMON and a video game that has caused sensation in Japan, but has not become so popular in America, it is actually an excellent game. Its original platform was the Game Boy, but it has been so successful, that there are versions for Nintendo 64. Something curious about this game, is that despite having more than three years of going out, it is still selling (and hacking) as new.\n\n                 The name of the game comes from \"Pocket Monster\", or Pocket Mountruo (not to be confused with \"Monsters in my pocket\"). The game consists of \"bringing up\" creatures called POKéMON, which some people use as pets, but you use them to fight.\n\n                 Every time a Pokemon fights against another Pokemon, the winning Pokemon gets experience points, which, when accumulated, vulate to the strongest, agile Pokemon, etc.\n\n                   You can't afford not to play this game. He's gorgeous. You can download it from the internet in the form of ROM and play it with the emulator. Another curious thing is that there are several versions of the game: The Red, The Green, The Yellow, The Blue, and the Golden. Each of them seems identical to me, I haven't found much difference.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 11,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

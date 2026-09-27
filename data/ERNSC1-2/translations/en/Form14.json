@@ -1,0 +1,20 @@
+{
+  "form": "Form14",
+  "title": "mIRC - #Banano'sBar",
+  "status": "draft",
+  "source_sha256": "3a6fd64b04e781d5be8f2f0e08bdf6927dd8a43a74970f71c2be3ea0c407b44e",
+  "text": "<BadBit> This line you'll see on many channels, and why, because people won't listen to a person who has nothing to offer them, and if you put \"Hi,\" \"Hi, here I am,\" \"Answer me,\" nobody will listen to you.Why? because you're not INTERESTING.\n\n<BadBit> Yeah, you're right, and the first reaction to seeing that absolutely no one listens to you is to bother. This is a child psychological behavior that consists of drawing attention to others by interfering.\n\n<BadBit> Exactly! For those who do not know what it is to flood, it is to fill the channel with repetitive and constant information or characters, which hinders people who are chatting.\n\n<BadBit> Those who flood canals go the easy way. The easiest way to make a fame is to commit things that affect others. And the flooders don't let them taste. Up to DJ-HELL floodea!",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 9,
+    "pipeline_version": 2,
+    "preserved_characters": 36,
+    "english_quotations_checked": true
+  }
+}

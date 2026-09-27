@@ -1,0 +1,20 @@
+{
+  "form": "Form22",
+  "title": "Lost in cyberspace. Now presents: Open-Cadaver [Part I]",
+  "status": "draft",
+  "source_sha256": "69106e6b6d08702a553e14d57c5ed5a5f60d2050c3febebc1b3ad3df2551ff2b",
+  "text": "                      Like doing an extraterrestrial autopsy. Part I. This is a course participated by El Radiaktivo Newz made after many months of research. Here are some photos in advance. But WARNING: We will expose the video saying that it is false and in the process will emerge images a little unpleasant (for some).\n\n           Don't be impressed and open your eyes. These videos are more fake than a coin of 3 pesos. To make a video like these it is necessary to do the following:",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 8,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

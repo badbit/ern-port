@@ -1,0 +1,20 @@
+{
+  "form": "Form15",
+  "title": "Perdus dans le cyberespace",
+  "status": "draft",
+  "source_sha256": "9de0e2cbb6b5b3e393e51dfaaa980c6aec64f9726206d7345471c732231c895d",
+  "text": "               Bonjour à vous tous, c'est encore moi, BadBit (qui d'autre). Ce sera ma colonne vertébrale, je dirai tout ce que vous voulez. Je vais vous parler de la fabrication de ce magazine.\n\n               Ne croyez pas que j'ai fait ce magazine sans le voir, ça m'a coûté un peu de travail (c'est ma première fois) si j'avais eu plus de temps pour le faire plus complet. Maintenant je l'ai juste écrit moi-même mais dans le prochain numéro, attendez des articles de DJ-HELL, Target et Halien, ils m'ont promis d'écrire des articles. Halien va écrire des articles sur les transhers, je pense qu'ils font aussi partie de la culture underground.\n\n               Ce numéro de la revue n'est qu'une introduction ou une transcision pour ce qui sera la revue finale (il n'en est pas tenu compte non plus comme une ordure). Comme vous le verrez, elle est faite à la course (pas à l'approche). Il y a des sections que je n'aimais pas du tout (L'histoire, l'index et d'autres) sont très mal arrangées ou je les ai faites par compromis avec moi-même. Mais je vous promets qu'il est prochain nombre sera super interactif et travaillera avec une performance plus grande que celle-ci (ils passeront les écrans plus rapidement, etc.). Certaines sections auront un mot de passe, juste pour le rendre amusant.\n\n                J'espère que vous coopérerez et m'aiderez à faire des commentaires, des plaintes, des suggestions, ou même des articles pour les publier. J'espère que vous participerez aux concours et à l'échange de tips.\n\n                  Vous pouvez m'envoyer vos programmes en n'importe quelle langue (fichier EXE ou COM et code source, pour les ajouter à la bibliothèque logicielle de El radiactivo news, afin que tout le monde puisse y accéder.\n\n                 Une autre chose que je veux faire est de faire quelque chose comme le support technique, une personne pose une question, nous les envoie et nous aurons la réponse, tout le monde peut coopérer, même toi. Il y aura aussi une bibliothèque accessible à tous, vous nous envoyez une liste de livres ou d'oeuvres de cosulte sur l'informatique que vous avez et n'importe qui peut les accéder.\n\nAinsi finit cette éblouissement hâtive, on se retrouve dans le prochain numéro de El Radiactivo News. Je vais présenter un article très intéressant.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 18,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

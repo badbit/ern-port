@@ -47,11 +47,14 @@ al arranque, y la selección desde el menú guarda la preferencia.
 
 El botón **Traducciones** abre una vista de comparación del original y su
 traducción al inglés o francés, con notas en español para la revisión.
-Se incluyen **cinco textos del primer número en ambos idiomas** como muestra:
-presentación, aclaración, créditos de «Acerca de», editorial y «Bienvenidos I».
-Son **borradores pendientes de revisión**, no una traducción completa de la
-colección. Las ventanas y los textos históricos siguen conservándose tal cual;
-la búsqueda general consulta los originales.
+Se incluyen **los 245 textos indexados de los once números en ambos idiomas**:
+490 traducciones que abarcan artículos, editoriales, presentaciones y créditos.
+Las diez traducciones de la muestra inicial se conservan; las otras 480 son
+borradores generados localmente con OPUS-MT, directamente del español al inglés
+y al francés. **Todas están pendientes de revisión editorial**, especialmente
+la jerga, el humor, las erratas y los términos técnicos. La cobertura completa
+no equivale a una edición revisada. Las ventanas y los textos históricos siguen
+conservándose tal cual; la búsqueda general consulta los originales.
 
 Los borradores se editan en `data/<número>/translations/<en|fr>/<formulario>.json`.
 Cada archivo contiene `form`, `title`, `text`, `notes`, `status` (`draft` o
@@ -62,6 +65,34 @@ La huella corresponde al texto original extraído por
 Los textos se reúnen siguiendo el orden visual de los controles, incluidos los
 contenedores. No se sustituyen los archivos originales ni se traduce mediante
 servicios externos durante la lectura.
+
+El alcance, las limitaciones y los comandos de verificación y regeneración se
+describen en [`docs/TRANSLATIONS.md`](docs/TRANSLATIONS.md). Para verificar la
+colección completa: `python3 tools/validate_translations.py`.
+
+## Control de correcciones
+
+El botón **Correcciones** (o `Ctrl+E`) abre un escritorio editorial para los
+245 textos en **español, inglés y francés**. También puedes abrirlo directamente:
+
+```bash
+python3 -m ernreader --editor --language es
+```
+
+Selecciona un artículo, corrige su título o texto en las tres pestañas y guarda
+con **Ctrl+S**. Cada idioma tiene estado **Pendiente / En revisión / Revisado**,
+notas e historial recuperable. Hay filtros por número, título, idioma y estado,
+contadores de avance, exportación del control a CSV y respaldo de los cambios.
+Si cambias el español corregido, las traducciones se señalan **Por actualizar**
+hasta que vuelvas a comprobarlas. Los originales y los borradores de traducción
+permanecen intactos; esta herramienta no publica ni reemplaza la edición del lector.
+
+En esta copia del repositorio los cambios se guardan en
+`correcciones/correcciones.sqlite3`, **fuera de `data/` y de Git**. Elige otra
+carpeta con `--corrections /ruta/a/correcciones`. En una instalación del paquete,
+la ubicación predeterminada es la carpeta de datos del usuario. La ruta real se
+muestra al pie del editor. Consulta el flujo de revisión y recuperación en
+[`docs/CORRECTIONS.md`](docs/CORRECTIONS.md).
 
 ## Instalación y ejecución
 

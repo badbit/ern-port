@@ -1,0 +1,20 @@
+{
+  "form": "mailinglist",
+  "title": "Liste de diffusion de El Radiaktivo Newz",
+  "status": "draft",
+  "source_sha256": "ceaf3aad684308dbdb8d142e97c38a2a1f4d07be3afde6ad40eb3154fe9e8ba0",
+  "text": "    Comme s'abonner à la liste de diffusion d'ERN.\n\nGrâce à cette liste de diffusion, des nouvelles sur ERNT et les Radiaktivos Newz seront régulièrement communiquées à votre Inbox le jour même de leur libération au public!!!!\n\nOu Pour vous abonner, envoyez un message vide à: ernt-suscribe@eGroups.com Ou Pour vous désinscrire, envoyez un message vide à: ernt-unsuscribe@eGroups.com Ou Pour envoyer un e-mail au propriétaire de la liste (BadBit): ernt-owner@eGroups.com\n\nDe plus amples informations à ce sujet seront fournies prochainement.\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 4,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

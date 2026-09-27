@@ -9,12 +9,15 @@ from __future__ import annotations
 
 import os
 import re
+import sqlite3
 import time
 import tkinter as tk
+from tkinter import messagebox
 
 from . import theme, search, state, i18n
 from .engine import IssueSession, load_json, log
 from .translations import TranslationWindow
+from .editor import EditorWindow
 
 
 # Rough month table to normalize dates parsed from version_comments.
@@ -94,7 +97,7 @@ def discover_issues(data_dir):
 class Launcher:
     """The main application window (the Tk root)."""
 
-    def __init__(self, data_dir, scale="auto", restore=True, language=None):
+    def __init__(self, data_dir, scale="auto", restore=True, language=None, corrections_dir=None):
         self.language = language if language in i18n.LANGUAGES else i18n.load_language()
         self.data_dir = data_dir
         self.restore = restore
@@ -103,6 +106,8 @@ class Launcher:
         theme.init_scale(self.root, scale)
         theme.init_theme(self.root)
         self._translation_window = None
+        self._editor_window = None
+        self.corrections_dir = corrections_dir
         self.session = None
         self.issues = discover_issues(data_dir)
 
@@ -122,6 +127,8 @@ class Launcher:
         self._install_close_handler()
         self.root.bind("<Control-f>", lambda e: self.open_search())
         self.root.bind("<Control-F>", lambda e: self.open_search())
+        self.root.bind("<Control-e>", lambda e: self.open_editor())
+        self.root.bind("<Control-E>", lambda e: self.open_editor())
 
     def _tr(self, key, **values):
         return i18n.tr(key, self.language, **values)
@@ -212,7 +219,7 @@ class Launcher:
 
         # status / footer
         footer = tk.Frame(self.root, bg=theme.BUTTON_FACE)
-        footer.pack(side="bottom", fill="x", padx=8, pady=(0, 8))
+        footer.pack(side="bottom", fill="x", padx=8, pady=(0, 8), before=body)
         count = len(self.issues)
         self.status = tk.Label(
             footer,
@@ -228,6 +235,10 @@ class Launcher:
         tk.Button(footer, text=self._tr("search_button"), font=theme.ui_font(8),
                   bg=theme.BUTTON_FACE, fg=theme.WINDOW_TEXT, relief="raised", bd=2, padx=8,
                   command=self.open_search).pack(side="right", padx=(6, 0))
+        self.editor_button = tk.Button(footer, text=self._tr("corrections"), font=theme.ui_font(8),
+                  bg=theme.BUTTON_FACE, fg=theme.WINDOW_TEXT, relief="raised", bd=2, padx=8,
+                  command=self.open_editor)
+        self.editor_button.pack(side="right", padx=(6, 0))
 
     def _populate_list(self):
         if self._loaded_state:
@@ -486,6 +497,19 @@ class Launcher:
             window.top.destroy()
         self._translation_window = TranslationWindow(self.root, self.data_dir, self.language)
 
+    def open_editor(self):
+        window = self._editor_window
+        if window is not None and window.top.winfo_exists():
+            window.top.deiconify()
+            window.top.lift()
+            window.top.focus_set()
+            return
+        try:
+            self._editor_window = EditorWindow(self.root, self.data_dir, self.language,
+                                                self.corrections_dir)
+        except (OSError, sqlite3.Error, ValueError) as exc:
+            messagebox.showerror(self._tr('editor_error'), str(exc), parent=self.root)
+
     def _on_search_result(self, issue_id, form_name):
         self.open_issue_form(issue_id, form_name)
 
@@ -530,6 +554,9 @@ class Launcher:
         previous = self.root.protocol("WM_DELETE_WINDOW")
 
         def handler():
+            editor = self._editor_window
+            if editor is not None and editor.top.winfo_exists() and not editor.can_leave():
+                return
             self._save_state()
             if previous:
                 try:

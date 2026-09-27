@@ -1,0 +1,20 @@
+{
+  "form": "herrores",
+  "title": "Secrets !!!!",
+  "status": "draft",
+  "source_sha256": "7295b050f306e2322263793a818accc808eac321f73f441ad8c8c2e89e041b46",
+  "text": "============================================================================\n\n                      Section du SECRÉTARIAT par écrit\n\n============================================================================\n\nSalut, les gars !\n\nTout d'abord, je voudrais vous dire, que c'est ma première édition sur le Radioaktif Newz!!!! Donc je veux vous faire une bonne impression >:)\n\nCette section du Newz, sera dédiée aux secrets de la computatrice, et toutes ces choses que l'on aime savoir, et bien sûr se faire le hacker devant ses amis. Maintenant, j'arrête de parler et je vous montre quelques petites choses...\n\n\nChangements d'environnement Vous n'avez jamais été ennuyeux de voir l'écran de bienvenue de Windows 3.11/95/98/nt ?? Moi, si ! Si je vous passe une donnée ici pour que vous la changez pour ce que vous voulez... *Allez au MSpaint. *Allez dans le fichier/ouvrir *Choisissez dans 'Archives de type', 'Tous les fichiers'. *Choisissez c: (si ce n'est pas dans c: peut être dans c:\\windows) un fichier appelé 'logo.sys'. *Ouvrez-le *Verront que vous avez entre vos mains le dessin de bienvenue de windows... oui!!! celui qui apparaît les nuages! *Pouvez-vous changer tout ce que vous voulez, à l'exception du nom :) *Les changements effectués, vous pouvez les voir quand vous démarrez Windows! Ce qui se passe, c'est que beaucoup de fichiers .Sys, cachent des bitmaps sur eux, et peuvent être ouverts avec le paint. Essayez.. vous allez aimer!!!!\n\nacri\n\n-Prochaine édition: Secrets du MIRC, (Internet Relay Chat)\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 13,
+    "pipeline_version": 2,
+    "preserved_characters": 154,
+    "english_quotations_checked": true
+  }
+}

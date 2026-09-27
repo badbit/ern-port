@@ -1,0 +1,20 @@
+{
+  "form": "Form2",
+  "title": "Summary",
+  "status": "draft",
+  "source_sha256": "508dbe97a46274e6916d0de61efed84b7737104deaf1f306c8be8ac096257ebe",
+  "text": "              I'm sorry, I'm sorry, I'm sorry, I felt it. What happened was that I got my hard drive formatted and I couldn't continue with the magazine because I was missing a damn file. $!% ⁇  but I already have it and I'm going to continue normally.\n\n                First: Two new members. kibitzer and Aikyx. What's there to say about them? Well we already hazed them (not true) and they are already part of our group. kibitzer is cousin of BadBit, he already wrote pal' radiaktivo. Aikyx hasn't written.\n\n           Target changed its name. Now it's called komex, says it changed its name because it didn't like the previous one (Target for those who were late). The nick Target was recommended by DarkAngel and the nick komex DJ-HELL.\n\n           I think that's all, just mention that the channel where you can find us all on the team is on ChatNet's #mejico channel in Los Angeles (for best experience lower the MasterMx: www.angelfire.com/de/mmx).",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 10,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

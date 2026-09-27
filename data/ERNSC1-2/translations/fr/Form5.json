@@ -1,0 +1,20 @@
+{
+  "form": "Form5",
+  "title": "Les lois de Ctrl + Alt + Del",
+  "status": "draft",
+  "source_sha256": "4b6a1b42020638d7acb79984f1311e88280e6642ae6b531a2285e3faf455473a",
+  "text": "Ces lois ont été transcrites par Alejandro Gómez, et sont apparues dans le numéro 2 du magazine Utilisateur. (Je ne suis pas assez mauvais pour garder tout le crédit).\n\n\"100% compatible\" est une fausse expression 50%.\n\nQuand vous finissez de rassembler de l'argent pour acheter ce nouveau matériel, celui-ci augmente le prix ou la monnaie est dévalorisée\n\nPeu importe combien il est dépensé sur l'ordinateur le plus moderne, le lendemain, il apparaîtra une meilleure et moins chère.\n\nN'importe quelle équipe ne fonctionnera pas exactement un jour après l'expiration de la garantie.\n\nLe nombre de logiciels préinstallés sur un ordinateur est inversement proportionnel à leur utilité.\n\nLorsque vous achetez un nouveau logiciel, après avoir intallé les nombreuses disquettes, vous ne servez pas le dernier",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 7,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

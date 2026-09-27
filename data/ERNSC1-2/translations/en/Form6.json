@@ -1,0 +1,20 @@
+{
+  "form": "Form6",
+  "title": "The laws of Ctrl + Alt + Del",
+  "status": "draft",
+  "source_sha256": "90410978adf09c9ab779a2a4d4b5cff761173d705c5e88f9c3e79e96d0d20f5a",
+  "text": "Usually, if you connect it works better.\n\nNo matter how expert you are on computers, you'll always make a fool of yourself by trying to turn on someone else's computer.\n\nA system is 100% fault-tolerant, until it fails.\n\nEvery operating system will fall when its operation was most critical.\n\nWhen you're about to finish that extensive work on your word processor, the light goes out.\n\nIf you made a backup copy, the floppy will be damaged.\n\nWhen you finally master any software completely, a new version will appear.\n\nNo matter if you have the latest version of an antivirus, your computer will always have an unknown virus.\n\nWhen a computer network bus fails, the last node to check, is the one with the wrong connection.\n\nThe number of pages in a manual is directly proportional to the heat generated in the boiler.\n\nIf God wanted man to have computers, he would have given him 16 fingers.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 11,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

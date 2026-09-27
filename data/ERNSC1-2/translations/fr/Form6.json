@@ -1,0 +1,20 @@
+{
+  "form": "Form6",
+  "title": "Les lois de Ctrl + Alt + Del",
+  "status": "draft",
+  "source_sha256": "90410978adf09c9ab779a2a4d4b5cff761173d705c5e88f9c3e79e96d0d20f5a",
+  "text": "Habituellement, si vous vous connectez mieux.\n\nPeu importe que tu sois si expert dans les ordinateurs, tu vas toujours te moquer de toi en essayant d'allumer l'ordinateur d'une autre personne.\n\nUn système est 100% tolérant aux pannes, jusqu'à ce qu'il échoue.\n\nTout système d'exploitation tombera quand son fonctionnement était le plus critique.\n\nQuand tu vas finir ce travail important dans ton processeur de texte, la lumière s'en va.\n\nSi tu as fait une copie de sauvegarde, la disquette sera endommagée.\n\nQuand vous dominez enfin tout logiciel, une nouvelle version apparaîtra.\n\nPeu importe que vous ayez la dernière version d'un antivirus, votre ordinateur aura toujours un virus inconnu.\n\nQuand le bus d'un réseau informatique échoue, l'ultime nœud à vérifier, c'est celui qui a la mauvaise connexion.\n\nLe nombre de pages d'un manuel est directement proportionnel à la chaleur générée dans le boiler.\n\nSi Dieu avait voulu que l'homme ait des ordinateurs, il lui aurait donné 16 doigts.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 11,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

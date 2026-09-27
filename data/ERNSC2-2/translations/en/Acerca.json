@@ -1,0 +1,20 @@
+{
+  "form": "Acerca",
+  "title": "About El Radiaktivo Newz",
+  "status": "draft",
+  "source_sha256": "2c31f25b9ad4c8685b69b84523c4b65222c4218626bcb56d87f68657b172c735",
+  "text": "          El Radiaktivo Newz is an e-zine published by ERNT founded in August by 1998 by BadBit in order to communicate knowledge about computing, hacking, electronics, programming and any other subject related to the above.\n\n          This magazine is programmed in Visual Basic 4.0 in a Pentium MMX 233 Mhz 16 Mb RAM (slow but serves).",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 2,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

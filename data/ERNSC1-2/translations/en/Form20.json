@@ -1,0 +1,20 @@
+{
+  "form": "Form20",
+  "title": "Limbo's Music",
+  "status": "draft",
+  "source_sha256": "2230480190824f0ffa3be6c62c46f49cab05e5931f3c19393eb8e32ec162bf45",
+  "text": "\"What the hell does music have to do with computers?\", my conscience told me, and I said, \"I don't know,\" and he said, \"Where do you want to go?\" and I said, \"I don't know,\" \"No,\" and now I ask you, my only reader: Do you know where you're going? Do I need to tell you the story of Aesop? Well, even if you don't want to, there goes: Aesop's master (Jantype) said to this one: \"Go to the toilets, and if there are few people, we will bathe,\" then Aesop goes and on the way he finds the patrol of Athens, \"Do you go?\", they ask him, \"Espo answers: \"Where am I going?, I don't know,\" \"So you don't know, eh!, well, go to jail!\", \"I said I didn't know where I was going, I thought I was going to the toilets, but look where I came to go to jail.\"\n\nWell, after this presentation I can go on, now I'll talk about Plastilina Mosh, in a text intended for Lost in Cyberspace.\n\nNow I want to talk to you about Plastilina Mosh, \"Plastilina what...\", wait for me, that's what I want to talk to you about. First they want to know (if they don't know) what Plastilina Mosh is... because it's a musical group.\n\nPlastilina Mosh is a Mexican group (Regiomontano) made up of 2 members, Rosso and \"Jonas\", \"But what can they do alone?\", although you don't believe they almost do all of them alone, Rosso plays keyboard and Jonah guitar, the two compose their songs, of course they need help with the various intruments that they include in their songs, among them: Armonica, piano, pandero, remixes, bells, etc. And they use mixtures of unspeakable rhythms, which is why they are not included in any kind of music, only in one: \"Plastilina Mosh\".\n\nHis best-known songs are (in order of appearance): \"Niño bomba\", \"Mr. P-MOSH, Afroman and Monster truck, you probably heard them. The song Niño Bomba is a word game in spanglish, they mean almost nothing, according to Jonah, reflects the violence of TV news. The song has a well-structured story from start to finish, I will tell them: To start the kid bomb is not a child, but a teenager (very intelligent) who sees the situation of his country and its president, sees that there is corruption and decides to end this once and for all, makes a bomb, ties it to the body and goes in search of the president to give him killile. When the president gets out of his car, the kid bomb passes the reporters, hugs the president and detonates the bomb. According to the song \"Child Bomb the President, Child Bomb the Nation.\"",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 14,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

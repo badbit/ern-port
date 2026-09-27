@@ -1,0 +1,20 @@
+{
+  "form": "Form2",
+  "title": "Summary",
+  "status": "draft",
+  "source_sha256": "3cf3865e79b38549a5bf489cab972a74bb71b57f0504eb0ff031d17346b3cce7",
+  "text": "          Welcome to this new El Radiaktivo Newz issue. This section was previously the index, but I better replaced it with the summary of the content of this number, but earlier, the changes from the first number to this.\n\n           First, the name. As I know you didn't notice, I'll tell you the name of the magazine changed from \"El Radiactivo News\" to \"El Radiaktivo Newz\", super-difference, but I think it looks better. DJ-HELL has already written an insignificant article (666) and that will be its column. In this issue I neglected the time I had to do it and I stayed for a long time if I did anything for the magazine, until I realized that it was already running out September and I wanted the magazine to come out in October (almost no matter since nobody reads it).\n\n            And guess what? The Target Mint wrote the article that he told me he was going to do. Although I couldn't put everything I wanted, I learned enough things in these two months of doing the magazine and I'll show them to you in the next issue.\n\n             Now for the reason of this section, the summary. The first article of computer laws is very funny, it's about things that always happen, they're inevitable. Something about the viruses and a dictionary about the IRC, now I dedicated a lot of space to the new column #Banano'sBar, because one of the areas where you can't stop learning is in the IRC. On viruses I will write more, now it was only the introduction, the area with password was for reasons of (my own) security, a hacker has to be paranoid (although I am a simple paranoid schizophrenic, more than enough.)\n\n             I've talked to people on the chat and I'm waiting for a response from a hacker I met who might write about the magazine. I hope to overcome the limitations of Visual Basic and make a magazine with more content and less disk space.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 15,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

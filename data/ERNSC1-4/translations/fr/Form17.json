@@ -1,0 +1,20 @@
+{
+  "form": "Form17",
+  "title": "Section Jaune - El Radiaktivo Newz",
+  "status": "draft",
+  "source_sha256": "729db644dc1c389e5fea1804258c83bf79b700e842551cc590a4004d79ce370c",
+  "text": "      El Radiaktivo Newz demande des assistants, Nous ne pouvons pas nous débrouiller seuls avec tout le travail, nous avons aussi une vie à l'extérieur de l'ordinateur. Veuillez envoyer un e-mail à badbit@yahoo.com indiquant dans quelle zone ils se spécialisent. Les domaines suivants sont requis:\n\nProgrammeur: minimum 2 langages Hacker: Vous voulez apprendre surtout Cracker: Phreacker est risqué: Vous devez être prêt à fuir la loi Contactez-nous: Vous devez connaître beaucoup de gens (vivre dans le CRI) Ecrivain: Vous devez posséder une maîtrise complète de la langue (de préférence connaître 2 langues).",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 4,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

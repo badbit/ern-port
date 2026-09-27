@@ -1,0 +1,20 @@
+{
+  "form": "Form3",
+  "title": "Editorial. (Peut causer une cécité permanente)",
+  "status": "draft",
+  "source_sha256": "b29f82d2ed6bde18db8a36804cdf82bcbd1565aa09cc51b3e5442b7e87e973b3",
+  "text": "                C'est le dernier numéro de l'année... Ils disent que l'année nouvelle, nouvelle vie, car j'ai pensé à réécrire complètement El Radiaktivo Newz et le passer à un autre lieu, mais cela occuperait beaucoup de temps et retarderait assez la sortie du nouveau numéro. Ce que je veux faire est une interface avec des couleurs plus frappantes et plus futuriste (ce qui prendrait plus d'espace). J'accepte les suggestions de n'importe qui avec des idées, etc.\n\n                Que puis-je dire d'autre pour remplir l'espace ? Je vous demande aussi de nous donner des adresses intéressantes pour mettre la colonne des Perdus dans le Cyberespace. Jusqu'au prochain numéro de l'Année II numéro 1",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 7,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

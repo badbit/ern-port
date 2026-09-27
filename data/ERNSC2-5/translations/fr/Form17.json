@@ -1,0 +1,20 @@
+{
+  "form": "Form17",
+  "title": "Section noire - El Radiaktivo Newz",
+  "status": "draft",
+  "source_sha256": "547b0d2c112c9d059226a045e786acfe770df803432984dc4d1bb13607b23ded",
+  "text": "      Il y a déjà eu des compressions de personnel, nous acceptons des membres, mais très attentionnément, pas n'importe qui va entrer, il faut que vous sachiez bien. Alors, va étudier pour remplir la demande pour entrer dans l'équipe, tu ne le regretteras pas.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 2,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

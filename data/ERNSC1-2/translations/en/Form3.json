@@ -1,0 +1,20 @@
+{
+  "form": "Form3",
+  "title": "Editorial (Warning: Contains highly radioactive material)",
+  "status": "draft",
+  "source_sha256": "47f1a8c35f52af305289cd3c5a6ec2bd3f84eb61d180e9da0488fd23db40343b",
+  "text": "                           2 has passed seconds since the last issue of the magazine. I haven't had enough time to distribute it. But I already have someone to help me, Target and DJ-HELL. Target liked the magazine and decided to write for it.\n\n              This number will contain more, and better items than the previous one, so the size increased. I look forward to your collaborations.\n\n              You can collaborate (voluntarily) to help this noble cause. They must know that we don't get paid, we do it because we want to. This program will self-destruct in 5 seconds and already go 3.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 9,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

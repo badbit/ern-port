@@ -1,0 +1,20 @@
+{
+  "form": "Form4",
+  "title": "Les lois inviolables",
+  "status": "draft",
+  "source_sha256": "bd97743f279d87e69ee81d1fadf47cea0eff041b1f5c3bbdab383f32f38bdb92",
+  "text": "               Il existe dans le monde des ordinateurs Grandes Lois qui sont inévitables, que la seule chose que l'on puisse faire est de les accepter telle que la gravitation est acceptée. Il est important de mentionner que pour chaque règle il y a une exception et vice versa, de sorte que ces lois sont principalement optimistes. Ce magazine, qui cherche à vous aider à mieux utiliser votre ordinateur, vous mentionne certaines de ces Grandes Lois, afin que vous les acceptiez et appreniez à vivre avec elles.\n\nIl existe d'autres lois qui ne régissent pas le monde réel, mais le monde du cinéma et de la télévision. Vous avez remarqué que dans les films, les processeurs de texte n'ont jamais de curseur ? Ou que les gens éteignent l'ordinateur sans sauver leur travail ? C'est bizarre, mais c'est vrai.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 7,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

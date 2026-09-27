@@ -1,0 +1,20 @@
+{
+  "form": "Disctract",
+  "title": "Rapport annuel sur les ventes",
+  "status": "draft",
+  "source_sha256": "cd0833955a46691777968dec58fabf77574e54ff4632ada80af102f7eebb68a6",
+  "text": "                            Comme je l'ai analysé plus haut, l'analyse des coûts de production de cette année est inversement proportionnelle à celle des années précédentes, si nous changeons les facteurs fixes, nous constatons une nette amélioration de la performance globale et je pense que l'indice 7 augmentera. Tout cela nous amène à une seule conclusion. L'investissement annuel varie directement à la production de masse de chaque époque. Aujourd'hui, nous vivons une époque ambigante et il faut être dynamique en ce qui concerne la gestion des fonds, des investissements et des profits.\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 4,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

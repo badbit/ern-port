@@ -1,0 +1,20 @@
+{
+  "form": "Form5",
+  "title": "El Radioactivo News - Welcome ][",
+  "status": "draft",
+  "source_sha256": "7c41ecf2772e5a6b7c891f3b1c3c54c9f14dd60c455bec3e218cf562167ad60f",
+  "text": "                   In addition to the information you'll find here, I plan to add files, some of which will be encrypted with Crypt - o - Text, a program I'll try to provide later. Here is a sample of a file encrypted with Crypt - o Text:\n\n                I won't embed many files like this in the magazine, to keep its size small. Just in case, you can download Crypt - o - Text from www.owt.com/users/rsavard/software.html. This address is a little old, but I think it's still valid.\n\n                      Each edition of this magazine that isn't distributed over the internet will contain plenty of files, because I can't afford to send so many megabytes over the internet. To make up for that, I'll include small files in each issue; when you put them together, they'll form a large program.\n\n             I hope I can add a separate screen for all the files and leave it, or at least part of it, out of the internet version. Many of these files are dangerous and must not be opened or run without reading the instructions.\n\n             Besides the sections on hackers, crackers, and so on, there will be other, somewhat related sections. These could cover making bombs, committing credit card fraud, and so on.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos. Revisión parcial: «nos se deben» se interpreta como errata de «no se deben»; se restituye la negación. Se corrigieron también formulaciones de la traducción automática. El original permanece intacto.",
+  "generation": {
+    "editorial_changes": true,
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 10,
+    "pipeline_version": 2,
+    "preserved_characters": 0
+  }
+}

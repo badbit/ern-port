@@ -1,0 +1,20 @@
+{
+  "form": "nextnum",
+  "title": "In the next number...",
+  "status": "draft",
+  "source_sha256": "8469e424941bf50dee2be87f51ef99b356e39353856451a53c4b257300a2f1be",
+  "text": "             The next number will be a Christmas special. It will have a magnificent story titled \"The Amazing Cat Man cock\", narrates the terrible scams committed by the numerous travelling circuses and the childish disappointment, don't miss it.\n\n              Introduction to anarchy, know everything you want to know and read it if you dare. The introduction to the Kronikas of schizophrenic bakteria will also come. And more viruses for your collection. You will enjoy many comments and texts that we have prepared for you!!!.\n\n              You can't miss the 300 jokes that will come out of the next issue Each one more funny than the previous one. Among them are the headlines: \"Three Days\", \"Blood for Detroit\", \"The Cursed Desires\" and many others worldwide unknown.\n\n              Ultra-confidential information and Top-secret!, not in case you don't want to get caught by NASA! Among this information is: \"The false alarm about Bill Gates\", \"Alien autopsy: Fiction!!!\", \"What really happened in Roswell\", \"Open your eyes!\" \"The starr report\" \"Armageddon's comming!\" and other things not approved by the CIA!!! This information is so secret that we put many signs of admiration!!!!!",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 11,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "form": "Form11",
+  "title": "How I Knew when I was a hacker",
+  "status": "draft",
+  "source_sha256": "bedfcb057484436e1f15fc41953c3b145988652b4bfd4d1f02a0b691cf57ef56",
+  "text": "           I had just gotten an Internet Service Provider, and I began to understand more and more about the Internet. I began going to hacking newsgroups, World Wide Web Pages, etc. I downloaded hacking text files and programs. I began to understand that hacking wasnt about crime, as it was portrayed in movies. It was about the pursual of knowledge, which is what i wanted in the first place. I began to take a great interest in this. I would spend most of the day, if not all, learning and reading about every aspect of hacking.\n\n           Eventually I had felt like I knew alot about hacking, and I had hacked many, many times. I thought I was a hacker, but yet I felt like I was still an outsider. I was always nervous about asking questions, but than I decided not to worry about it. I asked alot of questions and began to make friends with people throughout the world who were hackers. I felt like I was finally being accepted by the hacking community.\n\n        Then I noticed that there were some very good hackers attendig my school. We started to get together frequently and traded hacking material and information. That is when I decided to make it an official hacking group. I named it LOA (Legion Of the Apocalypse). This also made me feel more like a true hacker.\n\n        One day I received a few questions from some beginning hackers that I met on IRC (Internet Relay Chat). I proudly answered their questions, and I began thinking back to when I was a beginner. I remembered how difficult it was to gather all of the information I wanted. So I decided to write a beginners guide called \"The Ultimate Beginner's Guide To Hacking And Phreaking\". It is available now on various hacking W.W.W. Pages. These pages are listed at the end of this file. I sent it out to my friends and they in turn posted it on their pages.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos. Las citas extensas detectadas en inglés se conservan en la versión inglesa y se traducen directamente del inglés en la versión francesa; la detección del idioma también requiere revisión.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 25,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations": 17,
+    "english_quotations_checked": true
+  }
+}

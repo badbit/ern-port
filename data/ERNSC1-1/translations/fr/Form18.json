@@ -1,0 +1,20 @@
+{
+  "form": "Form18",
+  "title": "Fichiers gratuits",
+  "status": "draft",
+  "source_sha256": "1b0a72d55e8dfab94103810346fea3f3b5f1aef0a737e4e2fc144d63024a805e",
+  "text": "Ce fichier est un utilitaire insoutenable pour vous tous, il sort le password de l'écran de protection Windows, est fait en Visual Basic.\n\nC'est un créateur de dictionnaires, très utile pour les atques brutes, mais gardez votre espace disque, car il finit comme de l'eau.\n\nPour tous ces programmeurs de virus agités, j'ai quelque chose d'exelent, virus BATCH, infectent les fichiers *.BAT, aucun antivirus ne les détecte, ne sont pas considérés comme menaçants, UN EST TRÈS DANGER (Skull)\n\nC'est un texte dédié aux phreakers, dit comment faire une pompe à glace sèche (ne pas essayer à la maison). C'est intéressant. Il fait juste du bruit.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 6,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

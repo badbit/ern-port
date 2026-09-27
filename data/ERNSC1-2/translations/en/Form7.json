@@ -1,0 +1,20 @@
+{
+  "form": "Form7",
+  "title": "The laws of Ctrl + Alt + Del",
+  "status": "draft",
+  "source_sha256": "2e5f84c167b737a0c892c139aead756279e2a684f1df27f80a9771f97efeb9f0",
+  "text": "When you call the BBS, the line is occupied and when it answers, the BBS falls.\n\nThe more useful some program is, the less likely you are to find it on the BBS.\n\nWhen you find the file you want to download, you don't have enough credits or time to do it.\n\nWhen you finally manage to download a BBS file, the connection is lost in the last bytes.\n\nEvery show that starts well ends badly.\n\nEvery show that starts badly, ends worse,\n\nI always work as a team when doing some show, this gives someone else the chance to blame.\n\nIf debugging is the process of removing bugs, then programming must be the process of putting them in.\n\nFor each bug you remove from a program, more 3 will appear.\n\nProgramming is like sex, a mistake and you have to endure it for the rest of your life.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 10,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "form": "miembros",
+  "title": "Zone des membres de l'ERN",
+  "status": "draft",
+  "source_sha256": "45b302ecc85a64875a4b69a0c9d0db12e2c89b5e78f9014e00c40d44e551dade",
+  "text": "#####  ##        \n##     ##        \n####   ##\n%%     %%        \n%%%%%  %%%%%\n\n#####      ###    #####   ##    ###    ##  ##  #######  ##  ##   ##   ####\n##  ##   ##   ##  ##  ##  ##  ##   ##  ## ##   #######  ##  ##   ##  ##  ##\n#####    #######  ##  ##  ##  #######  ####      ###    ##  ##   ##  ##  ##\n%%  %%   %%   %%  %%  %%  %%  %%   %%  %% %%     %%%    %%   %% %%   %%  %%\n%%   %%  %%   %%  %%%%%   %%  %%   %%  %%  %%    %%%    %%    %%%     %%%%\n\n##   ##  #####  ##      ##  #######\n###  ##  ##     ##      ##     ###\n#### ##  ####   ##  ##  ##    ###\n%% %%%%  %%      %% %% %%    %%%\n%%  %%%  %%%%%    %%%%%%    %%%%%%%\n\n---------------------------------------------------------------------------\n\nQuoi de neuf ?\n\nEh bien, comme vous l'avez remarqué, El Radiaktivo Newz a une nouvelle image. Il a plus de dessins et il a un autre aspect. kibitzer et Karn m'ont mis dans la tête que l'interface d'ERN était très démodée et qu'il fallait quelque chose de nouveau, parce qu'ils l'ont ici. El Radiaktivo Newz a changé, mais pas assez pour que tu dises \"Quelle brute,\" comme elle a changé !\n\nEt j'ai été surpris par le fait qu'une des demandes soit arrivée. J'ai dit: \"Oh, quelqu'un lit le magazine.\" Je me suis disputé pour la lire et j'ai réalisé que c'était un ami de l'équipe, DeatHVN, et j'ai trouvé bon qu'il soit jusqu'ici encouragé à entrer dans l'ERNT. Mais ses réponses n'ont pas été très cohérentes, elles ont même léché... Au début, j'ai pensé refuser, mais ensuite j'ai pensé que ce serait bien de rassembler wannabe's et newbies qui ont du potentiel mais n'ont jamais eu une bonne éducation dans le hacking et qu'ils ont un bon niveau de les avoir en notre faveur et non pas contre nous. En plus, il vit de l'autre côté de la frontière, très près du reste de l'équipe (exepto de acri et de l'aikyx nouvellement éloignée). S'il entre dans l'équipe. Et aussi une connaissance de moi (BadBit), DJ-HELL et KomeX qui était dans notre lycée, son nick est Candy, pour voir ce qu'il écrit. Et je pourrais aussi entrer dans une autre connaissance de kibitzer appelée Z_master, je ne le connais vraiment pas et je ne peux rien dire de lui. Tous les nouveaux membres vivent à Mexicali ou Calexico.\n\nBadBit\n\nAu prochain Radiaktiva Newz.\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 15,
+    "pipeline_version": 2,
+    "preserved_characters": 712,
+    "english_quotations_checked": true
+  }
+}

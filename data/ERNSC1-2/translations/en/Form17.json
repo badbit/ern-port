@@ -1,0 +1,20 @@
+{
+  "form": "Form17",
+  "title": "Yellow Section - El Radiaktivo Newz",
+  "status": "draft",
+  "source_sha256": "9694b0dbaa7ce546d65e0eb087dd9f246f08c9d7672775643479265d7f2582b9",
+  "text": "      El Radiaktivo Newz requests helpers, We can't alone with all the work, we also have a life outside the computer. Those interested please send an email to badbit@yahoo.com saying which area they specialize in. The following areas are required:\n\nbadbit@yahoo.com\ndjhell@yahoo.com\nftopete@yahoo.com\n\nProgrammer: minimum 2 languages Hacker: Want to learn about all Cracker: Make it risky Phreacker: You have to be willing to run away from the law Contact: You must know many people (live on the IRC) Writer: You must possess complete language domain (preferably know 2 languages).",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 4,
+    "pipeline_version": 2,
+    "preserved_characters": 52,
+    "english_quotations_checked": true
+  }
+}

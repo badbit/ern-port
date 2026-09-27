@@ -1,0 +1,20 @@
+{
+  "form": "Form17",
+  "title": "Yellow Section - El Radiactivo News",
+  "status": "draft",
+  "source_sha256": "1183fb972c185f3212a714b1ca2aad98512277ceb412446b486b3322b7b3eaa9",
+  "text": "      El Radiactivo News requests helpers, BadBit can not only with all the work, it also has a life outside the computer. Those interested please send an email to badbit@yahoo.com saying in which area they are spatialized. The following areas are required:\n\nbadbit@yahoo.com\ndjhell@yahoo.com\nftopete@yahoo.com\n\nProgrammer: minimum 2 languages Hacker: Want to learn about everything Cracker: Make it risky Phreacker: You have to be willing to run away from the law Contact: You must know many people (live on the IRC) Writer: You must possess complete language domain (preferably know 2 languages)",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 4,
+    "pipeline_version": 2,
+    "preserved_characters": 52,
+    "english_quotations_checked": true
+  }
+}

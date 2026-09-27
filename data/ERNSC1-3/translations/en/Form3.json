@@ -1,0 +1,20 @@
+{
+  "form": "Form3",
+  "title": "Editorial. (Not read unless absolutely necessary)",
+  "status": "draft",
+  "source_sha256": "03ddb1945cf835808c2a021a6c357de9a76c4af7f07966667b3f4958f41d6f4a",
+  "text": "                I'm already taking practice doing the magazines and I've got a little more speed. I liked to make them and I am aware that almost no one has read them, but all in due time, you have surely read this number because you already knew the subsequent numbers but I do not know the future and I only have to wait to create fame.\n\n                In the last issue, I passed my hand the size of the magazine and put music and images to the beast. This time I didn't make the same mistake, what the magazine will do is the articles, not the ornaments.\n\n                I'm still waiting for collaborations of any kind, no matter what kind of garbage it is, I'll put it here. Just send it to me. And I also want your comments and suggestions. You'll be welcome. Enjoy these secret documents.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 9,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

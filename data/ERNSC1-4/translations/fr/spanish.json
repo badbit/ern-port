@@ -1,0 +1,26 @@
+{
+  "form": "spanish",
+  "title": "Spanish for Gringos",
+  "status": "draft",
+  "source_sha256": "6dc9307a440824bd4ae715256476bdac542044f1b70d7fff0b77dfc13d931000",
+  "text": ": C'était à l'origine un e-mail pour moi\n\nPour qu'ils se mettent à étudier!!!!!\n\nL'espagnol pour Gringos Il y a toujours quelque chose de nouveau à apprendre et à essayer. Par exemple, si vous dites \"PAIR DONE\", les Mexicains comprendront: \"PERDON\";.( Désolé). Try the next ones.\n 1. BOY AS N R *VOY A CENAR I'm gonna have dinner\n 2. N L C JOHN *EN EL SILLON On the armchair\n 3. Être un homme d'honneur et de fils *Viejo PANZON Fat Vieux\n 4. C'EST POUVOIR QUE L'AIR EST UTILISÉ *DICES PURAS TANTERIAS Vous dites des choses stupides\n 5. S TOY TREE STONE *ESTOY TRISTON I'm kinda sad\n 6. LOST TRAP EAT TOSS ♪ The Little rags\n 7. A KEY EYE POOR AGREE JUG *AQUOI IL Y A PURA GRILLA There's only politics around here\n 8. DESK CAN SAW * DESCANSA (You) rest\n 9. AS SAY TOON AS *ACEITUNAS Olives\n 10. CELL EYE JUG, ONE A WHAT TOE *CELAYA GUANAJUATO Celaya, Guanajuato (a City in central Mexico)\n 11. BE A HAS R WHEN THERE US *VIEJAS ARGUENDERAS Arguing Bitches\n 12. COME AT LOSS AGR WACK CAT TESS * COMTE LES EQUACATS Eat the avocadoes\n 13. THE HEAD THE STAR MALL LESS STAN DOE\n * J'arrête de m'énerver.\n 14. KIT AT TELL LOSS WAR AT CHESS *QUITEZ LES HUARACHES take off your sandals\n 15. BALL ADD THE PAY JAZZ SAD US *BOLA DE PAYASADAS Silly stuff\n 16. PAS DE CHIN GUESS\n * NO CHINGUES Quit fucking around\n 17. T N S L P P B N T S O *TENES LE PIPI BIEN TIEZ You have a hard one 18.- POOH ROW PED OU\n * PURO PEDO Its all bull shit 19.- S TAZ PEN THE JOH\n * ESTAS PENDEJO Vous êtes un cul stupide 20.- RASCAL P TOW\n * RASCA EL PITO Scratch the dick 21.- TABOO N O\n * 'TA BON It's ok 22.- A KEY'S TATOO ONE CUM ON EIGHT\n * AQUI 'STA TU JUAN CAMANEY Votre amant est ici 23.- PASSE A LASS SHELL ASS\n * PASSEZ LES CHELAS Pass the beer 24.- S TOY SO LAP ASS\n * Je suis solapas I'm all alone 25.- PASS À LASS ALL SAW\n * PASA LA SALSA Pass the saule 26.- COME S LOSS TACK EAT TOSS\n * Vous mangez les petits tacos 27.- EYE HALL EST CONNE O TEAR UN HESS\n * AY JALISCO NE T'A PAS FAMOUS MEXICAN saying 28.- KIT AT TELL LOSS CAN LOSS\n * QUITATE LOS CANELOS Prenez votre culotte 29.- L GATT E TOW\n * EL GATITO The kitten 30.- WELL S A SOAP O\n * HUELES A SOPO You smell like sweat 31.- A PEST ASS ALL COLE\n * APTES À ALCOHOL You stink like alcool 32TELL OU LAB AS\n * TE LO LAVAS Lavez-le (comme dans votre cul) 33.- TEN GO SAP AT TOSS EAT TALL E AN OZ\n * TENGO ZAPATOS ITALIANOS J'ai des chaussures italiennes 34.- BE GOAT TESS THE RAN CHAIR O\n * BÉGOTES DE RANCHERO Red neck moustache 35.- TEAR EGG ALL OU LASS CAN E KEY TAZ\n * TE REGALO LAS CANIQUITAS Je vous donne les petites billes 36.- S TAZ B N GORE DOUGH\n * ESTAS BIEN GORDO Vous êtes très gros 37.- Certains nous manque de MASS CHIN GUN S\n * SOMOS LOS MAS CHINGONNES Nous sommes les meilleurs des meilleurs 38.- LE DROIT S TAZ SUE RAN DOUGH\n * LA ESTAS ZURRANDO Tu baises 39.- TELL O PRO MET O\n * Je te le promets, je promets que tu es 40.- Does TACK EAT TOSS E FREE HALL S\n * DEUX TAQUITOS ET FRIJOLES Two little tacos and beans 41.- LOW ASS M OZ N TWO QUART TOE?\n * On le fait dans ta chambre ? Pouvons-nous le faire dans votre chambre? 42.- QUI GO RAN C O\n * LE JUGE RANCE The rotten juice 43.- MASS CAR EAT A SAW GRAD AH\n * MASCARITA SAGRADA Nom pour le célèbre lutteur au Mexique 44.- TELL O BOY A IN CROISISE TAR\n * TE LO VOY A INCRUSTAR Je vais l'insérer en vous 45.- S TOUY TOUJOURS TALL A MAD RE\n * JE SUIS LA MÈRE I'm Fed up\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos. Las citas extensas detectadas en inglés se conservan en la versión inglesa y se traducen directamente del inglés en la versión francesa; la detección del idioma también requiere revisión.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 53,
+    "pipeline_version": 2,
+    "preserved_characters": 166,
+    "english_quotations": 17,
+    "english_quotations_model": {
+      "model": "Helsinki-NLP/opus-mt-en-fr",
+      "conversion": "michaelfeil/ct2fast-opus-mt-en-fr",
+      "revision": "55bcef18761227161433d86b81bbbcd9d813b429"
+    },
+    "english_quotations_checked": true
+  }
+}

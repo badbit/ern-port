@@ -1,0 +1,21 @@
+{
+  "form": "Form26",
+  "title": "Révision des logiciels",
+  "status": "draft",
+  "source_sha256": "ee4d5c29085dab9ee3d7248cf2cd5483e66706a465361022bc31ef8415079cba",
+  "text": "RegistryScan : ce truc inutile analyse le registre de Windows à la recherche de valeurs invalides. (Si vous ne savez pas ce qu'est le registre de Windows, lancez Regedit.exe depuis le répertoire de Windows.)\n\nVoilà quelques-uns des outils système fournis avec Windows 98. Si vous les examinez bien, vous constaterez qu'ils font des choses que vous pouvez faire vous-mêmes (à condition d'être des experts comme nous, bien sûr). Un conseil à Microsoft : ne vous mêlez pas des outils système, laissez ce domaine à d'autres entreprises plus compétentes. Nous savons que vous voulez avoir le monopole sur tout, mais n'exagérez pas. Je veux ajouter autre chose : quand ils ont sorti Windows 98, ils ont dit avoir corrigé 3000 erreurs héritées de Windows 95 (ce qui ne représente même pas la moitié des erreurs qu'il contient réellement), mais ils ont ajouté 9000 autres erreurs à Windows 98. Comment osent-ils vendre un tel foutoir ? El Radiaktivo Newz a moins de bugs que Windows.\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos. Revisión parcial: se corrigieron el término Windows registry/registre de Windows, la errata «momopolio», el coloquialismo «marranero» y un marcador residual del motor. Las afirmaciones históricas del autor se conservan sin verificarlas ni actualizarlas.",
+  "generation": {
+    "editorial_changes": true,
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 4,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

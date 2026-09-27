@@ -1,0 +1,20 @@
+{
+  "form": "Form4",
+  "title": "Inviolable laws",
+  "status": "draft",
+  "source_sha256": "bd97743f279d87e69ee81d1fadf47cea0eff041b1f5c3bbdab383f32f38bdb92",
+  "text": "               There are in the world of computers Great Laws that are inevitable, that the only thing that can be done is to accept them as gravitation is accepted. It is important to mention that for each rule there is an exception and vice versa, so these laws are mainly optimistic. This magazine, in an effort to help you use your computer better, mentions some of these Great Laws, so you can accept them and learn to live with them.\n\nThere are other laws that do not govern the real world, but the world of cinema and television. Have you noticed that in movies text processors never have cursors? Or that people turn off the computer without saving their work? That's weird, but it's true.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 7,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

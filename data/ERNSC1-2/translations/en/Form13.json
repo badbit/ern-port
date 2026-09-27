@@ -1,0 +1,20 @@
+{
+  "form": "Form13",
+  "title": "This doesn't make sense...",
+  "status": "draft",
+  "source_sha256": "a1430e1fa068cf89f78902f07d2f5ed286cdcca4be3c926bdc4f0078c868d012",
+  "text": "      This new section will be of great use to people living in the IRC, but for now I will say basic things for your survival in that Roman Coliseum which is chat.\n\n      The topic to be dealt with in this channel is how to get you to be fought, i.e., listened to, since you are almost always ignored as a homeless dog. But thanks to my advice they will listen to you in less than .5 nanoseconds and fall at your feet (well, not so much).\n\n      To start with, I want to clarify some things for the better understanding of this column, first: I usually connect to RedLatina groups specifically to the servers I include (press the info button). Second: This column is called #Banano'sBar because that's my channel. Third: This column is empirical (you remember high school).\n\n      Here will be presented a number of very interesting talk buffers or that serve as an example. To better understand the buffers and the column, I recommend that you use mIRC. After the presentation, we begin.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 9,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

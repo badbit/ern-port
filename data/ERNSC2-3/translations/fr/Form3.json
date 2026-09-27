@@ -1,0 +1,20 @@
+{
+  "form": "Form3",
+  "title": "Editorial. (Viens avec du lait)",
+  "status": "draft",
+  "source_sha256": "cfe000fcb827094dcf7489b051acffc0e287d47e550043388714aa8a594292e6",
+  "text": "On dirait qu'au Mexique, c'est à la mode d'être \"Pariste de l'UNAM.\" Je ne sais pas vraiment ce que vous voulez, et je ne le saurai pas jusqu'à ce que vous discutiez avec vous, car vous ne pouvez pas compter sur les médias de masse, tels que la télévision, la radio et la presse.\n\nCe qui me rend bizarre, c'est l'indulgence avec eux. Ils attaquent l'ambassade des États-Unis et le gouvernement leur pardonne tout. Ils graffitent, détruisent des voitures, brûlent des trucs, etc. Et ils ne leur font rien. Eh bien, presque rien, parce qu'il faut se souvenir des paristes qui les ont mis en prison parce qu'ils étaient assez âgés, et les mineurs les ont libérés... \"Oh! Attendez une minute !, les mineurs reviennent, nous demandent de les mettre en prison en solidarité avec leurs camarades de prison, c'est incroyable!\" J'ai quelque chose à vous dire: Ils ont eu l'occasion de se débarrasser de la peine de prison bien méritée qu'ils avaient, mais non ! Ils se sentaient révolutionnaires qui trahiraient la patrie... \"Mieux vaut mourir debout que de vivre à genoux ! Même si nous sommes pardonnés, nous l'aimons... nous ne voulons pas de son pardon !\"\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 12,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

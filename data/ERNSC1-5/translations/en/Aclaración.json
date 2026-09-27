@@ -1,0 +1,20 @@
+{
+  "form": "Aclaración",
+  "title": "Clarification mark Diablo",
+  "status": "draft",
+  "source_sha256": "2d05e70667a0546d6f7fb5fc405a19eadf022a692bbe2abe66840eb7ac853064",
+  "text": "          Before you do anything, I want to clarify that: We are NOT responsible for the actions and consequences that cause the use (and misuse) of the information in this journal. It's okay to have it to know more, but you shouldn't practice some techniques presented here because they can cause damage to other people's property, direct or indirect damage to people. Some tips here are illegal in some countries.\n\n             I write this to save our skin in case you ever think of doing something wrong and then you cry that I told you. Everyone knows what they're doing. Besides I do not guarantee the operation of this program nor of the information contained in it, if it breaks down the computes, there tuuuu!",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 6,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

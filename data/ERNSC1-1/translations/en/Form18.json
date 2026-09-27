@@ -1,0 +1,20 @@
+{
+  "form": "Form18",
+  "title": "Free Files",
+  "status": "draft",
+  "source_sha256": "1b0a72d55e8dfab94103810346fea3f3b5f1aef0a737e4e2fc144d63024a805e",
+  "text": "This file is an indispensable utility for all of you, it takes the password out of the Windows screensaver, it is made in Visual Basic.\n\nThis is a dictionary creator, very useful for raw atques, but take care of their disk space, as it runs out like water.\n\nFor all those restless virus programmers, I have them something exelent, BATCH virus, infect the *.BAT files, no antivirus detects them, they are not considered threat, ONE IS VERY DANGEROUS (Skull)\n\nThis is a text dedicated to phreakers, says how to make a dry ice pump (don't try it at home). It's interesting. It just makes noise.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 6,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

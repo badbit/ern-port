@@ -1,0 +1,20 @@
+{
+  "form": "Form14",
+  "title": "Noti-info",
+  "status": "draft",
+  "source_sha256": "6509b7336868152865643dc68b2f1e68cbff476c716088bcbbc818da33dfc19c",
+  "text": "         News Pirate.-(U.S.) BadBit was walking through the corridors of well-known store (Wal-Mart) and in the magazine sections he found out something turned his lungs. In a magazine (who did not buy) he found a key to access a hidden game in Excel 97, as in his predecessor Excel '95. The steps to enter are: Enter Excel '97, press F5, on the line \"go to\" put X97:L97, press OK or OK, press TAB, press Ctrl+Shift and while you have pressed click with the mouse on the Graphics Wizard button (Chart Wizard) And ready. The game requires DirectDraw and 256 colors. If DirectDraw is not available, only one screen displays the credits.\n\n             Pirate News.-(Mexico) A Mexican government website was hacked by a hacker named LoTeK, apparently from the Xploit group. To the main image he added a happy face and also placed an image with the name Xploit. He added a message saying a lot of things not worthy of a hacker, could be designated as cracker. He mentioned that he has the technology needed to hack all of his servers. Please, if LoTeK is reading this, contact me and tell me if I made any mistakes and text me to publish it here.\n\n          News Pirate.-(EU) The hack-net.com page is one of the best pages on underground culture, with the greatest advances in technology and tons of utilities, texts, etc. Everyone at the disposal of anyone. It has a chat-room about hacking. It is a frequently updated page, in the summer they will be closed, but they will come back with megas of information.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 14,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

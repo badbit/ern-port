@@ -1,0 +1,20 @@
+{
+  "form": "Form19",
+  "title": "Dans le prochain numéro...",
+  "status": "draft",
+  "source_sha256": "cbfe366b9afac9bcdd410d8d282842367f808a051237e6af65771786bc92cd5e",
+  "text": "Je reconnais que ce numéro était un peu court, mais ce qui m'a pris, c'est de donner le format au magazine. Je travaille actuellement sur le numéro 2, ce que je vois sera beaucoup mieux, ne manquez pas. C'est la preuve de ce qui va arriver.\n\n       Une chose plus importante est que je vais vous enseigner comment retirer le password des serveurs UNIX (ce que vous trouvez dans /etc/psswd). Non pas pour qu'ils le fassent, mais pour leur montrer à quel point c'est facile.\n\n       Il contiendra une introduction à la programmation des virus et les mythes et vérités d'eux. Dans ce numéro, j'ai inclus des virus de fichiers *.BAT, NE LES CORRESPONDEZ PAS jusqu'à ce que vous lisiez l'explication dans le numéro suivant.\n\n        De nouvelles colonnes s'ouvriront, une pour critiquer le cinéma, une autre pour la musique et d'autres choses. Si tu veux qu'un de tes articles sorte dans le deuxième numéro, envoie-le-moi !\n\n        Vous connaîtrez les lois de Ctrl + Alt + Del, ces lois sont comme les lois de la physique, elles ne peuvent pas être violées, par exemple: Pour chaque bug que vous supprimez d'un programme, 3 de plus apparaîtra; Lorsque vous êtes sur le point de terminer ce travail important dans le processeur de texte, la lumière s'en va. Vous apprendrez aussi que les ordinateurs des films sont complètement différents que dans la vraie vie.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 11,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

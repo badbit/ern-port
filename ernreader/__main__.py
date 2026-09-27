@@ -41,6 +41,10 @@ def main(argv=None):
                              "lectura")
     parser.add_argument("--language", choices=("es", "en", "fr"),
                         help="Idioma de la interfaz: es, en o fr")
+    parser.add_argument("--editor", action="store_true",
+                        help="Abrir directamente el control de correcciones")
+    parser.add_argument("--corrections", default=None,
+                        help="Carpeta para los cambios e historial editoriales")
     args = parser.parse_args(argv)
 
     data_dir = os.path.abspath(args.data) if args.data else default_data_dir()
@@ -49,7 +53,9 @@ def main(argv=None):
               f"{data_dir!r}; se mostrará el lanzador vacío.", file=sys.stderr)
 
     app = Launcher(data_dir, scale=args.scale, restore=not args.no_restore,
-                   language=args.language)
+                   language=args.language, corrections_dir=args.corrections)
+    if args.editor:
+        app.open_editor()
     app.run()
     return 0
 

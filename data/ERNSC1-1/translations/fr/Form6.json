@@ -1,0 +1,20 @@
+{
+  "form": "Form6",
+  "title": "L'éternel doute répondu",
+  "status": "draft",
+  "source_sha256": "cc742d7c1c8a2e6e2d52da4ff7af29ba93807041421cd986c28c3be96c930157",
+  "text": "Prends un petit test pour moi maintenant. Dites-moi si vous êtes dans cette description. Tu as eu ton compte il y a plusieurs mois. Tu surfes le réseau, et tu rigoles sur ces rapports de la superroute de l'information. Tu as un réseau box, tu n'as pas à payer pour tes appels. Tu as un crackerjack, et tu l'as couru sur le badge de password sur le UNIX où tu as eu ton compte. Tout le monde dans ton école est impressionné par ta connaissance des ordinateurs, tu es celui que les enseignants lui demandent. Ça ressemble à toi ? Tu n'es pas un hacker.\n\n        Il y en a des milliers comme toi dehors. Vous achetez 2600 et posez des questions. Tu lis phrack et tu poses des questions. Tu te joins à #hack et tu poses des questions. Tu poses toutes ces questions, et qu'est-ce qui ne va pas ? Après tout, être un hacker, c'est poser des questions, non ? Mais tu ne veux pas de connaissances. Tu veux des réponses. Tu ne veux pas apprendre comment ça marche. Tu veux des réponses. Tu ne veux pas explorer. Tout ce que tu veux savoir, c'est la réponse à tes questions. Tu n'es pas un hacker. Hacking n'est pas à propos des réponses. C'est sur le chemin pour y arriver. Si vous voulez de l'aide, n'attendez pas de réponses, attendez un pointeur sur le chemin pour atteindre les réponses par vous-même. Parce que ce n'est pas les gens avec des réponses qui sont des hackers, c'est les gens qui voyagent en chemin.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 26,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

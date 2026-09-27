@@ -1,0 +1,21 @@
+{
+  "form": "Form10",
+  "title": "How I knew I was a Hacker",
+  "status": "draft",
+  "source_sha256": "4bd5012a1e383a855980f694e925fa6893ad024e58e0a4e9a72094d5a925e13c",
+  "text": "        I have heard the question many times, \"How do I know when I am a hacker?\" Each time that I heard it, I would ponder it for days at a time, thinking, how did i know when i was a hacker. It has taken me a long time to discover what makes a person a hacker, and what traits a true hacker has. I decided to write this file in order to help newcomers know when they have become hackers, and to provoke the thought of this question in the minds of the advanced hackers.\n\n          I had always twisted to gain knowledge about computers. They have intrigued me in a way few things have done. My mind had flooded with questions about them. So, the only way to satisfy my thirst, was to learn. I enjoyed learning in general, and I could never learn enough about computers and the way they work. I learned about computer hardware, software, and operating systems in my spare time. I downloaded all of the information that I could off of the Internet. And still, I thirsted for more.\n\n          After i had learned about all of the operating systems, the hardware, etc. I wondered what it would be like to actually operate one of these systems. So I began thinking, how could I use an operating system that I didn't have. Then it hit me. I remembered having watched the movie \"War Games\" and remembered how he gained access into a system. I was Hacker. I knew what hackers were, and they also intrigued me. They were very mysterious to me. I wanted to learn about them too. And I wanted to become one.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos. Las citas extensas detectadas en inglés se conservan en la versión inglesa y se traducen directamente del inglés en la versión francesa; la detección del idioma también requiere revisión.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 22,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations": 13,
+    "english_quotations_checked": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "form": "Form2",
+  "title": "Summary",
+  "status": "draft",
+  "source_sha256": "6e1bbcd3f92ef9f21891a0d4261dd02c34f786de6b960fe67a86033ce23b530c",
+  "text": "              I beat the record I said last number. Here is before all your unbelieving eyes EL RADIAKTIVO NEWZ 4. Now, what's new?\n\n                First of all: The pages of El Radiaktivo Newz, it wasn't enough for us with one, we did 2, Target and BadBit. The address Target made is:\n\n           Another thing, they published a BadBit article in the RaZa-MeXiCaNa newsletter, you can download the www.raza-mexicana.org newsletter. They had mentioned before that it was likely to change there, as it was not always. He will write for them, but he will not change (unfortunately :)",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 8,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

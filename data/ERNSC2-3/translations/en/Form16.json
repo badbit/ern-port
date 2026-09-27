@@ -1,0 +1,20 @@
+{
+  "form": "Form16",
+  "title": "Info",
+  "status": "draft",
+  "source_sha256": "9d0576ee36891b6bd118cffaa9d70cac1ea6fb71e88463bcddc7063e1c35f8ba",
+  "text": "Now the expelled was acri... For reasons that have already been explained in other articles. aCiDBoy is next, unless you do something to save yourself from a safe expulsion...\n\nIf you think you deserve to be at ERNT and you can do something for it, don't hesitate and fill out the application that was included in El Radiaktivo Newz last. In this issue it does not come because Karn Evil 9 gave me new questions that we can add but for reasons of time I could not... So you know...\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 5,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

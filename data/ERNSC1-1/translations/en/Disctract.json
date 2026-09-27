@@ -1,0 +1,20 @@
+{
+  "form": "Disctract",
+  "title": "Kulthura Zilisiana - Annual Sales Report.kzb",
+  "status": "draft",
+  "source_sha256": "cd0833955a46691777968dec58fabf77574e54ff4632ada80af102f7eebb68a6",
+  "text": "                            As I have analyzed before, this year's analysis of production costs is inversely proportional to those of previous years, if we change the fixed factors, we notice a great improvement in overall performance and I think it will increase the 7 index. All of this leads us to a single conclusion. Annual investment varies directly to the mass production of each era. We are currently living in an ambient period and we need to be dynamic as far as the bulk of funds, investments and profits are concerned.\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 4,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

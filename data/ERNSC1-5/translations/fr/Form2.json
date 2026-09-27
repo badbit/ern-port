@@ -1,0 +1,20 @@
+{
+  "form": "Form2",
+  "title": "Résumé",
+  "status": "draft",
+  "source_sha256": "508dbe97a46274e6916d0de61efed84b7737104deaf1f306c8be8ac096257ebe",
+  "text": "              Désolé, désolé, désolé, désolé, je l'ai senti. Ce qui s'est passé, c'est qu'ils m'ont formaté le disque dur et que je n'ai pas pu continuer le magazine parce que j'avais manqué un putain de fichier. @#!%@$^& mais je l'ai déjà et je vais continuer normalement.\n\n                D'abord: deux nouveaux membres. kibitzer et Aikyx. Que dire d'eux ? Car nous leur avons déjà fait la bizutage (non vrai) et ils font déjà partie de notre groupe. kibitzer est cousin de BadBit, il a déjà écrit pal' radiaktiva. Aikyx n'a pas écrit.\n\n           Target a changé de nom. Maintenant, il s'appelle komex, dit qu'il a changé de nom parce qu'il n'aimait pas le précédent (Target pour ceux qui sont arrivés en retard). Le nick Target lui a recommandé DarkAngel et le nick komex DJ-HELL.\n\n           Je pense que c'est tout, il suffit de mentionner que le canal où vous pouvez trouver tous les membres de l'équipe est sur le canal #mejico de ChatNet à Los Angeles (pour une meilleure expérience MasterMx: www.angelfire.com/de/mmx).",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 10,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

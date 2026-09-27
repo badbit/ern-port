@@ -1,0 +1,20 @@
+{
+  "form": "derechos",
+  "title": "Our constitutional rights",
+  "status": "draft",
+  "source_sha256": "3bbeb6252db7f1e927ffb73b59bf9f0cefc09d01f9aa6f1be9e795bc1f202fdb",
+  "text": "Our constitutional rights.\n\nThese constitutional articles will come out in El Radiaktivo Newz from now on, they are rights that we must seize and defend.\n\n---------------\n\nArticle 6. The manifestation of ideas shall not be the subject of any judicial or administrative inquisition, but in the event of an attack on morals, the rights of third parties, cause any crime, or disturb public order; the right to information is guaranteed by the State.\n\nArticle 7. The freedom to write and publish writings on any subject is inviolable. No law or authority may establish prior censorship, demand bail from authors or printers, or restrict freedom of printing, which has no limits other than respect for privacy, morals and public peace. In no case may the printing press be hijacked as an instrument of crime.\n\nThe organic laws shall make all necessary provisions to prevent the imprisonment of expendants, \"papermakers,\" operators and other employees of the establishment from which the petition has been filed, under the pretext of press offences, unless the responsibility of those persons is established beforehand.\n\nArticle 9: The right to associate or assemble peacefully for any lawful purpose may not be curtailed; but only citizens of the Republic may do so to take part in the political affairs of the country. No armed meeting has the right to deliberate.\n\nIt shall not be considered illegal, and an assembly or meeting intended to make a petition, or to lodge a protest for an act with an authority, shall not be dissolved unless insults are made against it, or violence or threats are used to intimidate it or force it to resolve it in the sense desired.\n\n---------------\n\nYou know your rights, put them into practice!\n\nSincerely: ERNT\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 12,
+    "pipeline_version": 2,
+    "preserved_characters": 32,
+    "english_quotations_checked": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "form": "Form20",
+  "title": "Limbo's Music",
+  "status": "draft",
+  "source_sha256": "ccaee388ec4d8cd4d6420dd5619b81ac3fa0b88798d8040e96ac1aaf97413a39",
+  "text": "                 Et maintenant, c'est à Radiohead de jouer, rien de plus et rien de moins parce que je viens d'acheter le disque OK Computer et j'ai découvert des choses effrayantes. Même si tu ne le crois pas, il y a des messages cachés. Lis et vois.\n\n                 Ceux qui ont acheté ou vu ou emprunté ou volé le disque ont dû réaliser que c'était un disque très rare. La couverture du livret et de l'intérieur semble dénuée de sens, mais si tu regardes bien, tu trouves tant de choses... A part sur le disque, il y a un track (le 7) qui s'appelle \"fiter happier\" et qui contient une voix qui parle et parle (il semble) des choses insensées. Mais si vous écoutez dans la chanson Paranoid Android (inclus dans le format MID dans le numéro précédent) Vous remarquerez que chaque fois que vous sortez \"What's that?\" dans la chanson, vous commencez à entendre la voix de fitter happier!!!!!.\n\n                  Vous me direz: \"Et alors ? Ce ne sont que des effets. On entend bien.\" Mais je vous le dis: Si vous regardez bien, la voix de Fitter Happier est entendue comme déchiquetée, elle la prononce mot pour mot. On pourrait facilement modifier cet ordre et dire une autre chose. En regardant avec l'oreille de loup sur Paranoid Android vous arrivez à entendre qu'il dit \"I'm Paranoid\"(Je suis paranoïde) Chose qui n'est pas dans Fitter Happier, mais vous trouvez l'énoncé \"Pas paranoïa\" qui aurait pu être modifié pour faire un message subliminal sur Paranoid Android!!!!!\n\n                    Je ne suis pas paranoïaque, je n'ai pas eu le message. Mais vous pouvez nier ceci en disant: \"Si Radiohead voulait mettre un message subliminal, ne pensez-vous pas qu'il supprimerait le track sept?\", Peut-être, mais: Si quelqu'un peut entendre le message subliminal dans la chanson et réalise que c'est Fitter Happier, ne pensez-vous pas qu'il serait désinvolte, puisque Fitter Happier donne des messages positifs (moyenne)? La transcription de Fitter Happier se trouve dans ce Radiaktivo Newz dans le fichier.\n\n                     Laissons ce sujet si confus et passons à un autre plus cryptique encore: Le livret. Même si vous ne le croyez pas, j'ai passé une heure à regarder la feuille par feuille et j'ai trouvé beaucoup de choses, dont: des écrits en grec, la recette des hamburgers, des diagrammes de circuits et un texte soutenant l'homosexualité.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 18,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

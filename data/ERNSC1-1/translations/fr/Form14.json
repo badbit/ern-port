@@ -1,0 +1,20 @@
+{
+  "form": "Form14",
+  "title": "Noti-information",
+  "status": "draft",
+  "source_sha256": "6509b7336868152865643dc68b2f1e68cbff476c716088bcbbc818da33dfc19c",
+  "text": "         Les nouvelles Pirate.-{E.U.) BadBit passait dans les couloirs de célèbre boutique (Wal-Mart) et dans les magazines il a appris quelque chose lui a retourné les poumons. Dans un magazine (qu'il n'a pas acheté), il a trouvé une clé pour accéder à un jeu caché dans Excel 97, comme dans son prédécesseur Excel '95. Les étapes pour entrer sont les suivantes: Entrez dans Excel '97, appuyez sur F5, sur la ligne \"aller à\" mettre X97:L97, appuyez sur OK ou OK, appuyez sur TAB, appuyez sur Ctrl+Shift et pendant que vous êtes pressés de cliquer avec la souris sur le bouton Assistant graphique (Chart Wizard) Et prêt. Le jeu nécessite DirectDraw et 256 couleurs. Si DirectDraw n'est pas disponible, seul un écran affiche les crédits.\n\n             Nouvelles pirate.-{Mexique) Une page d'Internet du gouvernement mexicain a été piratée par un hacker du nom de LoTeK, apparemment du groupe Xploit. À l'image principale, il a ajouté un visage heureux et a également placé une image sous le nom Xploit. Il lui a ajouté un message disant des trucs qui ne sont pas dignes d'un hacker, il pourrait être désigné comme cracker. Il a dit qu'il avait la technologie nécessaire pour pirater tous ses serveurs. S'il vous plaît, si LoTeK lit ceci, il me contactera et me dira si j'ai fait une erreur et me fera un texte pour le publier ici.\n\n          Nouvelles Pirate.-(EU) La page hack-net.com est l'une des meilleures pages sur la culture underground, avec les plus grands progrès technologiques et tonnes d'utilités, de textes, etc. Tout le monde à la disposition de qui il veut. Il dispose d'un chat-room sur le piratage. C'est une page mise à jour souvent, en été ils seront fermés, mais ils reviendront avec des mégainformations.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 14,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "form": "Form3",
+  "title": "Editorial. (Attachez-le avec de l'uranium)",
+  "status": "draft",
+  "source_sha256": "794d4c30bf16c32e9d51a668fd6e806a1e35ba0d08c1278d692231cacddf259e",
+  "text": "Avec le boom de piratage de serveurs, on ne sait pas quoi penser. On voit de plus en plus dans les nouvelles que les \" hackers \" ont couché plus de serveurs, détruit plus de pages et supprimé plus d'informations... Les hackers sont méchants donc !\n\nJe crois que je m'éloigne de plus en plus des pratiques destructrices pour entrer dans les pratiques constructives. Je vois encore des gens qui demandent: \"Comment puis-je entrer dans un autre ordinateur?\" ou \"Comment puis-je sortir des passwords ?\"\n\nPourquoi ? Pour tout effacer dans le seul but de rien ? Non, messieurs, ce n'est pas drôle. N'importe qui peut le faire. Mais j'aimerais qu'ils apprennent à programmer pour faire leurs propres choses et ne pas compter sur les autres. Nous vivons dans un monde plein de lamers et de script kiddies...\n\nMême l'idole de tout le monde, Kevin Mitnick, ne suit pas l'éthique des pirates, mais bien sûr, cela n'a rien à voir avec les injustices qu'ils lui ont commises. Bref, je vais m'abstenir de faire du piratage destructeur. Je préfère faire des choses utiles, comme celle-ci...\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 14,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

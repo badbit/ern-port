@@ -1,0 +1,20 @@
+{
+  "form": "Form8",
+  "title": "DJ-HELL Report",
+  "status": "draft",
+  "source_sha256": "353b15043003307aababf460a6abe82319c7e8d66be826df1abf2d514ac77b52",
+  "text": "El Radiaktivo Newz Team présente:\n^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                            <DJ-HELL REPORT>\n\nBonjour les lecteurs de $RADIACTIF$ news,aveses olds vous écrit:\n \nNom:DJ-HELL.\n\nAlias:666 ou hell.\n\nPhrase: Quel poisson ?\n\nRécidiviste à:Mexicali (La ville la plus chaude du monde)\n\nOfficio:ocio profesional y nuker\n\nOn a appelé Mirc32, je cours.\n\nServeur:chalnet: LosAngeles.\n\nCanal:#mexico,#mejico,#beginner,#latinos,#mexico_inn.\n\nAdresse électronique:djhell@yahoo.com\n\n                        Applications Favoris:\n\nMirc23,wingeno,winshok,nukenever,antinuk,bccBomb,nuke detect,mastermx ipqueri,etc...\n\nINTRO:\nnuke: programme couramment utilisé par les personnes désastreuses du mirc(chat) pour blesser pc et des connexions à internet avec la direction de connexion à internet(ip) qui ne permettent pas la connexion au chat ou à l'internet temporairement.\n\nchat:canal pour discuter avec beaucoup de gens dans une fenêtre de différents pays villes dans le monde entier.\n\nip:Numero avec lequel ils ont un contrôle de connexion à Internet et le donnent à votre machine quand vous ouvrez votre compte Internet.\n\n#Je vous écris pour vous tenir au courant des nouvelles du nukéen, si vous savez quelque chose des nukers, vous devez déjà savoir que ces gens sont désinvoltes du réseau et n'ont rien à faire, c'est pourquoi ils se mettent sur les chaînes du chat et recherchent des pauvres innocents qui n'ont pas de protections ou de scripts (programmes du mirc) et les nukéans qui limitent temporairement ou définitivement leur connexion au réseau, et ils donnent un super coup de main aux maquilènes qui les envoient directement à un scandisk, dans ce numéro j'en ai inclus quelques-uns couvre des ports (antinukes) pour être protégés, et dans le prochain nombre de *RADIACTIF* quelques conseils des nukers ok\n\natt.DJ-HELL (666)\n\nPD:Des questions ? Ecris à djhell@yahoo.com\n\nMerci Spéciales: BadBit , Target , Ciel , jetzzy , maître,itzal.\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 23,
+    "pipeline_version": 2,
+    "preserved_characters": 88,
+    "english_quotations_checked": true
+  }
+}

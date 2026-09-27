@@ -1,0 +1,20 @@
+{
+  "form": "Form25",
+  "title": "Révision des logiciels",
+  "status": "draft",
+  "source_sha256": "b9b5f3c6441fa3c12e8c67cbfbd9c6961810fdd3422fca7b2f8c8f6e05a984bf",
+  "text": "          L'une des raisons pour lesquelles ils disent que Windows 98 est plus rapide que Windows 95 sont ses utilitaires. Bien sûr, Microsoft devait s'introduire dans le domaine des utilitaires pour faire disparaître des entreprises comme Norton, ce sont les inutilités qui incluent:\n\nVérificateur de fichiers système: Ce programme tchèque que tous les fichiers DLL, OCX, SYS etc. sont en bon état. Tout ce qu'il fait c'est voir sa taille et CRC, c'est tout.\n\nConvertisseur d'unités à FAT32: Ceci est un peu utile, mais il ya des programmes qui font ce travail beaucoup mieux (comme PartitionMagic). Ce que ce programme fait, c'est convertir les disques durs au format FAT32 pour disposer de plus d'espace.\n\nDéfragmentateur de disque: Ce programme ressemble au Defrag de Windows 95, mais il apporte une option pour accélérer la charge des programmes (la vérité ne l'accélère pas du tout). Ce qui se passe est le suivant: Les programmes sont enregistrés sur le disque dur de cette façon: 1, 2, 3, 4, 5 etc. mais l'ordinateur les accède de cette façon: 3, 5, 2, 7, 1, etc. Ce qui fait le défragmenter c'est de les placer dans cet ordre sur le disque dur (en d'autres termes, le fragmenter davantage).\n\nNettoyeur de disque: Ce programme peut être considéré comme le plus inutile de tous. Quand votre disque dur sera sur le point d'exploser autant d'informations, ce programme libérera de l'espace, qu'est-ce qui efface ? Le contenu du répertoire Temporary Internet Files seulement. Quelque chose que tu peux faire tout seul.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 12,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

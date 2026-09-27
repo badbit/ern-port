@@ -1,0 +1,20 @@
+{
+  "form": "Form9",
+  "title": "The cinema computers",
+  "status": "draft",
+  "source_sha256": "9f38763547c1bc5cb5a51b696470b401d4e5c2b0d6611e21347fee5ecc298c2e",
+  "text": "Do some popcorn because what you're about to read you've seen thousands of times in movies, shows, etc. It's a sample of how unimaginative writers are, etc.\n\n1. Text processors never have cursors.\n2. You'll never use the space bar to write long sentences.\n3. All monitors show a few letters of 10 centimeters.\n4. The supercomputers of the type used by the CIA and NASA have easy graphic interfaces that could even be understood by an idiot.\n5. ...and those that don't, have incredibly powerful command line interfaces that can correctly understand, and execute the simple English typed commands.\n6. Corolario: You can get access to any information you want by simply writing: \" ACCEDING TO ALL SECRET ARCHIVES\" on any keyboard.\n7. In the same way, you can infect a computer with a superdestructive virus by writing \"SUBIR VIRUS\". Viruses raise the temperature of computers like biological viruses in humans. A moment later, disk drives and monitors start to smoke.\n\n8. All computers are connected. You can access the information stored on the movie villain's computer, including if no one has powered it on.9.Powerful computers let a beep beep when you press a key or when the screen changes. Some reduce the on-screen output speed so it is not too fast for reading. *Really* advanced computers even emulate the sound of a dot matrix printer while characters come out on screen.\n10. All computer panels house hundreds of volts and real furnaces under their cover. The defects are indicated by a flash, a smoke snort, a spark shower and an explosion that forces the user to retreat at once.\n11. People who write on a computer turn it off without first saving the information.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 18,
+    "pipeline_version": 2,
+    "preserved_characters": 32,
+    "english_quotations_checked": true
+  }
+}

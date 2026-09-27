@@ -1,0 +1,26 @@
+{
+  "form": "limbo",
+  "title": "Limbo's Music",
+  "status": "draft",
+  "source_sha256": "4f20391ae1c140e41e5a913f5281b504a3dc4a89ab76be774623df4b1f5d2026",
+  "text": "#----------------------------------PLEASE NOTE---------------------------------#\n#Ce fichier est la propre œuvre de l'auteur et représente leur interprétation du # #song. Vous ne pouvez utiliser ce fichier que pour des études privées, des bourses ou des recherches. #\n#------------------------------------------------------------------------------#\n#\n\nDate: Tue, 30 Dec 1997 23:07:49 -0500 (EST) From: BabyfaceLG@aol.com Subject: TAB: Hitchin' A Ride by Green Day\n\nTitle: Hitchin' A Ride Band: Green Day Album: Nimrod Words by Billie Joe Music by Green Day\n\nJ'avais ma guitare à l'écoute différemment et j'ai trouvé ce moyen plus facile de jouer \"Hitchin A Ride\".\n\nTune it like this: DADGBE\n\nIntro: Jouez deux fois pour l'intro\nD|9--9--7--7--6--6--5-5-7-8   \nA|9--9--7--7--6--6--5-5-7-8 \nD|9--9--7--7--6--6--5-5-7-8   \n\nJoue ça encore et encore pour les versets.\n\nVoir 1:\n        \nOù allez-vous ? Are you in a hurry? J'ai besoin d'un coup de main pour happy hour, say oh non! Tu te casses pour des spiritueux distillés ? J'ai besoin d'un break as well. Le puits qui ébranle la culpabilité.\n1, 2. 1, 2, 3, 4.\n\nD. 9--9--7--7--6--6--5-5-7-8 Jouer 4 fois avec beaucoup de distorsion A. 9--9--7--7--6--6--5-5-7-8. On last time leave\nD|9--9--7--7--6--6--5-5-7-8   out 5-5-7-8.\n\nVoir 2: Cold turkeys gettin stale. Tonight I'm eatin crow. Fermented salmonella, poison oak, non! Il y a une sécheresse à la fontaine de la jeunesse, et maintenant je déshydrate. Ma langue enflée, je dis\n1,2. 1,2,3,4!\n\nD. 9--9--7--7--6--6--5-5-7-8 Jouer 4 fois avec beaucoup de\nA|9--9--7--7--6--6--5-5-7-8   distortion.       \nD|9--9--7--7--6--6--5-5-7-8  \n\nChorus:\n\nD|2--2--2--2--4--4--4--4--9--9--7--7--6--6--5-5-5-5\nA|2--2--2--2--4--4--4--4--9--9--7--7--6--6--5-5-5-5\nD|2--2--2--2--4--4--4--4--9--9--7--7--6--6--5-5-5-5\n             Troubled times you know I cannot lie\n\nD|2--2--2--2--4--4--4--4--\nA|2--2--2--2--4--4--4--4--\nD|2--2--2--2--4--4--4--4--\n       Je suis hors du wagon et je me suis fait une balade.\n                                                        \nBridge: (Play same as veres.)\n\nIl y a une sécheresse à la fontaine de la jeunesse et maintenant je déshydrate. Ma langue enfle, je dis...... (ne joue pas ici) merde !\n\nSolo: \n\nB|-----------------|-----------------|-----------------|\nG|4-4-4-4-4-4-4-4-|7-7-7-7-7-7-7-7-|4-4-4-4-4-4-4-4-|\nD|-----------------|-----------------|------------------|\n\n\nB|-----------------|-----------------|-----------------|\nG|-----------------|4-4-4-4-4-4-4-4-|7-7-7-7-7-7-7-7-9(bend up)\nD|5-5-5-5-4-4-4-4-|-----------------|-----------------|\n\n\nB|-----------------------------------------------------------|\nG|9--7----7--9--7----7--9--7----7--9--7----7----7--9--7----|\nD|------9----------9-----------9----------9----9----------9-|\n\nB|------------------|\nG|7--9--7--9(bend up)\nD|------------------|\n\nChorus:\n\nTroubled times, you know I cannot lie. Je suis hors du wagon et je me suis fait une balade.\n\nOutro:\n\nD|9--9--7--7--6--6--5-5-7-8      Play that 8x\nA &lt; &lt; A &gt; &gt; 9--9--7--7--6--6--5-5-7-8 On last one leave out 5-5-7-8 and\n                                                                       \nD &apos; autres9--9--7--7--6--6--5-5-7-8      Billie Joe says some kinda jibberish.\n   Non,     Non.       way ! Hitchin à ride !\n   (I think thats what they say)\n\nand finally play this:\n\nEye-4- Ça va, non ?4- Ça va, non ?4- Ça y est.4-|\n\nC'est tout et même si c'est mon premier onglet, je suis sûr que c'est le droit. Si vous avez des problèmes à écouter le CD ou n'hésitez pas à m'envoyer des commentaires. =)\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos. Las citas extensas detectadas en inglés se conservan en la versión inglesa y se traducen directamente del inglés en la versión francesa; la detección del idioma también requiere revisión.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 41,
+    "pipeline_version": 2,
+    "preserved_characters": 1320,
+    "english_quotations": 18,
+    "english_quotations_model": {
+      "model": "Helsinki-NLP/opus-mt-en-fr",
+      "conversion": "michaelfeil/ct2fast-opus-mt-en-fr",
+      "revision": "55bcef18761227161433d86b81bbbcd9d813b429"
+    },
+    "english_quotations_checked": true
+  }
+}

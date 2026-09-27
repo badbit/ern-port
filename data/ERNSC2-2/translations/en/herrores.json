@@ -1,0 +1,20 @@
+{
+  "form": "herrores",
+  "title": "Cable Internet",
+  "status": "draft",
+  "source_sha256": "5964ccd53e56a25534fa862f6f2f7d351d398ba18d957477d7ad003ed6206762",
+  "text": ".............................................................................\n                      INteRnEt X TelevIsiOn and kaBle\n'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''\n                             \"by KibitzeR\"\n•••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••\n\nIt does raTo guacHe EN eL PeriodIko that in mEXikali, tijuANA AND OtRas PARTES Already IBA to CALL INtErneT x kAbLe, and TAMBIEN pOr TeLe. does not put much to it ATTENciON PORKE no VENIA eL PrEciO.. It's got to be medio barra (PenSe) but it's tight and I saw kE deCia in Letra what KostaBa $ 350 A month, it's fine and KE there's diferentEs pLaNes and BLA BLa BLA, and KE lA COmPañia was going to be kABlemas. EstabA kon eL bAdbit And I dijO ke LA VELOCidaD IBa a Ser From A MeGa PoR Min. or AIgo assi deSkomUnal. ke!?!?! MegA pOR MINUTO???!! aIf I fill my disk in a day and Kon kOSAs UTILES... lO UniKO QUe vA a cOSTAR karito ES The mODEM, kE Tiene KE sEr SPECIFIC PARA el KABLE, AHi DeCia eN El PeriOdIKo Ke la VelocIDAD VA ser dE 300 A 500 KbPS. wEno, haStA orita, t HAs De pReGuntAr? And PA KE SkribiSTe Este p1NCh3 aRtIkULO?. PoS NOMAS PORKE me DIO lA REGAladA GANA. and eSKE tOy EMOCIONADO, diJo MY APA QuE si JUntO UnA fERiA, el KOmPLeta lO dEMas. iNtERnET Pa ToDo el tEam!!. BUT WENO toDavia fAlTA uN WEN RatO. ALL DAYS PIENSO kon HAVE INTERNET POR KABLe. YA me iMagino: I arrive from the SCHOOL, I turn on the PC, I say to Mi amA kE vOACEr lA tarea, AbRO eL MasterMX, a quantos naViGATORS And I PONGO to cHateAR, DOWNDO Mp3'Z, Peliculas, cortos de STARwarS, and ALLo Lo KeierA, SIN PREOKupARME DE LO KE ME ILegar por telefono, mANDAS A MUCHA TO TelnOR kon SU awelITA!!. VOA SER faMosO en EL MIRC!! hejE. All of them. DiAs pOR at least 3 Hrs. In ConEctADo aL CHATNET!!, PERO NIMODO, is ONLY A SUEñO and vALE the PENA ESPeRar Pa kE sE KUMPlA. I'm talking about dreamy now my voa Dormir Porke Already only the once, SECUAmEnTe VOA Dreaming about Internet's kOcHina konExion.\n\nYou? KeJas?\n--------------------------------------------------------------------------\npOs no sKRibaS to:\n\n================\nkIBItZr@YAhOO.cOM\n\nMy FiRMa (VeLa coN El ms-DOS eDitor):\n\n\t\t\t\t+kiázír+\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 20,
+    "pipeline_version": 2,
+    "preserved_characters": 344,
+    "english_quotations_checked": true
+  }
+}

@@ -11,6 +11,8 @@ jobs:
   validate:
     name: Validate (${{ matrix.os }}, Python ${{ matrix.python }})
     runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
     strategy:
       fail-fast: false
       matrix:
@@ -30,6 +32,8 @@ jobs:
       - run: python -m pip install .
       - run: python -m compileall -q ernreader tools
       - run: python tools/validate.py
+      - run: python tools/validate_translations.py
+      - run: python -m unittest discover -s tests -p test_editorial.py
       - run: python tools/extract_exe.py --dry-run
 
   gui:
@@ -47,6 +51,10 @@ jobs:
       - run: xvfb-run -a python tests/test_engine.py
       - run: xvfb-run -a python tests/test_features.py
       - run: xvfb-run -a python -m unittest discover -s tests -p test_languages.py
+        env:
+          ERN_TEST_GUI: "1"
+      - run: python -m unittest discover -s tests -p test_translation_pipeline.py
+      - run: xvfb-run -a python -m unittest discover -s tests -p test_editorial.py
         env:
           ERN_TEST_GUI: "1"
       - run: xvfb-run -a python tests/test_interactive.py

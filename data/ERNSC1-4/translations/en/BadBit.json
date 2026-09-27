@@ -1,0 +1,20 @@
+{
+  "form": "BadBit",
+  "title": "BadBit Script",
+  "status": "draft",
+  "source_sha256": "e8f09ca560e0600f5ce9ec265a8c5ab1e2ead708f10d7591c11f7f39dff45484",
+  "text": "This is a script for mIRC developed by me, it's an update to which I put the last number, they're aliases, to install it do the following:\n\n1. Click on extract file\n2. Opens the extracted file (badbit.txt)\n2. Enter the mIRC\n3. Click on the \"Alias definitions\" button or press Alt+A\n4. Copy all the contents of the badbit.txt file to the \"Alias definitions\" window\n\n\nHow to use:\n\n Being in a channel, you can type the /chiste?? command where ?? is an integer of 1 to 107\n\n\n/chiste89 /say \u00034-Para seguir vivendo decentemente, voy a tener que dejar 3 vicios\u0003 \u000312-¿Cuáles compadre?\u0003 \u00034-Desayunar, comer y cenar\u0003\n/chiste90 /say \u00034-¡Mama!, en la escuela me dicen mafioso\u0003 \u000312-Mañana mismo voy a arreglar eso.\u0003 \u00034-Bueno mami pero que parezca un accidente.\u0003\n/chiste100 /say \u00034-¡Mama! ¿Por qué estamos armando el arbolito de navidad en agosto?\u0003 \u00034-Es que con tu cancer no llegas ni a noviembre.\n/chiste101 /say \u00034-Ayer fuí a que me sacaran sangre.\u0003 \u000312-¿Y usted vende la sangre o la dona?\u0003 \u00034-No, nomás la sangre\u0003\n/chiste102 /say \u00034Dos regiomontanos: -¡Los frenos no responden!, ¡Vamos a chocar!\u0003 \u000312-¡Estréllate contra lo más barato que veas!\u0003\n/chiste103 /say \u00034-¿Supiste el caso del cráneo humano que encontraron enterrado?\u0003 \u000312-Si, y era de un diputado\u0003 \u00034-¿Y tú cómo sabes eso?\u0003 \u000315-Esque no tenía cerebro\u0003\n/chiste104 /say \u00034-¿Cómo se dice piloto aviador en japonés?\u0003 \u000315-Yakasi Memato\u0003\n/chiste105 /say \u00034A las tres de la mañana: -Doctor, ¿que tiene mi marido?\u0003 \u000315-Sólamente le diré si traen a todos sus familiares\u0003 \u00034-¿Para qué?\u0003 \u000315-Para no ser al único que despertaron por este uey que está borracho\u0003\n/chiste106 /say \u00034-Señorita, ¿verdad que ese señor parece un chango?\u0003 \u000315-Pero señor, ¡ese es mi padre!\u0003 \u00034-Con razón es usted tan mona\u0003\n/chiste107 /say \u00034-Jefe, ¡hay un levantamiento de soldados en todo el país!\u0003 \u000315-¿Cuál es la causa?\u0003 \u00034-Que son las cinco de la mañana\u0003\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 8,
+    "pipeline_version": 2,
+    "preserved_characters": 1416,
+    "english_quotations_checked": true
+  }
+}

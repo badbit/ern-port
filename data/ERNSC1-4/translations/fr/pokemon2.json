@@ -1,0 +1,20 @@
+{
+  "form": "pokemon2",
+  "title": "LASS wants to fight, Will BadBit change Pokemon?",
+  "status": "draft",
+  "source_sha256": "0306001fedf0b4c76fd347660977e1606f45d8e477b100fbfad24b3f7c172cf9",
+  "text": "                 POKéMON est un jeu addictif qui vous aspire le cerveau, peut-être parce qu'il a de beaux graphiques, de la musique du meilleur et son facteur d'amusement est le maximum. Je le recommande beaucoup.\n\n                 Si vous fixez un peu sur mon site (www.bigfoot.com/~ernt), j'ai une bannière qui dit \"I'm an official POKéMON trainer,\" c'est parce qu'il y a un web ring des soi-disant \"pokemon trainers\" qui sont les gens qui font combattre les pokemons les uns avec les autres pour voir qui a le monstre le plus fort.\n\n                  Il existe 150 différentes variétés de monstres, ce qui permet d'organiser ce que l'on appelle le POKéDEX, qui est une encyclopédie où toutes les espèces sont cataloguées. L'espèce la plus convoitée, c'est PIKACHU,\n\n                  Comme PIKACHU est très apprécié, il y a eu une explosion dans le merchandising de ce personnage: crayons, cahiers, cartes, casquettes, t-shirts, etc. Tous ces produits ont porté l'image de PIKACHU.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 7,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "form": "Disctract",
+  "title": "Annual Sales Report",
+  "status": "draft",
+  "source_sha256": "336fc0f1276d5c27e290482ea0d84931523eae039c52034e83044fe288e3e451",
+  "text": "Emilio Durkeim\n\n\tFrench sociologist, born in Epinal (Vosgos) in 15 of April of 1858; is seen today, if not as the founder at least as the most conspicuous representative of the new Sociology-scientific. He studied at the College of Epinal, then in Paris at the lyceum of Luis el Grande, from where he passed at 1879 to the Higher Normal School. Laureate in philosophy, from 1882 he taught her at the high schools of Sens, San Quintin and Troyes. From 1885 to 1886 concentrates all his intellectual activity on one goal: \"the social man\" or perhaps better \"the society or collectivity as the unique man-man-man of the science of man and even for man\". The social organization of his country under the last Empire, apparent only and superimposed, had led it to the collapse of 1870: it was necessary, removed all bureaucratic artifices, to give French society a constitution based on reality, which its victors had; hence the need to study things in themselves to form a full concept of its naturalness and to make it cound and inform the collective consciousness. Historically this was the determinant of DURKHEIM as a sociologist; ideologically he descends his thought from Comte's positivism, from the theories of German chair socialists A. Wagner, Schmmoller and Schaefle, and the dominant anthropologistism in English sociologists. See the articles he published in 1886 upon his return from Germany, in the Revue de l'Enseignement and in the Revue Philosophique on the Enseignement of the Philosophique dans la Universités allemandes and the Science positive de la Morale in Allemagne, as well as his first work Elements de Sociologie (1889), in which he offers in a more systematic way the social theories he exhibited two years ago at the Faculty of Letters in Bordeaux, first giving possible courses in social science and pedagogy and then as a professor of number, when he was created in 1896 chair for such science. In short, he understands the collective manifestations that spring from the touch of social demands as the germ of the most fruitful and transcendental ideas for man, such as those of cause, right, soul, spirit, God... Psychology and the other sciences that do not look at the hombra through society, can only provide a fragmentary, abstract, unreal knowledge about it: Sociology illuminated by history is being reserved by its penetrating and comprehensive analysis. For DURKHEIM the legal order, the moral, the religious, the logical, and so the others that within them are understood, have nothing of individuals or therefore of personnel in their origin; believe them the collectivity, sanction them, and from it pass to the individual, who only by such means is bound with certain legal relations, learns the norms of morality, acquires religious ideas, comes into possession of his own knowledge, of the categories of beings and of all others that integrates the scientific flow; everything, therefore, is changeable, external, fictitious, but adapted to the particulars by the law of nature, however it springs from the collectivity, in which individualities are merged and absorbed.\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 14,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

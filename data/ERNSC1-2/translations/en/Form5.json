@@ -1,0 +1,20 @@
+{
+  "form": "Form5",
+  "title": "The laws of Ctrl + Alt + Del",
+  "status": "draft",
+  "source_sha256": "4b6a1b42020638d7acb79984f1311e88280e6642ae6b531a2285e3faf455473a",
+  "text": "These laws were transcribed by Alejandro Gómez, and appeared in the 2 issue of User magazine. (I am not bad enough to keep all the credit).\n\n\"100% compatible\" is a false 50% expression.\n\nWhen you finish raising money to buy that new equipment, it goes up in price or devalues the currency\n\nNo matter how much you spend on the most modern computer, the next day a better and cheaper one will appear.\n\nAny equipment will cease to function exactly one day after the warranty is due.\n\nThe amount of preinstalled software on a computer is inversely proportional to the utility of the software.\n\nWhen you buy a new software, after instalating the numerous diskettes, it doesn't work the last",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 7,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

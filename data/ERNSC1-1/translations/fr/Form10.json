@@ -1,0 +1,26 @@
+{
+  "form": "Form10",
+  "title": "How I knew I was a Hacker",
+  "status": "draft",
+  "source_sha256": "4bd5012a1e383a855980f694e925fa6893ad024e58e0a4e9a72094d5a925e13c",
+  "text": "        I have heard the question many times, \"How do I know when I am a hacker?\" Chaque fois que je l'ai entendu, je réfléchissais pendant des jours, en pensant, comment j'ai su quand j'étais hacker. J'ai mis longtemps à découvrir ce qui fait d'une personne un hacker, et ce qui caractérise un vrai hacker. J'ai décidé d'écrire ce fichier afin d'aider les nouveaux arrivants à savoir quand ils sont devenus des hackers, et de provoquer la pensée de cette question dans l'esprit des hackers avancés.\n\n          I had always thirsted to gain knowledge about computers. They have intrigued me in a way few things have done. Mon esprit était inondé de questions à leur sujet. Donc, la seule façon de satisfaire ma soif, c'était d'apprendre. J'ai apprécié apprendre en général, et je n'ai jamais pu apprendre assez sur les ordinateurs et leur façon de travailler. J'ai appris sur le matériel informatique, les logiciels et les systèmes d'exploitation dans mon temps libre. J'ai téléchargé toutes les informations que j'ai pu sortir d'Internet. Et encore, j'ai soif de plus.\n\n          Après avoir appris tous les systèmes d'exploitation, le matériel, etc. Je me demandais ce qu'il serait bon de faire fonctionner un de ces systèmes. So I began thinking, how could I use an operating system that I didn't have. Then it hit me. Je me suis souvenu avoir regardé le film \"War Games\" et je me suis souvenu comment il a eu accès à un système. He was a Hacker. I knew what hackers were, and they also intrigued me. They were very mysterious to me. I wanted to learn about them too Et je voulais en devenir un.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos. Las citas extensas detectadas en inglés se conservan en la versión inglesa y se traducen directamente del inglés en la versión francesa; la detección del idioma también requiere revisión.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 22,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations": 13,
+    "english_quotations_model": {
+      "model": "Helsinki-NLP/opus-mt-en-fr",
+      "conversion": "michaelfeil/ct2fast-opus-mt-en-fr",
+      "revision": "55bcef18761227161433d86b81bbbcd9d813b429"
+    },
+    "english_quotations_checked": true
+  }
+}

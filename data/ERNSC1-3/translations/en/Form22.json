@@ -1,0 +1,20 @@
+{
+  "form": "Form22",
+  "title": "Lost in cyberspace. Counterculture.",
+  "status": "draft",
+  "source_sha256": "0a28151fa80dd11bdbdfc90768627cd1bef2a1359ba8eeb9c1418685d369078b",
+  "text": "              (c) Contraculture.- They are manifestations of social groups opposed to the ways of thinking, feeling and acting of the dominant culture. These groups are considered /marginal/ by dominant groups. Contracultural groups express their dissatisfaction with their social conditions of rejection or poverty.\n\n              The counterculture is expressed in dress, ideas, music and performance. Typical cases are cholos, graffiti, punk, gay, transvestites, >hackers< among others.\n\n              That means we're counter-cultural... I don't dislike the term because I criticize today's society very much and I don't like anything like how it works, but I don't talk about details (like political corruption and those dirties), but about big things. And something that comes quite akin to this theme are the following phrases written by Azrael of NuKE and included in the NuKE Randomic Life Generator:\n\n  \"It's beautiful, very INTELLIGENT and perfect.... It's the best person that can exist.\"\n\n  \"It's a stupid... ALWAYS WITH THOSE SUCKERS... NEVER A GIRL, NOT A FUTBOL PARTY. MARICON!\" THE PAPA\n\n  \"Simply a lost case\" THE PSYCHOLOGY\n\n  \"We're going to get the son of a bitch...\"\n\n  \"GRRRR... MMRGRRRR....\" THE DOG\n\n  \"We've all got a limit!\"\n\n  \"MOOOOOOOOOOOOOO!\" THE PROFESSOR OF 6 YEAR\n\n  \"There's no problem..! ALF\n\n  \"LAST YOU DON'T DRINK...\"\n\n  \"THE TESSSSSSSSSSORO\" GOLLUM\n\n  \"HAYYYY... If I knew Assembler\" XUZA\n\n  \"Blahh, Blah Blahh.. I'M UNIVERSITARY!\" G.I.S.V.I.\n\n  \"001001000101100\"\n               MY PC\n\n  \"VALIDAME PLEEEase\" YOU\n\n  \"THE BEST ALLUMN, AND A FRIEND THAT ONE CAN HAVE\"\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 31,
+    "pipeline_version": 2,
+    "preserved_characters": 20,
+    "english_quotations_checked": true
+  }
+}

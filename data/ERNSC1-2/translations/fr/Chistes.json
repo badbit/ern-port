@@ -1,0 +1,20 @@
+{
+  "form": "Chistes",
+  "title": "C'est une blague.",
+  "status": "draft",
+  "source_sha256": "d17284bfcc5c11d92fa6baa4438f9162b1fbd96f7143fdaf1169d2b3c67c220f",
+  "text": "                              C H Y S T E Z Ensuite vient une bonne collection de blagues, j'ai mis beaucoup de travail à les rassembler, j'espère qu'ils ne se moquent pas d'eux. Un marin dit à un autre:\n- Hé, c'est vrai que le marin Juan Perez est mort hier.\n- Oui, reposez-vous sur le poisson.\n- Ne veux-tu pas dire repose-toi en paix ?\n- Non, c'est un requin qui l'a mangé. Un monsieur va à une cantine et dit à un autre:\n- Il t'a dit bonjour, Thomas.\n- Qu'est-ce que tu bois ?\n- Un whisky. Et il n'a pas eu le temps de lui donner son whisky, le même homme va au bar, mais le lendemain, il dit à l'autre:\n- Hier, j'ai été chasseur, tiré sur un lapin et je l'ai touché aux bébés.\n- Qu'est-ce que tu bois ?\n- Un autre Whisky jusqu'à ce qu'il en ait assez et qu'il aille avec sa famille pour qu'on lui facture les Whiskys qu'il avait donnés ensemble. La balle de famille arrive:\n- Nous venons vous facturer ce que vous nous devez.\n- Vous êtes seuls ?\n- Oui, nous seuls.\n- Moi, avec du whisky, Bill Gates meurt et part avec Saint-Pierre.\n- Je ne sais pas ce que je vais faire de toi, Bill, tu as fait de bonnes choses comme MS-DOS, Office, mais tu as aussi fait de mauvaises choses, comme Windows, monopoliser les navigateurs Internet etc... Eh bien, je vais te laisser choisir entre le ciel et l'enfer, regarde-les et dis-moi ce que tu vas choisir. Bill Gates est au paradis et voit des anges, des nuages, tout bien tendre, puis il regarde l'enfer et voit des fêtes, des ivrognes, des prostituées, enfin, une partie entière. Saint-Pierre est de retour.\n- Qu'est-ce que tu vas choisir ? Bill a pensé à travers la nanoseconde et a dit:\n- L'enfer\n- Bien, mais il n'y a plus de retour. Ils emmènent Bill en enfer et après dix minutes, on entend dire qu'ils crient:\n- San Pedro ! San Pedro ! C'était Bill Gates, attaché à de pures chaînes et traversé par une lance au rouge vivant.\n- Que veux-tu, Bill ?\n- J'ai vu que l'enfer était doux, pourquoi est-il comme ça ?\n- Ah ! Tu as vu la vision Beta.\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 34,
+    "pipeline_version": 2,
+    "preserved_characters": 44,
+    "english_quotations_checked": true
+  }
+}

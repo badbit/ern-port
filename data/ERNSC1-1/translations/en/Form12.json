@@ -1,0 +1,21 @@
+{
+  "form": "Form12",
+  "title": "How I knew I was a hacker",
+  "status": "draft",
+  "source_sha256": "60e06e7afb23b5a6237a1617485380d86e22d8e658e4b1ac956a170adc08aa5f",
+  "text": "        Then I started recieving a ton of E-Mail asking for the file and asking me various questions about hacking and phreaking. I answered every one of them with pride and happiness, because this is what being a hacker is all about. It's about the pursual of knowledge, the helping of others, and having fun. It is not about spreading viruses or crashing systems, like the public seems to think. When I understood all of this, and I learned more about computers in a several years then most people learn in a life time, i began to realize who hackers really were, and i was one of them. I understood that hacking isn't just a hobby, it is a way of life. You cant just decide one day that you want to be a hacker....you must work at it for a very long time. Even if you \"retire\" from hacking, you will always be a hacker at heart.\n\n        I hope know that you understand what hacking is, and that you will know when you have become a true hacker. Remember that knowledge is power, and that only the ignorant take it for granted. Maybe one day the government will realize that we harm no one, and that all we want is knowledge. I hope that i have helped you in your quest for knowledge about hacking.\n\n        Keep an eye out for the LOA home page coming sometime in October. It will have everything!!! Also, our quarterly online magazine called \" Too Many Secrets\" is coming out, so check that out too. If you have any questions or comments please email me, Revelation, at: revelationmail@usa.pipeline.com",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos. Las citas extensas detectadas en inglés se conservan en la versión inglesa y se traducen directamente del inglés en la versión francesa; la detección del idioma también requiere revisión.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 16,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations": 14,
+    "english_quotations_checked": true
+  }
+}

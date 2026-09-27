@@ -1,0 +1,20 @@
+{
+  "form": "Form6",
+  "title": "White-Walled Room",
+  "status": "draft",
+  "source_sha256": "64cde161007a2a24c7b9db2591b709fb3b6feb19145cc0c3796ac8bf0cab8f50",
+  "text": "The work of a special effects artist involves the following -\n\n1. Doing things whose intention is to deceive the viewer\n2. Watching things other people created and imagining how they did it\n3. To think about how we would have done it\n\nWhen we watched the \"Alien Autopsy\" show, we did the same thing. Our opinion? Not only has everything in the film been easily done through commonly used effects techniques, this is exactly how it looked.\n\nAnd another thing, the alien body, should be the best creature ever put on film... well, we don't just think it's a farce - we thought it might have been a much better farce.\n\nAnd we, forgive the expression, are not alone. For example, the FX artist seen on that show was not the only \"winning creation designer\" interviewed. A colleague of ours was also asked to review the show. He said it was fake.\n\nFor some reason, your interview was not used.\n\nSince the presentation, we've talked to a lot of people who live on this. And we're still looking for someone who thinks that the \"alien autopsy\" is nothing but special effects. A few notes before we start --\n\nIt happens that we are skeptical, but the opinions expressed here are shared with other special effects artists, some of whom are much less skeptical than us about UFOs.\n\nMany of the effects techniques explained here did not exist until recently. Therefore, we believe that we should make it clear that we assume that the \"autopsy of the alien\" was not filmed in 1947. Although some claim, the autopsy film has never been examined by Kodak or any other reputable source.\n  \nUnless and until the alien film can be confirmed as done in 1947, we hold our opinion that the \"postmortem film\" was recently made, using recent effect techniques. The final line: even though you think something weird happened in Rooswell, New Mexico or not, the \"alien\" in this film looks like a human-made doll (but far from perfect).\n\nYou want to know how to do yours? You got it. Just don't tell anyone about this. They're professional secrets!\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 26,
+    "pipeline_version": 2,
+    "preserved_characters": 9,
+    "english_quotations_checked": true
+  }
+}

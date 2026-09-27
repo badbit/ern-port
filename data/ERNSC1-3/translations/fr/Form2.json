@@ -1,0 +1,20 @@
+{
+  "form": "Form2",
+  "title": "Résumé",
+  "status": "draft",
+  "source_sha256": "b2585b3961b16334d3db5e58aa837af1e3132daa8ca5ea91d5ba89cc1c23c844",
+  "text": "              \"Yet another issue of El Radiaktivo Newz,\" je ne sais pas comment je peux aller de l'avant. Target et DJ-HELL n'aident presque rien dans les articles et j'ai dû retarder assez la sortie de ce numéro. Mais ce n'était pas en vain, c'est parce que je suis en train de concevoir mon site internet (la finale) et il va contenir une grande bibliothèque (plus de 10 MB de texte).\n\n                Je pense à la possibilité de passer à un groupe pour écrire n'importe quoi, j'adore écrire. C'est pour ça que j'ai commencé à sortir ce magazine. Mais à partir de maintenant, elle sera complètement différente de celle que vous connaissez (si vous la connaissez)\n\n                Le magazine ne sera pas centralisé sur l'EXE, mais des fichiers libres (comme dans ce numéro) et d'autres applications seront également disponibles. C'est tout ce qu'il y a de nouveau. J'espère pouvoir sortir le Radiaktif 4, ce sera un record.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 9,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

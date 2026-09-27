@@ -1,0 +1,20 @@
+{
+  "form": "manifiesto",
+  "title": "FEEDBACK",
+  "status": "draft",
+  "source_sha256": "f728a76d6ddcc3ba3db0d677d77823319ea5910f8cf7584229af3415f28b3b12",
+  "text": "FEEDBACK\n\nMaintenant, c'était presque mort. Dommage, il semblerait que nos quatre lecteurs n'aient pas voulu écrire.\n\n---------------------------------\nFrom alonso Fri Dec 10 17:39:16 1999 X-Apparently-To: badbit@yahoo.com via mdd103.yahoomail.com X-Sender: eralo@la-cronica.com.mx Date: Fri, 10 Dec 1999 17:39:16 -0800 To: badbit@yahoo.com From: alonso <eralo@la-cronica.com.mx> Subject: de quoi s'agit-il???\n\nCher Badbit, tout d'abord, ne gâche pas ta vie avec une trahison, deuxièmement, nous apprécions beaucoup tes collaborations, mais à aucun moment nous ne t'avons promis de publier quel article tu enverras, si je ne me souviens pas de l'article que tu as envoyé, tu n'as rien donné en particulier, tu t'es contenté de faire une brève histoire du sujet et tu as laissé l'histoire incomplète... Règle numéro un dans le journalisme: Quand vous commencez une histoire terminale, ne la laissez pas en suite et le langage est bref utilisé pour être commun pour tous les gens.. Et n'écrivez jamais quelque chose en pensant que le lecteur connaît déjà une partie de l'information. Chaque fois qu'une note est faite, elle s'efforce d'aller de l'avant, sans qu'aucun détail ne manque, parce que c'est précisément ce qui nous donne l'avantage sur d'autres médias...\n\nBon en attendant un autre article qui nous documente mieux et sans plus ajouter je me vire de la façon la plus gentille...\n\n---------------------------------\n<BadBit> Eh bien, c'est une réponse à un courrier que je lui ai envoyé en disant que si mes articles n'étaient pas publiés ils auraient souhaité ne pas être nés etc. parce qu'ils ne m'avaient pas publié l'article de phreaking que j'ai fait spécialement pour la chronique.Et à répondre en privé à ce courrier avec un autre article (une version résumée de l'article \"Linux\" qui apparaît dans ce même Radiaktiva.) J'espère que celui-ci si \"nous documenter mieux.\" Ah! Et j'ai trouvé assez judicieux d'avoir violé la règle numéro un du journalisme.\n\nMalheureusement, c'est tout ce qui est arrivé... par la poste, puisque j'ai eu des discussions en personne avec DEPRAVAT (comme mentionné dans \"What's New?\") avec un certain Adrian et d'autres lecteurs. Je vais devoir écrire quelque chose à ce sujet...\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 12,
+    "pipeline_version": 2,
+    "preserved_characters": 77,
+    "english_quotations_checked": true
+  }
+}

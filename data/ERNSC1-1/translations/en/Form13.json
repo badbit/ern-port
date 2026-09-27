@@ -1,0 +1,20 @@
+{
+  "form": "Form13",
+  "title": "A long time ago, in a faraway galaxy...",
+  "status": "draft",
+  "source_sha256": "6f06b55a976c75d08bf912d5d1a81c522bf6d2c8a91398ef7cb6586103699332",
+  "text": "                   The hackers didn't come out of nowhere, to have as many as there are now, they had to be first. But it is impossible to know the exact date of the emergence of hackers, crackers, phreackers and so on. Because it is not something that has been formed overnight, it is a whole process of evolution that takes time (like everything).\n\n                     The oldest hackers you've ever heard are 1982-83, a date out there, of course hackers have been around since before. They arose out of curiosity to know, like every hacker, everyone doing what they could, some liked to destroy, others to steal information, others to learn etc. There was hardly anyone to share information and knowledge with. Communications with modems or another system were rare.\n\n\n\n                      Where this culture grew and developed was in the BBS (Bulletin Board System). Now finding a BBS is a very hard task. They shared data, files, viruses, pirate programs, etc. Major groups and their occupations were already defined. The greatest discoveries were made (Does Capitain Crunch tell you anything?). Thanks to all of them.\n\n                        Then came the internet, powerful as himself and everyone had to be forcibly dragged there. There was nothing to do. But the Internet brought many new opportunities. It was time to change. It was not allowed to wait and techniques were made to hack, there were many new things to learn, new worlds to explore (Here I started).\n\n                          The bad thing about starting so late is that there's so much road gone that it's hard to learn everything but if you want you can.\n\n                          It may be that what I said you already knew (or lived), it may be that everything I said here is wrong, and you may not even know what I'm talking about, but I hope I haven't wasted my time writing something that nobody's going to read.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 19,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "form": "Form12",
+  "title": "666",
+  "status": "draft",
+  "source_sha256": "ce330f0c2b9bdd48eaa24a7aa5f52579487af7cf1632563fb44688d7e5b04d9a",
+  "text": "5:-)Before nukear to icQ or mirc32 type (ctrl k [sticks] then without leaving any precious space the number 4 gives a space and type [666])",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 1,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

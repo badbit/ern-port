@@ -33,3 +33,6 @@ Thumbs.db
 # NOTA: no ignorar data/ ni ERNSC*/ -- son el contenido del proyecto
 # (los números extraídos y las fuentes VB originales), no artefactos
 # de compilación.
+
+# Control editorial local; respaldar desde la interfaz antes de moverlo.
+correcciones/

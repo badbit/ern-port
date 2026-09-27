@@ -1,0 +1,20 @@
+{
+  "form": "Form3",
+  "title": "Editorial. (Attachez-le avec de l'uranium)",
+  "status": "draft",
+  "source_sha256": "1cc64121521d8c709855ab17640976fb9851ffc9863f40e47b775dd985caab09",
+  "text": "Nous revenons ici après de longues vacances... J'ai été mort pendant un bon moment, mais on a hâte de retourner au bus. Il s'est passé beaucoup de choses depuis le dernier radiaktif, dont ils apprendront à What's New.\n\nCe numéro de notre magazine a été le plus difficile à obtenir, car presque personne n'a écrit des articles à temps et je n'ai pas eu le temps de les accueillir... Je pense qu'il a deux mois de retard, mais c'est parce que je me suis intéressé à un autre domaine: la musique. J'ai appris beaucoup de choses sur la musique, c'est pourquoi je me suis consacré à écrire ce grand article Tubular.txt qui vient avec ce numéro.\n\nJ'ai réalisé autre chose: El Radiaktivo Newz a changé de sens depuis son début. J'ai vérifié les derniers numéros et j'ai réalisé que les derniers ne parlent plus du piratage. Je pense que non plus, c'est pourquoi j'ai décidé d'être plus strict sur ce qui est mis ou non dans notre revue. Vous verrez de moins en moins de ferraille et de plus en plus de substance, ne vous inquiétez pas, nous nous dépasserons...\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 10,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

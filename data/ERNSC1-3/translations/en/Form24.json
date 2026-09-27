@@ -1,0 +1,20 @@
+{
+  "form": "Form24",
+  "title": "Software Review: Windows 98",
+  "status": "draft",
+  "source_sha256": "197d9041eefa8f594b51b51f36cad30275d641b86098739e54af4b7629aae18f",
+  "text": "           Well, actually, the output of this new operating system was delayed quite a bit, but here we have it: Windows 98. His predecessor caused shock around the world, thousands of people would have paid anything to have him. Instead, this new version is neither the shadow of Windows 95.\n\n          And what's new and improved about this system? For us: NOTHING. It's a vile piece of shit. It's no use for ANYTHING. Save yourselves while you can and don't install it on your machines! And so that you know why these recommendations are made, read the following:\n\n           I [BadBit] have been using Windows 98 for some time now and at first I was excited to have the newest and first of all (I started using the betas) but soon I repented. He had read many magazines that said Windows 98 ran faster, integrated with the Internet and many other things. But it was the opposite: Work slower, lock 5 times a day (minimum), take away all the control you had over your computer and have thousands of distractions.\n\n             Windows 98 is a serious Microsoft error and can cost you the little respect we all had for you. Windows 98 is not only useless, but also unremovable, as seeing what Windows 98 was about I wanted to uninstall it immediately and (oh surprise) it can't. So that's my situation... I hope you don't sell your soul to Microsoft by installing Windows 98 on your machine. If you want a reliable operating system designed for hackers I recommend Linux. Now let's go to a more in-depth review of this crap called Memphis:",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 18,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

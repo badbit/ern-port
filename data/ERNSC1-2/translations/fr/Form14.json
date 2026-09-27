@@ -1,0 +1,20 @@
+{
+  "form": "Form14",
+  "title": "mIRC - #Banano'sBar",
+  "status": "draft",
+  "source_sha256": "3a6fd64b04e781d5be8f2f0e08bdf6927dd8a43a74970f71c2be3ea0c407b44e",
+  "text": "<BadBit> Cette ligne vous la verrez sur beaucoup et beaucoup de canaux, et pourquoi, parce que les gens n'écouteront pas une personne qui n'a rien à offrir, et si vous mettez \"Salut, je suis là,\" \"Contestez-moi,\" personne ne vous écoutera Pourquoi ? parce que vous n'êtes pas INTÉRESSANT.\n\n<BadBit> Oui, tu as raison, et la première réaction quand on voit que personne ne t'écoute, c'est d'embêter. C'est un comportement psychologique des enfants qui consiste à attirer l'attention en entravant les autres.\n\n<BadBit> Exactement ! Pour ceux qui ne savent pas ce que c'est d'inonder, c'est de remplir le canal d'informations ou de caractères répétitifs et constants, ce qui empêche les gens de discuter.\n\n<BadBit> Ceux qui inondent les canaux s'en vont par la voie facile. La façon la plus simple de faire la gloire, c'est de commettre des choses qui affectent les autres. Et les inondateurs n'ont pas le droit de discuter. Jusqu'à DJ-HELL floodea!",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 9,
+    "pipeline_version": 2,
+    "preserved_characters": 36,
+    "english_quotations_checked": true
+  }
+}

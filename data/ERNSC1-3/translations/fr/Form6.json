@@ -1,0 +1,20 @@
+{
+  "form": "Form6",
+  "title": "White-Walled Room",
+  "status": "draft",
+  "source_sha256": "64cde161007a2a24c7b9db2591b709fb3b6feb19145cc0c3796ac8bf0cab8f50",
+  "text": "Le travail d'un artiste d'effets spéciaux implique ce qui suit -\n\n1. Faire des choses dont l'intention est de tromper le spectateur\n2. Regarder ce que les autres ont créé et imaginer comment ils l'ont fait.\n3. Penser à comment nous l'aurions fait.\n\nQuand on a vu le spectacle de l'autopsie d'alien, on a fait ça. Notre opinion ? Ce n'est pas seulement tout dans le film qui a été fait facilement par des techniques d'effets couramment utilisées, c'est exactement comme ça qu'on le voyait.\n\nEt autre chose, le corps d'alien, devrait être la meilleure création jamais mise en film... Eh bien, non seulement nous pensons que c'est une farce - nous pensons que ça aurait pu être une meilleure farce.\n\nEt nous, pardonnez l'expression, nous ne sommes pas seuls. Par exemple, l'artiste de FX vu dans ce spectacle n'était pas le seul \"designer de création primé\" interviewé. Un collègue a aussi été invité à regarder le spectacle. Il a dit que c'était un faux.\n\nPour une raison quelconque, votre interview n'a pas été utilisée.\n\nDepuis la présentation, nous avons parlé à beaucoup de gens qui en vivent. Et nous cherchons toujours quelqu'un qui pense que l'autopsie d'alien n'est rien d'autre que des effets spéciaux. Quelques notes avant de commencer --\n\nIl se trouve que nous sommes sceptiques, mais les opinions exprimées ici sont partagées avec d'autres artistes à effets spéciaux, dont certains sont beaucoup moins sceptiques que nous au sujet des OVNIS.\n\nNombre des techniques d'effet expliquées ici n'existaient que récemment. Nous pensons donc que nous devons préciser que nous supposons que l'\"autopsie d'alien\" n'a pas été filmée dans 1947. Bien que certains revendiquent, le film de l'autopsie n'a jamais été examiné par Kodak ou toute autre source réputée.\n  \nÀ moins que le film d'alien ne puisse être confirmé comme fait dans 1947, nous soutenons que le \"film d'autopsie\" a été fait récemment, en utilisant des techniques d'effets récents. La ligne finale: même si vous pensez que quelque chose d'étrange s'est passé à Rooswell, au Nouveau-Mexique ou pas, l'\"alien\" dans ce film est considéré comme une poupée (mais loin d'être parfaite) faite par des humains.\n\nTu veux savoir comment faire le tien ? Tu l'as. Ne parle de ça à personne. Ce sont des secrets professionnels !\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 26,
+    "pipeline_version": 2,
+    "preserved_characters": 9,
+    "english_quotations_checked": true
+  }
+}

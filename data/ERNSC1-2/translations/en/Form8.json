@@ -1,0 +1,20 @@
+{
+  "form": "Form8",
+  "title": "The laws of Ctrl + Alt + Del",
+  "status": "draft",
+  "source_sha256": "ab820b4c3707e78b332c17ec5dc0f8e94287d1116c49c4b408409b766541117c",
+  "text": "The two most repeated and most false sentences of the programming: \"This chance if it will run well\" and \"I just found the last bug\".\n\nAll programmers are basically optimistic, until they finish their program.\n\nEach interesting program has at least one variable, a procedure, a loop... and forces a bug.\n\nComputers always have an excuse, not programmers.\n\nNo matter how long you have tried the final version of a program, bugs will appear in the presentation to the public. (Microsoft Act).\n\nEvery program has at least two purposes: one for which it was written and one for which it was not written.\n\nThe utility of a software is inversely proportional to the number of users.\n\nIt is impossible to make a 100% program against fools, as these are very ingenious.\n\nThe worst part of programming is documentation.\n\nUsually more than one programmer is required to change a focus.\n\nProgrammers don't die, they just get lost in the process.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 11,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

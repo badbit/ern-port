@@ -1,0 +1,20 @@
+{
+  "form": "Form19",
+  "title": "In the next number...",
+  "status": "draft",
+  "source_sha256": "cbfe366b9afac9bcdd410d8d282842367f808a051237e6af65771786bc92cd5e",
+  "text": "I recognize that this issue was somewhat brief, but it took me a while to give the format to the magazine. I am currently working on the number 2, so I see it will be much better, don't miss it. This is the proof of what will come.\n\n       One of the most important things is that I will teach you how to get the password out of the UNIX servers (the one found in /etc/psswd). NOT FOR YOU TO DO IT, but to show them how easy it is to do it.\n\n       It will contain an introduction to virus programming and the myths and truths of them. In this issue I included some *.BAT file viruses, DO NOT CALL THEM until you read the explanation in the next issue.\n\n        New columns will be opened, one to criticize the cinema, another to music and other things. If you want an article of yours to be in the second issue, send it NOW!.\n\n        You'll know the laws of Ctrl + Alt + Del, these laws are like the laws of physics, they can't be violated, for example: For every bug you remove from a program, more 3 will appear; when you're about to finish that extensive work on the text processor, the light goes out. You'll also learn that movie computers are completely different from real life.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 11,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

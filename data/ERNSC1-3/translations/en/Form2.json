@@ -1,0 +1,20 @@
+{
+  "form": "Form2",
+  "title": "Summary",
+  "status": "draft",
+  "source_sha256": "b2585b3961b16334d3db5e58aa837af1e3132daa8ca5ea91d5ba89cc1c23c844",
+  "text": "              \"Yet another issue of El Radiaktivo Newz\", I don't know how I can go on with this. Target and DJ-HELL help almost nothing in articles and I had to delay the output of this number quite long. But it wasn't in vain, it was because I'm designing my website (the final one) and it's going to contain a large library (more than 10 MB of texts).\n\n                I'm thinking about switching to a group to write anything, I love writing. That's why I've begun to get this magazine out. But from now on it will be completely different from how you know it (if you knew it)\n\n                The magazine will not be centralized in the EXE, but will also come loose files (as in this number) and more applications. That's all there is to it. I hope I can get the Radiaktivo 4 out, it'll be quite a record.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 9,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

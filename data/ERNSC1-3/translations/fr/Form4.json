@@ -1,0 +1,20 @@
+{
+  "form": "Form4",
+  "title": "Top-secret --- Personnes autorisées uniquement",
+  "status": "draft",
+  "source_sha256": "e9406549ad37ee5209f046c3aad9b44151b85615ad0049b9ea65a90552869709",
+  "text": "La vérité sur l'autopsie de l'extraterrestre est révélée ici. C'est vrai ou faux ? Entrez voir, ne manquez pas cette enquête par le staff de El Radiaktivo Newz. C'est Top-Secret et pour tes yeux.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 4,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

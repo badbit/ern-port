@@ -1,0 +1,20 @@
+{
+  "form": "Disctract",
+  "title": "Microsoft Report - Choque.doc",
+  "status": "draft",
+  "source_sha256": "7eb3da6e3f1700ec8703f6f8bd88a8a31b21d3c1a49c84bd57292555e92e8bf5",
+  "text": "Shock\n\n\tThe conservation of the amount of movement finds its greatest application in the study of interactions, in which two or more bodies exert very large forces to each other that last, however, a very small time interval. Such forces are called impulsive forces, and they appear, for example, when explosions or collisions occur between two bodies.\n\n\tThe collisions between two particles, for example, between two billiard balls, are usually classified in the following way: if the particles move on the same line before and after the collision, we say that the collision is central or direct, more so we speak of a one-dimensional collision. If this doesn't happen, we say the collision is oblique. On the other hand, if the kinetic energy of the particles, before the collision, is equal to the total kinetic energy, after the collision, we have an elastic shock. In an elastic collision, kinetic energy is conserved. Otherwise the collision is inelastic. The final kinetic energy may be greater or less than the initial. If the kinetic energy increases, there is necessarily a source of energy that provides this increase during the interaction. If kinetic energy decreases, there may be heat or permanent deformations in the bodies that collide. Part of the kinetic energy of the system is used in the production of garlic trab to produce these deformations, or is transformed into heat. Obviously, total energy is always conserved. Finally, if after the collision the particles move at the same speed, we have a completely inelastic collision. In this collision, the greatest possible dissipation of kinetic energy occurs, i.e., the greatest dissipation of kinetic energy compatible with the conservation of the amount of movement. When two cars crash and continue to stick after the crash, we have a completely inelastic collision.\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 16,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "form": "Form3",
+  "title": "Editorial. (Ne le lisez que si c'est absolument nécessaire)",
+  "status": "draft",
+  "source_sha256": "03ddb1945cf835808c2a021a6c357de9a76c4af7f07966667b3f4958f41d6f4a",
+  "text": "                J'ai déjà pris l'habitude de faire les magazines et j'ai un peu plus de vitesse. J'ai aimé les faire et je suis d'accord que presque personne ne les a lues, mais tout en son temps, tu as certainement lu ce numéro parce que tu as déjà connu les numéros suivants, mais je ne sais pas l'avenir et il ne me reste plus qu'à attendre pour créer la gloire.\n\n                Dans le dernier numéro, j'ai passé la main de la taille du magazine et j'ai mis de la musique et des images dans la bête. Cette fois, je n'ai pas fait la même erreur, ce qui fera la grosseur du magazine, ce sont les articles, pas les ornements.\n\n                J'attends toujours des collaborations de n'importe quel type, peu importe quel genre de déchets, je la mets ici. Tu n'as qu'à me l'envoyer. Et je voudrais aussi vos commentaires et suggestions. Vous serez les bienvenus. Profitez de ces documents secrets.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 9,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

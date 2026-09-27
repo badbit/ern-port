@@ -1,0 +1,20 @@
+{
+  "form": "Form3",
+  "title": "Editorial. (Company with uranium)",
+  "status": "draft",
+  "source_sha256": "1cc64121521d8c709855ab17640976fb9851ffc9863f40e47b775dd985caab09",
+  "text": "Here we come back after a very long vacation... I was dead for a good time, but we're back looking forward to staying in the business. A lot happened since the last radioktive, which they'll find out about at What's New.\n\nThis issue of our magazine has been the hardest to get out since almost no one wrote articles on time and I didn't have time to accommodate them... I think he's two months late, but it was because I was interested in another area: the music. I learned lots of things about music, so I dedicated myself to writing that great article Tubular.txt that comes with this issue.\n\nI noticed something else: El Radiaktivo Newz has changed its mind since its inception. I went through past numbers and realized that in the last few, there's almost no talk of hacking. I don't think in this one either, so I've decided to be more strict about what's being put on or not in our magazine. You'll see less junk and more substance, don't worry, we'll get over it...\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 10,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

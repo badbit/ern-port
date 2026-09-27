@@ -1,0 +1,20 @@
+{
+  "form": "Form15",
+  "title": "Lost in cyberspace",
+  "status": "draft",
+  "source_sha256": "9de0e2cbb6b5b3e393e51dfaaa980c6aec64f9726206d7345471c732231c895d",
+  "text": "               Hello to all of you, it's me again, BadBit (who else). This will be my column, here I will say everything I want. Now I'll talk to you about the making of this magazine.\n\n               Don't think I made this magazine without seeing it, it cost me a little bit of work (it's my first time) if I had had more time I would have made it more complete. Now I only wrote it myself but in the next issue, wait for articles from DJ-HELL, Target and Halien, they promised me to write articles. Halien will write articles about trashers, I think they are also part of underground culture.\n\n               This issue of the magazine is only an introduction or a transcript for what will be the definitive magazine (nor do you take it into account as garbage). As you will see, it is made for the race (not for the ride). There are sections that I didn't like at all (the history section, the index and others) are very poorly arranged or I only made them out of commitment to myself. But I promise you that next issue will be super interactive and will work with a higher performance than this (they will pass the screens faster, etc.). Some sections will have passwords, just to make it fun.\n\n                I hope that all of you will collaborate on this and help me by sending me comments, complaints, suggestions, or even articles for publication. I hope you will participate in the competitions and in the exchange of tips.\n\n                  You can send me your programs in any language (ExE file or COM file and source code, to add them to the El radiactivo news software library, so everyone can access it.\n\n                 Another thing I want to do is also do something like technical support, a person asks a question, sends them to us and we will have the answer, anyone can cooperate, even you. There will also be a library accessible to all, you send us a list of books or consulting works about computing that you have and anyone will be able to access them.\n\nThis is how this hasty column ends, we'll see you in the next issue of El Radiactivo News. I'll present a very interesting article.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 18,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

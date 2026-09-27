@@ -1,0 +1,20 @@
+{
+  "form": "Form3",
+  "title": "Editorial (Attention: Contient des matières hautement radioactives)",
+  "status": "draft",
+  "source_sha256": "47f1a8c35f52af305289cd3c5a6ec2bd3f84eb61d180e9da0488fd23db40343b",
+  "text": "                           2 a passé des secondes depuis le dernier numéro du magazine. Je n'ai pas eu le temps de la distribuer. Mais j'ai déjà quelqu'un pour m'aider, Target et DJ-HELL. Target a aimé le magazine et a décidé d'écrire pour elle.\n\n              Ce numéro contiendra plus, et de meilleurs articles que le précédent, de sorte que la taille a augmenté. J'attends votre collaboration.\n\n              Vous pouvez collaborer (VOLONTAIREMENT) pour aider cette noble cause. Ils doivent savoir qu'on n'est pas payés, on le fait parce qu'on veut. Ce programme s'autodétruira dans 5 secondes et déjà van 3.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 9,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

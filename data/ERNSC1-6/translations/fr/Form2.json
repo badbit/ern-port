@@ -1,0 +1,20 @@
+{
+  "form": "Form2",
+  "title": "Résumé",
+  "status": "draft",
+  "source_sha256": "393ab5ba808e56b296d30df2c5e268a2f8f698b82b9eb9c865d4a55b6037a4dd",
+  "text": "              À 1er endroit. El Radiaktivo Newz est fier de vous présenter son nouvel URL: http://ernt.piratas.org HEEE!!! Enfin une URL ! Merci beaucoup à C &apos; P &apos; P &apos; de nous avoir proposé cette occasion. Même si les anciennes URL continuent de fonctionner, entrez dans le nouveau URL Il faut profiter !\n\n                Deuxièmement, nous sommes sur la procédure pour obtenir le canal sur le ChatNet, alors faites un tour de vue de temps en temps et regardez si le canal #ernt n'est pas là, et si vous n'êtes pas sur le canal #mejico qui assure il y a quelqu'un de l'équipe. Et puisque nous avons la chaîne, nous allons organiser une réunion de pa' que tous les lecteurs du radiaktif peuvent me faire... pardon, nous poser des questions et nous donner des suggestions et que si vous voulez nous faire entrer quelque chose d'autre, vous serez aussi le bienvenu et nous vous donnerons un prix de ban.\n\n           Et maintenant, si le bon sort vient: El Radiaktivo Newz Team aura un an le mois prochain (août). \"Mais comment ! Si je le connais à peine!\" C'est comme ça que nous le bougeons, car nous le faisons pour fêter.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 10,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "form": "Aclaración",
+  "title": "Clarifying brand LLORÁS",
+  "status": "draft",
+  "source_sha256": "1ffb671813f93205d8b91e55353a5f8dbbae733b4f287b27ed3dc54f713f606c",
+  "text": "          Before you do anything, I want to clarify that: I am NOT responsible for the actions and consequences that cause the use of the information in this journal. It's okay to have it to know more, but you shouldn't practice some techniques presented here because they can cause damage to other people's property, direct or indirect damage to people. Some tips here are illegal in some countries.\n\n             I write this to save my ass if you think about doing something wrong and then you go crying that I told you. Everyone knows what they're doing. I also do not guarantee the operation of this programme or the information contained therein.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 6,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

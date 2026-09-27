@@ -1,0 +1,20 @@
+{
+  "form": "derechos",
+  "title": "Nos droits constitutionnels",
+  "status": "draft",
+  "source_sha256": "3bbeb6252db7f1e927ffb73b59bf9f0cefc09d01f9aa6f1be9e795bc1f202fdb",
+  "text": "Nos droits constitutionnels.\n\nCes articles constitutionnels sortiront dans El Radiaktivo Newz à partir de maintenant, ce sont des droits que nous devons exploiter et défendre.\n\n---------------\n\nArticle 6 - La manifestation des idées ne fait l &apos; objet d &apos; aucune inquisition judiciaire ou administrative, mais en cas d &apos; atteinte à la moralité, aux droits d &apos; un tiers, à l &apos; ordre public ou à l &apos; ordre public; le droit à l &apos; information est garanti par l &apos; État.\n\nArticle 7 - La liberté d'écrire et de publier des écrits sur toute matière est inviolable. Aucune loi ou autorité ne peut imposer une censure préalable, ni exiger la caution des auteurs ou des imprimeurs, ni restreindre la liberté d &apos; impression, qui n &apos; a d &apos; autres limites que le respect de la vie privée, de la morale et de la paix publique. En aucun cas, l &apos; imprimerie ne peut être enlevée comme instrument de l &apos; infraction.\n\nLes lois organiques énoncent toutes les dispositions nécessaires pour éviter que, sous prétexte de plaintes pour délits de presse, des distributeurs, des \"papiers,\" des opérateurs et d'autres employés de l'établissement d'où provient l'acte dénoncé, ne soient incarcérés, à moins que la responsabilité de ceux-ci ne soit préalablement établie.\n\nArticle 9 - Le droit de s &apos; associer ou de se réunir pacifiquement à des fins licites ne peut être restreint, mais seuls les citoyens de la République peuvent prendre part aux affaires politiques du pays. Aucune réunion armée n &apos; a le droit de délibérer.\n\nElle ne peut être considérée comme illégale et ne peut être dissoute une assemblée ou une réunion ayant pour objet de faire une requête, ou de présenter une protestation pour un acte quelconque à une autorité, si elle n &apos; est pas insultée, ou si elle n &apos; a pas recours à la violence ou à la menace pour l &apos; intimider ou la contraindre à régler sa cause dans la mesure où elle le souhaite.\n\n---------------\n\nVous connaissez vos droits, mettez-les en pratique !\n\nSincèrement: ERNT\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 12,
+    "pipeline_version": 2,
+    "preserved_characters": 32,
+    "english_quotations_checked": true
+  }
+}

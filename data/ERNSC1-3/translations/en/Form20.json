@@ -1,0 +1,20 @@
+{
+  "form": "Form20",
+  "title": "Limbo's Music",
+  "status": "draft",
+  "source_sha256": "ccaee388ec4d8cd4d6420dd5619b81ac3fa0b88798d8040e96ac1aaf97413a39",
+  "text": "                 And now it's Radiohead's turn, nothing more and nothing less because I just bought the OK Computer record and discovered creepy things. Even if you don't believe it, it has hidden messages. Read and see.\n\n                 Well, those who bought or saw or borrowed or stole the disk will have noticed that it's a very rare disk. The front page of the booklet and the interior seem meaningless, but looking at you you find so many things... Apart from the album there is a track (the seven) called \"fiter happiness\" and it contains a voice that speaks and speaks (apparently) meaningless things. But if you pay attention to the song Paranoid Android (included in MID format in the previous issue) you will notice that every time you come out \"What's that?\" in the song you start to hear the voice of fitter happy!!!!.\n\n                  You'll say, \"So what? They're just effects. It sounds good.\" But I say to them, \"If you look closely, the voice of Fitter Happier is heard as cut off, he utters it word for word.\" That order could easily be altered and something quite different said. When you look with a wolf's ear at Paranoid Android you get to hear it says \"I'm Paranoid\" (I'm paranoid) Thing that's not in Fitter Happier, but you find the statement \"No paranoia\" which could have been modified to make a subliminal message in Paranoid Android!!!!\n\n                    I'm not paranoid, I didn't get the message. But you can deny this by saying, \"If Radiohead wanted to put a subliminal message, don't you think he would delete track seven?\", It might be, but: If someone gets to hear the subliminal message in the song and realizes that it's Fitter Happier, don't you think he would be unconcerned, since Fitter Happier gives positive messages (medium)? The transcription of Fitter Happier is found in this Radioktivo Newz in the archive.\n\n                     Let's leave that confusing subject and move on to another more cryptic one: The little book. Even if you don't believe it, I spent about an hour looking at sheet by sheet and found many things, including: Greek writing, burger recipe, circuit diagrams and text supporting homosexuality.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 18,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

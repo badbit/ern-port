@@ -1,0 +1,20 @@
+{
+  "form": "Form22",
+  "title": "Lost in cyberspace. Counterculture.",
+  "status": "draft",
+  "source_sha256": "7c5dc87d1e78a6d6c05e49d5e69809cd86df62488175f81183613126c3679256",
+  "text": "                                        Mount Olympus, to 30 February from 2057\n\nBae Bee Baph Pérez. Area 51.\n\n\tDear sir,\n\n\tAfter reading his letters I answer him, this one tells him of my anecdotes.\n\nBy the way, you know, what was the last thing that happened to Princess Diana in her head, then the radiator. Once I went to a perfume shop, I asked, \"How much does that perfume cost for a lady?\" \"$3000\" \"So expensive?\" \"Is it from Cairo?\" \"Ah, and you don't have the baraito,\" after returning to my house, my son spoke to me and said, \"Dad!, now I saved three fifty, because I ran behind the truck.\" And I said, \"Oh, honey! You would have come running behind a taxi and saved yourself $6,\" then told me at school the teacher asked him \"How much is 1/4 plus 1/4 plus 1/4?\" and my son Pepito answered, \"Well, a little hotel!\" And then my wife came and asked him, \"What's the height of a lawyer?\", as I saw that he didn't answer me or address me the word, I said, \"Loss of judgment,\" but my wife hasn't spoken to me for days, so I said, \"Old lady, you haven't talked to me in a week and I just have to tell you one thing... GREAT!\" my wife looked indifferent, so Pepito said, \"I am seeing what is ignorance and indifference in my school,\" \"Let's see Pepito, give me an example of ignorance and indifference,\" \"I don't know and I'm worth Wini!\"\n\n- Speaking of Winis, do you know how to put a thousand Somalis in a Beetle?\n- I don't know.\n- Well, telling them there's bread inside.\n- But I can't imagine how you'd do to get them out.\n- Well, I'm telling you, mayonnaise is outside.\n- Oh, come on, stop saying those things, you don't know that at school they call me \"Physophorecent Menso.\"\n- And why, son?\n- Because I can tell how menso even in the dark, but that's not all, they also call me me menso telescopic.\n- What's that?\n- I can tell from a distance.\n- And they don't call you an ecological menso?\n- No, why?\n- Because you can see that you bring it by nature.\n\nIn that my wife reacted and said, \"Hey, that's not the height of a lawyer.\"\n- Then which one?\n- He can't get the beer out of the boat.\n- Mmm, okay, but you don't know which animal is twice an animal.\n- Ah, jijos! Isn't that picky?\n- Nooo, the joke goes the other way\n- No, I don't know.\n- Well, the cat\n- The cat? Why?\n- Because it's cat and spider.\n- You know what, you better help me wash the dishes?\n\nWhen I was heading to the kitchen, I noticed there was a cake missing from the ones I made the other night.\n\n- Pepito!, yesterday there was 2 cakes here and now there's nothing else, what happened?\n- I just didn't see the other one.\n\nThat's where my wife came in.\n\nI'm tired of you treating me like a man! Yeah, man, yeah.\n\nThen my wife left and I got picky.\n\n- Dad, can I borrow your car?\n- Stop what?\n- For my compas to see me in a 200 000 weights\n- Have three pesos, and leave in a 1 000 000 truck\n- Ahhh, it's not fair, but you know why birds fly south.\n- No, I don't know.\n- 'Cause if they walked away, it would take a squirt.\n\n\n\t\t\t\tSincerely Simon Taras in Corcel\n",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 49,
+    "pipeline_version": 2,
+    "preserved_characters": 64,
+    "english_quotations_checked": true
+  }
+}

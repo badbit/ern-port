@@ -1,0 +1,26 @@
+{
+  "form": "Form11",
+  "title": "How I Knew when I was a hacker",
+  "status": "draft",
+  "source_sha256": "bedfcb057484436e1f15fc41953c3b145988652b4bfd4d1f02a0b691cf57ef56",
+  "text": "           Je venais d'avoir un fournisseur de services Internet, et j'ai commencé à comprendre de plus en plus sur Internet. I began going to hacking newsgroups, World Wide Web Pages, etc. I downloaded hacking text files and programs. J'ai commencé à comprendre que le piratage n'était pas lié au crime, tel qu'il était représenté dans les films. Il s'agissait du pursuel de la connaissance, ce que je voulais en premier lieu. J'ai commencé à m'y intéresser beaucoup. Je passerais la majeure partie de la journée, sinon la totalité, à apprendre et à lire sur tous les aspects du piratage.\n\n           Eventually I had felt like I knew alot about hacking, and I had hacked many, many times. I thought I was a hacker, but yet I felt like I was still an outsider. J'ai toujours été nerveux de poser des questions, mais que j'ai décidé de ne pas m'en inquiéter. J'ai posé beaucoup de questions et j'ai commencé à me faire des amis avec des gens du monde entier qui étaient des pirates. I felt like I was finally being accepted by the hacking community.\n\n        Puis j'ai remarqué qu'il y avait des très bons hackers qui assistaient à mon école. Nous avons commencé à nous réunir fréquemment et nous avons échangé du matériel et des informations de piratage. C'est alors que j'ai décidé de faire de ce groupe un groupe de hacker officiel. Je l'ai nommé LOA (Légion de l'Apocalypse). This also made me feel more like a true hacker.\n\n        One day I recieved a few questions from some beginning hackers that I met on IRC (Internet Relay Chat). J'ai répondu fièrement à leurs questions, et j'ai commencé à y réfléchir quand j'étais débutant. Je me suis rappelé combien il était difficile de recueillir toutes les informations que je voulais. J'ai donc décidé d'écrire un guide pour débutants intitulé \"Le Guide du Débutant Ultime pour le Hacking et le Phreaking\". Il est maintenant disponible sur divers hacking W.W.W. Pages. Ces pages sont énumérées à la fin de ce fichier. Je l'ai envoyé à mes amis et à leur tour ils l'ont posté sur leurs pages.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos. Las citas extensas detectadas en inglés se conservan en la versión inglesa y se traducen directamente del inglés en la versión francesa; la detección del idioma también requiere revisión.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 25,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations": 17,
+    "english_quotations_model": {
+      "model": "Helsinki-NLP/opus-mt-en-fr",
+      "conversion": "michaelfeil/ct2fast-opus-mt-en-fr",
+      "revision": "55bcef18761227161433d86b81bbbcd9d813b429"
+    },
+    "english_quotations_checked": true
+  }
+}

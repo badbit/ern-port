@@ -1,0 +1,20 @@
+{
+  "form": "Form13",
+  "title": "Il y a longtemps, dans une galaxie lointaine...",
+  "status": "draft",
+  "source_sha256": "6f06b55a976c75d08bf912d5d1a81c522bf6d2c8a91398ef7cb6586103699332",
+  "text": "                   Les hackers ne sont pas sortis de nulle part, pour qu'il y en ait autant, il a dû être le premier. Mais il est impossible de connaître la date exacte de l'émergence des pirates, des crackers, des phreackers et d'autres . parce que ce n'est pas quelque chose qui s'est formé du jour au lendemain, c'est tout un processus d'évolution qui prend du temps (comme tout).\n\n                     Les plus vieux pirates que j'ai jamais entendus viennent de 1982-83, une date par là, bien sûr que les pirates existent depuis plus tôt. Ils sont nés par la curiosité de savoir, comme tout hacker, chacun faisant ce qu'il pouvait, certains aimaient détruire, d'autres voler l'information, d'autres apprendre etc. Il n'y avait presque personne avec qui partager l'information et les connaissances. Les communications avec des modems ou un autre système étaient rares.\n\n\n\n                      Cette culture s'est développée dans les BBS (Bulletin Board System). Maintenant trouver un BBS est une tâche très difficile. Ils partageaient des données, des fichiers, des virus, des programmes pirates, etc. Les grands groupes et leurs occupations étaient déjà définis. Ils ont fait les plus grandes découvertes (Capitain Crunch leur dit quelque chose?). Merci à tous.\n\n                        Puis internet est arrivé, puissant comme lui-même et tous ont dû être traînés de force là-bas. Il n'y avait rien à faire. Mais Internet a apporté beaucoup de nouvelles opportunités. Il était temps de changer. Il n'a pas laissé attendre et ont été faites des techniques de piratage, il y avait beaucoup de nouvelles choses à apprendre, des mondes nouveaux à explorer (ici j'ai commencé).\n\n                          Le mal de commencer si tard est qu'il y a tellement de chemin parcouru qu'il est difficile d'apprendre tout mais si vous voulez vous pouvez.\n\n                          Peut-être que ce que j'ai dit vous l'avez déjà su (ou vécu), peut-être que tout ce que j'ai dit ici est mal, et peut-être que vous ne savez même pas de quoi je parle, mais j'espère que je n'ai pas perdu mon temps à écrire quelque chose que personne ne va lire.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-fr",
+    "conversion": "mijuanlo/opus-mt-es-fr-ct2-int8",
+    "revision": "84ebdb353ed7ba0000b1413114fbf935a4c4c6a2",
+    "source_language": "es",
+    "target_language": "fr",
+    "method": "local-int8",
+    "translated_segments": 19,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}

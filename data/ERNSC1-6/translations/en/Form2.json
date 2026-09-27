@@ -1,0 +1,20 @@
+{
+  "form": "Form2",
+  "title": "Summary",
+  "status": "draft",
+  "source_sha256": "393ab5ba808e56b296d30df2c5e268a2f8f698b82b9eb9c865d4a55b6037a4dd",
+  "text": "              First place. El Radiaktivo Newz is proud to present its new URL: http://ernt.piratas.org HEEE!!! Finally a URL! Thank you very much for offering us this opportunity. Although the old URLs are still working, go into the new URLs.\n\n                Secondly, we're in the process of getting channel out on the ChatNet, so take a look at it from time to time and see if there's no channel #ernt, and if it's not there, go to the #mejico channel that I'm sure there's someone on the team. And since we have a channel we're going to plan a pa' meeting that everyone (the four) readers of the radioaktivo can ask me... sorry, ask us questions and give us suggestions and already if they want to put something else in they will also be welcome and we will give you a ban prize.\n\n           And now if the good comes: El Radiaktivo Newz Team is going to be one year next month (August). \"But how! If I've only just met him!\" Well, that's the way the move is, to see how we do it to celebrate.",
+  "notes": "Borrador de traducción automática local, directamente del español. Pendiente de revisión editorial: jerga mexicana, humor, erratas, nombres propios y términos técnicos. Se conservan literalmente los bloques detectados de código y arte ASCII, así como direcciones, archivos y cifras. No se actualizan los hechos históricos.",
+  "generation": {
+    "model": "Helsinki-NLP/opus-mt-es-en",
+    "conversion": "michaelfeil/ct2fast-opus-mt-es-en",
+    "revision": "437f5ffc6c8544943c685ea405650e0d17cf6098",
+    "source_language": "es",
+    "target_language": "en",
+    "method": "local-int8",
+    "translated_segments": 10,
+    "pipeline_version": 2,
+    "preserved_characters": 0,
+    "english_quotations_checked": true
+  }
+}
