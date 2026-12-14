@@ -653,6 +653,13 @@ class Validator:
 
 
 def main():
+    # The summary prints ✓/✗/→ glyphs, which crash on Windows consoles
+    # whose stdout encoding is cp1252; force UTF-8 when possible.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError, OSError):
+            pass
     validator = Validator()
 
     # Validar los 11 números

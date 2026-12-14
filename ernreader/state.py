@@ -5,10 +5,11 @@ were open in it, so the launcher can offer a "continue where you left off"
 shortcut. IO is best-effort: any failure is logged to stderr and swallowed --
 this is a convenience feature, never a reason to crash the app.
 
-Location (respects XDG on Linux, %APPDATA% on Windows):
-    $XDG_DATA_HOME/ernreader/state.json          (Linux/macOS, default
-    ~/.local/share/ernreader/state.json)
-    %APPDATA%/ernreader/state.json                (Windows)
+Location (an explicit absolute XDG_DATA_HOME is honoured everywhere;
+otherwise %APPDATA% on Windows):
+    $XDG_DATA_HOME/ernreader/state.json          (or ~/.local/share on
+    Linux/macOS when XDG_DATA_HOME is unset)
+    %APPDATA%/ernreader/state.json                (Windows default)
 """
 
 from __future__ import annotations
@@ -24,13 +25,15 @@ def _log(msg: str) -> None:
 
 
 def _state_dir() -> str:
+    xdg = os.environ.get("XDG_DATA_HOME")
+    # An explicit absolute XDG_DATA_HOME wins on every platform (tests and
+    # portable installs rely on it); relative values are ignored per spec.
+    if xdg and os.path.isabs(xdg):
+        return os.path.join(xdg, "ernreader")
     if sys.platform.startswith("win"):
         base = os.environ.get("APPDATA") or os.path.expanduser("~")
         return os.path.join(base, "ernreader")
-    xdg = os.environ.get("XDG_DATA_HOME")
-    # Per the XDG spec a relative XDG_DATA_HOME must be ignored.
-    base = xdg if xdg and os.path.isabs(xdg) else os.path.join(
-        os.path.expanduser("~"), ".local", "share")
+    base = os.path.join(os.path.expanduser("~"), ".local", "share")
     return os.path.join(base, "ernreader")
 
 
