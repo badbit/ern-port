@@ -722,6 +722,14 @@ class IssueExtractor:
         if node.libclass and not node.libclass.startswith("VB."):
             raw["_ocx"] = node.libclass
 
+        # Control arrays share a name and differ only by Index; the index
+        # must be part of generated file names or elements overwrite each
+        # other (asset/text collisions).
+        ctrl_index = None
+        for _pk, _pv in node.props.items():
+            if _pk.lower() == "index":
+                ctrl_index = parse_number(_pv)
+
         for prop, val in node.props.items():
             pl = prop.lower()
             if pl == "left":
@@ -770,9 +778,10 @@ class IssueExtractor:
                     raw[prop] = clean_scalar(val)
                 raw["_color_%s" % pl] = orig.strip()
             elif pl in ("caption", "text"):
-                self._assign_text(c, prop, val, form_name, node.name)
+                self._assign_text(c, prop, val, form_name, node.name, ctrl_index)
             elif pl in IMAGE_PROPS:
-                self._assign_image(c, prop, val, form_name, node.name, raw)
+                self._assign_image(c, prop, val, form_name, node.name, raw,
+                                   ctrl_index)
             elif pl == "oleobjectblob":
                 # blob OLE de un OCX: no se decodifica, se anota el ref.
                 self.stats["frx_refs"] += 1
@@ -805,13 +814,19 @@ class IssueExtractor:
 
         return c
 
-    def _assign_text(self, container, prop, val, form_name, ctrl_name):
+    @staticmethod
+    def _index_suffix(index):
+        return "" if index is None else "_%s" % index
+
+    def _assign_text(self, container, prop, val, form_name, ctrl_name,
+                     index=None):
         """Asigna caption/text; texto largo o de FRX -> text/*.txt."""
         pl = prop.lower()
         ref = parse_frx_ref(val)
         if ref:
             frx_name, offset = ref
-            base = "%s_%s.txt" % (form_name, ctrl_name)
+            base = "%s_%s%s.txt" % (form_name, ctrl_name,
+                                    self._index_suffix(index))
             rel = self._extract_text_ref(frx_name, offset, base,
                                          "%s.%s.%s" % (form_name, ctrl_name, prop))
             if rel:
@@ -821,7 +836,8 @@ class IssueExtractor:
         if sv is None:
             sv = clean_scalar(val)
         if sv is not None and len(sv) > INLINE_TEXT_LIMIT:
-            base = "%s_%s.txt" % (form_name, ctrl_name)
+            base = "%s_%s%s.txt" % (form_name, ctrl_name,
+                                    self._index_suffix(index))
             container["text_file"] = self._write_text_file(
                 base, sv.encode(SRC_ENCODING, "replace"))
             return
@@ -830,12 +846,14 @@ class IssueExtractor:
         else:
             container["text"] = sv
 
-    def _assign_image(self, container, prop, val, form_name, ctrl_name, raw):
+    def _assign_image(self, container, prop, val, form_name, ctrl_name, raw,
+                      index=None):
         pl = prop.lower()
         ref = parse_frx_ref(val)
         if ref:
             frx_name, offset = ref
-            base = "%s.%s.%s.png" % (form_name, ctrl_name, pl)
+            base = "%s.%s%s.%s.png" % (form_name, ctrl_name,
+                                       self._index_suffix(index), pl)
             desc = "%s.%s.%s" % (form_name, ctrl_name, prop)
             rel = self._extract_image(frx_name, offset, base, desc)
             if pl == "picture":
@@ -853,7 +871,8 @@ class IssueExtractor:
         if sv:
             real = self.src.resolve(sv)
             if real:
-                base = "%s.%s.%s.png" % (form_name, ctrl_name, pl)
+                base = "%s.%s%s.%s.png" % (form_name, ctrl_name,
+                                           self._index_suffix(index), pl)
                 data = self.src.read_bytes(sv)
                 kind = _sniff_image(data) if data else None
                 if kind:
@@ -989,6 +1008,16 @@ class IssueExtractor:
                 preserved_behavior = fh.read()
 
         os.makedirs(DATA_ROOT, exist_ok=True)
+        # Clear staging leftovers from crashed runs of this issue (hidden
+        # ".<issue>-*" directories); stage/backup names are unique per run,
+        # so leftovers would otherwise accumulate forever.
+        for stale in os.listdir(DATA_ROOT):
+            if stale.startswith(f".{self.issue}-"):
+                stale_path = os.path.join(DATA_ROOT, stale)
+                if os.path.isdir(stale_path) and not os.path.islink(stale_path):
+                    shutil.rmtree(stale_path, ignore_errors=True)
+                elif os.path.lexists(stale_path):
+                    os.remove(stale_path)
         stage = tempfile.mkdtemp(prefix=f".{self.issue}-", dir=DATA_ROOT)
         backup = stage + ".previous"
         self._set_output_dir(stage)
@@ -1009,7 +1038,9 @@ class IssueExtractor:
                     os.replace(backup, live_out)
                 raise
             if had_live and os.path.isdir(backup):
-                shutil.rmtree(backup)
+                # The new data is already live; a cleanup failure here must
+                # not turn a successful extraction into a reported failure.
+                shutil.rmtree(backup, ignore_errors=True)
             return stats
         finally:
             self._set_output_dir(live_out)
@@ -1138,6 +1169,10 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     if args.issue:
+        if args.issue not in ISSUES:
+            ap.error("número desconocido %r; válidos: %s"
+                     % (args.issue, ", ".join(ISSUES)))
+            return 2
         targets = [args.issue]
     elif args.all:
         targets = ISSUES
@@ -1148,11 +1183,19 @@ def main(argv=None):
     os.makedirs(DATA_ROOT, exist_ok=True)
     grand_unresolved = 0
     grand_missing = 0
+    grand_failed = 0
     print("%-10s %6s %8s %6s %6s %6s %s" %
           ("ISSUE", "forms", "controls", "menus", "texts", "imgs", "notas"))
     for issue in targets:
-        ex = IssueExtractor(issue)
-        st = ex.run()
+        try:
+            ex = IssueExtractor(issue)
+            st = ex.run()
+        except Exception as exc:
+            # One bad/missing issue must not abort the remaining ones.
+            grand_failed += 1
+            print("%-10s FALLO: %s: %s" % (issue, type(exc).__name__, exc),
+                  file=sys.stderr)
+            continue
         grand_unresolved += st["frx_unresolved"]
         grand_missing += len(st["missing_forms"])
         notes = []
@@ -1174,7 +1217,7 @@ def main(argv=None):
     # the preserved archive.  Report those as provenance warnings, but only
     # fail the extraction when a form that *is* present contains an FRX
     # reference we could not decode.
-    return 1 if grand_unresolved else 0
+    return 1 if (grand_unresolved or grand_failed) else 0
 
 
 if __name__ == "__main__":

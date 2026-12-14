@@ -365,11 +365,28 @@ class Launcher:
         self.root.withdraw()
         self._current_issue_id = issue["id"]
         self._last_open_forms = []
-        session = IssueSession(self.root, issue["dir"], issue["manifest"],
-                               on_closed=self._issue_closed,
-                               on_forms_changed=self._forms_changed)
-        self.session = session
-        session.start()
+        session = None
+        try:
+            session = IssueSession(self.root, issue["dir"], issue["manifest"],
+                                   on_closed=self._issue_closed,
+                                   on_forms_changed=self._forms_changed)
+            self.session = session
+            session.start()
+        except Exception as exc:  # never leave the launcher withdrawn/zombie
+            log(f"could not open issue {issue.get('id')!r}: {exc}")
+            self.session = None
+            if session is not None:
+                try:
+                    session.quit_issue()
+                except Exception:
+                    pass
+                self.session = None
+            try:
+                self.root.deiconify()
+                self.root.lift()
+            except tk.TclError:
+                pass
+            return
         # If the issue could not open a single form, come straight back.
         if self.session is session and not session.open_forms:
             self._issue_closed(session)
@@ -384,7 +401,10 @@ class Launcher:
             return
         if self.session is not None:
             if self._current_issue_id == issue_id:
-                self.session.show_form(form_name)
+                try:
+                    self.session.show_form(form_name)
+                except Exception as exc:
+                    log(f"could not open form {form_name!r}: {exc}")
                 return
             # A collection-wide search result is authoritative: close the
             # current issue and continue into the selected one.
@@ -395,11 +415,28 @@ class Launcher:
         self.root.withdraw()
         self._current_issue_id = issue_id
         self._last_open_forms = []
-        session = IssueSession(self.root, issue["dir"], issue["manifest"],
-                               on_closed=self._issue_closed,
-                               on_forms_changed=self._forms_changed)
-        self.session = session
-        session.show_form(form_name)
+        session = None
+        try:
+            session = IssueSession(self.root, issue["dir"], issue["manifest"],
+                                   on_closed=self._issue_closed,
+                                   on_forms_changed=self._forms_changed)
+            self.session = session
+            session.show_form(form_name)
+        except Exception as exc:  # never leave the launcher withdrawn/zombie
+            log(f"could not open {issue_id!r}/{form_name!r}: {exc}")
+            self.session = None
+            if session is not None:
+                try:
+                    session.quit_issue()
+                except Exception:
+                    pass
+                self.session = None
+            try:
+                self.root.deiconify()
+                self.root.lift()
+            except tk.TclError:
+                pass
+            return
         if self.session is session and not session.open_forms:
             self._issue_closed(session)
 
@@ -444,11 +481,16 @@ class Launcher:
     def _save_state(self):
         if not self._current_issue_id:
             return
-        state.save_state({
+        payload = {
             "last_issue": self._current_issue_id,
             "open_forms": list(self._last_open_forms),
             "ts": time.time(),
-        })
+        }
+        # Keep the in-memory snapshot in sync: _continue_last_session reads
+        # _loaded_state, which otherwise stays stuck at the startup values
+        # for the whole run and restores stale forms.
+        self._loaded_state = payload
+        state.save_state(payload)
 
     def _continue_last_session(self):
         saved = self._loaded_state
@@ -457,7 +499,9 @@ class Launcher:
         issue = self._find_issue(saved.get("last_issue"))
         if issue is None:
             return
-        open_forms = list(saved.get("open_forms") or [])
+        saved_forms = saved.get("open_forms")
+        open_forms = ([name for name in saved_forms if isinstance(name, str)]
+                      if isinstance(saved_forms, list) else [])
         startup = issue["manifest"].get("startup_form")
         ordered = []
         if startup and startup in open_forms:
@@ -472,7 +516,10 @@ class Launcher:
         self.open_issue_form(issue["id"], ordered[0])
         for name in ordered[1:]:
             if self.session is not None:
-                self.session.show_form(name)
+                try:
+                    self.session.show_form(name)
+                except Exception as exc:
+                    log(f"could not restore form {name!r}: {exc}")
 
     def _install_close_handler(self):
         """Save state on app exit, whichever way it happens (window-manager

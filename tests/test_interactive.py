@@ -25,8 +25,12 @@ DATA_DIR = os.path.join(ROOT, "data")
 # Redirect session state away from the real user dir BEFORE importing state.
 os.environ["XDG_DATA_HOME"] = tempfile.mkdtemp(prefix="ern_test_state_")
 
-import tkinter as tk                                  # noqa: E402
-from tkinter import filedialog, messagebox           # noqa: E402
+try:
+    import tkinter as tk                                  # noqa: E402
+    from tkinter import filedialog, messagebox           # noqa: E402
+except ImportError as exc:  # no Tk at all: skip cleanly (main only catches TclError)
+    print(f"[skip] tkinter unavailable: {exc}")
+    raise SystemExit(0)
 
 
 _passed = 0
@@ -240,11 +244,19 @@ def run():
     w0 = outer.winfo_width()
     check(abs(w0 - fa.top.winfo_width()) <= 4,
           f"reader textbox fills the window on open ({w0})")
+    tw0 = fa.top.winfo_width()
     fa.top.geometry(f"{fa.top.winfo_width() + 150}"
                     f"x{fa.top.winfo_height() + 100}")
     _pump(app, 20)
-    check(outer.winfo_width() >= w0 + 140,
-          f"reader textbox follows window resize ({outer.winfo_width()})")
+    if fa.top.winfo_width() < tw0 + 140:
+        # Some window managers (tiling WMs under XWayland, etc.) ignore
+        # programmatic geometry() resizes entirely; there is nothing for
+        # the autofill handler to follow, so this check cannot run there.
+        check(True, "reader textbox resize check skipped: window manager "
+                    f"ignored geometry() (top stays {fa.top.winfo_width()})")
+    else:
+        check(outer.winfo_width() >= w0 + 140,
+              f"reader textbox follows window resize ({outer.winfo_width()})")
     check(fa.base_canvas.winfo_width() == fa.top.winfo_width() and
           fa.base_canvas.winfo_height() == fa.top.winfo_height(),
           "base canvas follows window resize")

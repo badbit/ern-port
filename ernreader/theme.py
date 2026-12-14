@@ -8,6 +8,8 @@ with sensible fallbacks for Windows and macOS.
 
 from __future__ import annotations
 
+import math
+
 import tkinter.font as tkfont
 
 
@@ -89,6 +91,10 @@ def init_scale(root, requested="auto"):
         try:
             factor = float(requested)
         except (TypeError, ValueError):
+            factor = 1.0
+        if not math.isfinite(factor):
+            # float("nan")/float("inf") would otherwise poison every s()
+            # call (int(round(nan)) raises); fall back to no scaling.
             factor = 1.0
     SCALE = min(max(factor, 1.0), 3.0)
     return SCALE
@@ -176,4 +182,5 @@ def ui_font(size: int = 8, bold: bool = False):
 
 
 def mono_font(size: int = 9):
-    return (_pick_family("Courier New"), size)
+    # Scaled like resolve_font/ui_font for consistency.
+    return (_pick_family("Courier New"), max(1, s(size)))

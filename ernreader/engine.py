@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import os
 import re
-import sys
 import json
 import tkinter as tk
 from tkinter import ttk
@@ -49,11 +48,21 @@ class IssueSession:
         self.manifest = manifest
         self.on_closed = on_closed
         self.on_forms_changed = on_forms_changed
+        # Malformed data must degrade to "no forms" instead of crashing the
+        # session (callers may have already hidden the launcher window).
+        if not isinstance(manifest, dict):
+            log(f"manifest for {issue_dir!r} is not an object; ignoring it")
+            manifest = {}
+        self.manifest = manifest
         self.behavior = load_json(os.path.join(issue_dir, "behavior.json")) or {}
+        if not isinstance(self.behavior, dict):
+            log("behavior.json is not an object; rendering without actions")
+            self.behavior = {}
         if not self.behavior:
             log(f"no behavior.json for {manifest.get('issue_id')}; "
                 "rendering without actions")
-        self.forms = manifest.get("forms", {})
+        forms = manifest.get("forms", {})
+        self.forms = forms if isinstance(forms, dict) else {}
         self.open_forms: dict[str, FormWindow] = {}
         self._closing = False
 
@@ -142,6 +151,7 @@ class FormWindow:
         self._timers = set()                     # pending after() ids only
         self._option_vars = {}                   # one radio variable per parent
         self._action_state = {}                  # stateful translated VB effects
+        self._menu_shortcuts = set()             # accelerator bindings in use
         self._behavior = session.behavior_for(name)
         self._events = self._behavior.get("events", {}) or {}
         self.ctx = ActionContext(session, self, session.root)
@@ -295,14 +305,29 @@ class FormWindow:
         # window close protocol -> behaves like closing this form
         self.top.protocol("WM_DELETE_WINDOW", self._on_wm_close)
 
-        # on_load actions
+        # on_load actions. Track the after id so destroy() can cancel it if
+        # the window is closed before the idle callback runs.
         on_load = self._behavior.get("on_load")
         if on_load:
-            self.top.after(0, lambda: self._fire(on_load))
+            holder = {}
+
+            def _fire_on_load(_ops=on_load, _holder=holder):
+                self._timers.discard(_holder.get("id"))
+                if self.session.open_forms.get(self.name) is not self:
+                    return
+                self._fire(_ops)
+
+            holder["id"] = self.top.after(0, _fire_on_load)
+            self._timers.add(holder["id"])
 
     def _wire_autofill(self, client_w, client_h):
         candidates = []
+        seen = set()
         for _name, (widget, meta) in self.controls.items():
+            # Control arrays register the same widget under several keys.
+            if id(widget) in seen or widget is None:
+                continue
+            seen.add(id(widget))
             target = meta.get("_outer") or widget
             pl = meta.get("_place") or {}
             if (meta.get("type") == "TextBox" and target is not None
@@ -372,6 +397,14 @@ class FormWindow:
         name = ctrl.get("name")
         if name:
             self.controls[name] = (widget, meta)
+            # VB control arrays share a name and differ only by Index
+            # (e.g. Number(0)..Number(9)); keep every element addressable
+            # instead of letting the last one overwrite the rest. The plain
+            # name above keeps the legacy last-wins behaviour.
+            index = ctrl.get("index")
+            if index is not None:
+                self.controls[f"{name}({index})"] = (widget, meta)
+                self.controls[f"{name}[{index}]"] = (widget, meta)
         if not _flag(ctrl, "visible") and widget is not None:
             (outer or widget).place_forget()
         self._wire_widget_events(widget, ctrl)
@@ -469,12 +502,20 @@ class FormWindow:
         else:
             ops = self._events_for(item.get("name"), "Click")
             accel, binding = _parse_shortcut(item.get("shortcut"))
+            if binding and binding in self._menu_shortcuts:
+                # A second bind() would silently replace the first handler
+                # while both items still display the same accelerator.
+                log(f"duplicate menu shortcut {accel!r} on {self.name}; "
+                    f"keeping the first binding")
+                accel, binding = None, None
+            if binding:
+                self._menu_shortcuts.add(binding)
             parent_menu.add_command(
                 label=label, underline=underline, accelerator=accel,
                 command=(lambda o=ops: self._fire(o)) if ops else _noop,
             )
             if binding and ops:
-                self.top.bind(binding, lambda e, o=ops: self._fire(o))
+                self.top.bind(binding, lambda e, o=ops: self._fire(o), add="+")
 
     # -- destruction ---------------------------------------------------------
     def destroy(self):
@@ -599,7 +640,7 @@ def _control_text(fw: FormWindow, ctrl):
         try:
             with open(path, "r", encoding="utf-8") as f:
                 return f.read()
-        except OSError as exc:
+        except (OSError, UnicodeDecodeError) as exc:
             log(f"missing text file {ctrl['text_file']}: {exc}")
             return ""
     val = ctrl.get("text")
@@ -1043,11 +1084,13 @@ def _build_timer(fw, parent, ctrl, canvas):
     def loop():
         nonlocal timer_id
         fw._timers.discard(timer_id)
-        if fw.name not in fw.session.open_forms:
+        # Identity, not just name: if this form was closed and a new form
+        # with the same name opened, this stale loop must not keep firing.
+        if fw.session.open_forms.get(fw.name) is not fw:
             return
         if ops:
             fw._fire(ops)
-        if fw.name not in fw.session.open_forms:
+        if fw.session.open_forms.get(fw.name) is not fw:
             return
         timer_id = fw.top.after(interval, loop)
         fw._timers.add(timer_id)
@@ -1074,6 +1117,9 @@ def _vb_color(value, default=None):
 
 
 def _build_line(fw, parent, ctrl, canvas):
+    # Register with no widget (canvas item) so actions resolving this name
+    # find a control instead of falling back to form-level properties.
+    fw._register(ctrl, None, _place_kwargs(ctrl))
     raw = ctrl.get("raw") or {}
     try:
         x1 = float(raw.get("X1", raw.get("_x1", ctrl.get("x", 0))))
@@ -1131,6 +1177,7 @@ def _rounded_rect(canvas, x, y, w, h, r, **kw):
 
 
 def _build_shape(fw, parent, ctrl, canvas):
+    fw._register(ctrl, None, _place_kwargs(ctrl))
     if canvas is None:
         return
     # design pixels -> real pixels (radius computed in design space, then scaled)

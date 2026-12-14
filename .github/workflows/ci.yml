@@ -27,8 +27,9 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           cache: pip
-      - run: python -m pip install .
+      - run: python -m pip install . pyflakes
       - run: python -m compileall -q ernreader tools
+      - run: python -m pyflakes ernreader tools tests
       - run: python tools/validate.py
       - run: python tools/extract_exe.py --dry-run
 
@@ -48,6 +49,23 @@ jobs:
       - run: xvfb-run -a python tests/test_features.py
       - run: xvfb-run -a python tests/test_interactive.py
 
+  gui-windows:
+    # Tk behaviour differs on Windows (the platform the originals ran on);
+    # GitHub's Windows runners provide an interactive desktop session.
+    name: Tk integration tests (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install .
+      - run: python -c "import tkinter"
+      - run: python tests/test_engine.py
+      - run: python tests/test_features.py
+      - run: python tests/test_interactive.py
+
   package:
     name: Installed wheel includes all issues
     runs-on: ubuntu-latest
@@ -63,4 +81,24 @@ jobs:
       - name: Discover bundled collection outside the checkout
         run: |
           cd /tmp
-          python -c "from ernreader.__main__ import default_data_dir; from ernreader.launcher import discover_issues; issues = discover_issues(default_data_dir()); assert len(issues) == 11, len(issues)"
+          python - <<'PY'
+          import os
+          from ernreader.__main__ import default_data_dir
+          from ernreader.launcher import discover_issues
+          data_dir = default_data_dir()
+          issues = discover_issues(data_dir)
+          assert len(issues) == 11, len(issues)
+          # Not just manifests: each issue's content must ship too.
+          for issue in issues:
+              assert os.path.isfile(os.path.join(issue["dir"], "behavior.json")), issue["id"]
+              assets = os.path.join(issue["dir"], "assets")
+              texts = os.path.join(issue["dir"], "text")
+              assert os.path.isdir(assets) and os.path.isdir(texts), issue["id"]
+          pngs = sum(f.endswith(".png") for i in issues
+                     for f in os.listdir(os.path.join(i["dir"], "assets")))
+          txts = sum(f.endswith(".txt") for i in issues
+                     for f in os.listdir(os.path.join(i["dir"], "text")))
+          assert pngs >= 300, pngs
+          assert txts >= 300, txts
+          print(f"wheel OK: 11 issues, {pngs} png, {txts} txt")
+          PY

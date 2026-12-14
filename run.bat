@@ -72,7 +72,9 @@ if not %ERRORLEVEL%==0 (
     %PYTHON% -c "import PIL" >nul 2>&1
     if not %ERRORLEVEL%==0 (
         echo ERROR: no se pudo instalar/importar Pillow. 1>&2
-        echo Prueba manualmente: %PYTHON% -m pip install --user pillow 1>&2
+        echo En un Python de la Microsoft Store o con PEP 668, pip --user
+        echo puede fallar; usa un entorno virtual: 1>&2
+        echo   %PYTHON% -m venv .venv ^&^& .venv\Scripts\python -m ernreader 1>&2
         pause
         exit /b 1
     )

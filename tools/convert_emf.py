@@ -8,6 +8,8 @@ lo convierte a PNG con LibreOffice headless y actualiza el manifest.
 Requiere: libreoffice en PATH. Uso: python3 tools/convert_emf.py
 """
 import json
+import os
+import shutil
 import struct
 import subprocess
 import sys
@@ -32,6 +34,13 @@ def extract_frx_image(frx_path: Path, offset: int) -> bytes | None:
 def main() -> int:
     pending = []  # (manifest_path, form_name, emf_tmp_path)
     tmpdir = Path(tempfile.mkdtemp(prefix="ern_emf_"))
+    try:
+        return _main(tmpdir, pending)
+    finally:
+        shutil.rmtree(tmpdir, ignore_errors=True)
+
+
+def _main(tmpdir, pending) -> int:
     for manifest_path in sorted(DATA.glob("ERNSC*/manifest.json")):
         m = json.loads(manifest_path.read_text(encoding="utf-8"))
         issue_dir = ROOT / m["issue_id"]
@@ -54,11 +63,19 @@ def main() -> int:
         print("Nada que convertir.")
         return 0
 
-    subprocess.run(
-        ["libreoffice", "--headless", "--convert-to", "png", "--outdir", str(tmpdir)]
-        + [str(t) for _, _, t in pending],
-        check=True, capture_output=True, timeout=300,
-    )
+    if shutil.which("libreoffice") is None:
+        print("[WARN] libreoffice no está en el PATH; este paso es "
+              "opcional y esos fondos quedarán sin imagen.")
+        return 0
+    try:
+        subprocess.run(
+            ["libreoffice", "--headless", "--convert-to", "png", "--outdir", str(tmpdir)]
+            + [str(t) for _, _, t in pending],
+            check=True, capture_output=True, timeout=300,
+        )
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+        print(f"[FAIL] la conversión con LibreOffice falló: {exc}")
+        return 1
 
     failures = 0
     for manifest_path, fname, tmp in pending:
@@ -72,9 +89,12 @@ def main() -> int:
         dest = manifest_path.parent / rel
         dest.write_bytes(png.read_bytes())
         m["forms"][fname]["picture"] = rel
-        manifest_path.write_text(
+        # Atomic rewrite: a crash mid-write must not corrupt the manifest.
+        tmp_manifest = manifest_path.with_suffix(".json.tmp")
+        tmp_manifest.write_text(
             json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8"
         )
+        os.replace(tmp_manifest, manifest_path)
         from PIL import Image
         with Image.open(dest) as im:
             f = m["forms"][fname]

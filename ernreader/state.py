@@ -28,7 +28,9 @@ def _state_dir() -> str:
         base = os.environ.get("APPDATA") or os.path.expanduser("~")
         return os.path.join(base, "ernreader")
     xdg = os.environ.get("XDG_DATA_HOME")
-    base = xdg if xdg else os.path.join(os.path.expanduser("~"), ".local", "share")
+    # Per the XDG spec a relative XDG_DATA_HOME must be ignored.
+    base = xdg if xdg and os.path.isabs(xdg) else os.path.join(
+        os.path.expanduser("~"), ".local", "share")
     return os.path.join(base, "ernreader")
 
 
@@ -49,6 +51,15 @@ def load_state() -> dict | None:
         return None
     if not isinstance(data, dict):
         return None
+    # Sanitize value types: the file is hand-editable/corruptible, and the
+    # launcher iterates open_forms trusting them to be strings.
+    if not isinstance(data.get("last_issue"), str):
+        data.pop("last_issue", None)
+    saved_forms = data.get("open_forms")
+    if saved_forms is not None and not isinstance(saved_forms, list):
+        data["open_forms"] = []
+    elif isinstance(saved_forms, list):
+        data["open_forms"] = [n for n in saved_forms if isinstance(n, str)]
     return data
 
 
@@ -60,7 +71,8 @@ def save_state(data: dict) -> None:
     payload.setdefault("ts", time.time())
     try:
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        tmp_path = path + ".tmp"
+        # Unique per process: a fixed ".tmp" name races between instances.
+        tmp_path = f"{path}.{os.getpid()}.tmp"
         with open(tmp_path, "w", encoding="utf-8") as fh:
             json.dump(payload, fh, ensure_ascii=False, indent=2)
         os.replace(tmp_path, path)

@@ -7,8 +7,10 @@ chars, recursing into ``children`` (Frame/PictureBox containers). Matching is
 substring-based over accent-folded, lower-cased text; several space-separated
 terms are ANDed (all must appear, anywhere in the document).
 
-This module is self-contained (only stdlib + ``theme`` for the UI) so it can
-be unit-tested without touching the engine or the launcher.
+This module is self-contained (only stdlib for the index) so it can be
+unit-tested without touching the engine or the launcher — even on a machine
+without Tk installed. The GUI imports (``tkinter``/``theme``) are loaded
+lazily, only when a SearchWindow is actually created.
 """
 
 from __future__ import annotations
@@ -17,10 +19,19 @@ import os
 import sys
 import json
 import unicodedata
-import tkinter as tk
 from dataclasses import dataclass, field
 
-from . import theme
+tk = None      # populated by _load_ui()
+theme = None   # populated by _load_ui()
+
+
+def _load_ui():
+    global tk, theme
+    if tk is None:
+        import tkinter as _tk
+        from . import theme as _theme
+        tk, theme = _tk, _theme
+    return tk, theme
 
 
 _INLINE_MIN_LEN = 200   # matches the extractor's threshold for text_file vs text
@@ -105,7 +116,7 @@ def _read_text_file(issue_dir: str, rel_path: str) -> str:
     try:
         with open(path, "r", encoding="utf-8") as fh:
             return fh.read()
-    except OSError as exc:
+    except (OSError, UnicodeDecodeError) as exc:
         _log(f"search: could not read text file {path}: {exc}")
         return ""
 
@@ -140,10 +151,15 @@ def build_index(data_dir: str) -> list:
     docs: list[Document] = []
     for name, issue_dir, manifest_path in _iter_issue_dirs(data_dir):
         manifest = _load_json(manifest_path)
-        if not manifest:
+        if not isinstance(manifest, dict):
             continue
         issue_id = manifest.get("issue_id") or name
-        for form_name, form in (manifest.get("forms") or {}).items():
+        forms = manifest.get("forms")
+        if not isinstance(forms, dict):
+            continue
+        for form_name, form in forms.items():
+            if not isinstance(form, dict):
+                continue
             parts: list[str] = []
             _collect_texts(form.get("controls"), issue_dir, parts)
             if not parts:
@@ -212,6 +228,7 @@ class SearchWindow:
     """Non-modal search window. Stays open while an article is being read."""
 
     def __init__(self, master, index: SearchIndex, on_open, label_fn):
+        _load_ui()  # sets the module-level tk/theme used below
         self.index = index
         self.on_open = on_open
         self.label_fn = label_fn

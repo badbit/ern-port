@@ -4,11 +4,25 @@ from __future__ import annotations
 
 import argparse
 from importlib import resources
+import math
 import os
 from pathlib import Path
 import sys
 
-from .launcher import Launcher
+
+def _scale_arg(value):
+    """argparse type for --scale: 'auto' or a finite positive number."""
+    if value == "auto":
+        return value
+    try:
+        factor = float(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError(
+            f"escala inválida {value!r}: usa 'auto' o un número, p. ej. 1.5")
+    if not math.isfinite(factor) or factor <= 0:
+        raise argparse.ArgumentTypeError(
+            f"escala inválida {value!r}: debe ser un número finito positivo")
+    return value
 
 
 def default_data_dir():
@@ -32,7 +46,7 @@ def main(argv=None):
     parser.add_argument("--data", default=None,
                         help="Directorio con los números extraídos "
                              "(por defecto: la colección incluida)")
-    parser.add_argument("--scale", default="auto",
+    parser.add_argument("--scale", default="auto", type=_scale_arg,
                         help="Factor de escalado de la interfaz (p. ej. 2 "
                              "para pantallas HiDPI) o 'auto' para detectarlo "
                              "del display (por defecto: auto)")
@@ -45,6 +59,10 @@ def main(argv=None):
     if not os.path.isdir(data_dir):
         print(f"[ernreader] aviso: no existe el directorio de datos "
               f"{data_dir!r}; se mostrará el lanzador vacío.", file=sys.stderr)
+
+    # Imported lazily, after argparse: importing tkinter at module load made
+    # even `--help` crash on systems without Tk/DISPLAY.
+    from .launcher import Launcher
 
     app = Launcher(data_dir, scale=args.scale, restore=not args.no_restore)
     app.run()

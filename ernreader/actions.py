@@ -120,6 +120,12 @@ def _op_save_text(op, ctx):
 def _op_set_prop(op, ctx):
     form, widget, meta = ctx.resolve(op.get("target"))
     if widget is None:
+        if meta is not None:
+            # A registered control with no widget (Timer, Line, Shape):
+            # it is not a form, so form-level props must not be applied.
+            log(f"set_prop: control {op.get('target')!r} has no widget to "
+                f"set {(op.get('prop') or '')!r} on")
+            return
         if form is not None:
             _apply_form_prop(form, (op.get("prop") or "").lower(),
                              op.get("value"))
@@ -274,7 +280,12 @@ def _op_gradient(op, ctx):
             pass
 
     redraw()
-    canvas.bind("<Configure>", redraw)
+    # Re-running this op must not stack another <Configure> binding on the
+    # same canvas every time.
+    bound = form._action_state.setdefault("_gradient_bound", set())
+    if id(canvas) not in bound:
+        bound.add(id(canvas))
+        canvas.bind("<Configure>", redraw)
 
 
 def _op_unsupported(op, ctx):
@@ -304,6 +315,10 @@ _OPS = {
 
 def _parse_hex(color: str):
     color = (color or "").lstrip("#")
+    if len(color) != 6:
+        # A short/long value would produce a tuple of the wrong length and
+        # blow up the "#%02x%02x%02x" formatting in the gradient redraw.
+        return (0, 0, 0)
     try:
         return tuple(int(color[i:i + 2], 16) for i in (0, 2, 4))
     except ValueError:

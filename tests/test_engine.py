@@ -24,8 +24,12 @@ sys.path.insert(0, ROOT)
 
 SAMPLE = os.path.join(HERE, "sample_data")
 
-from ernreader import actions, engine, theme            # noqa: E402
-from ernreader.launcher import Launcher, parse_comments  # noqa: E402
+try:
+    from ernreader import actions, engine, theme            # noqa: E402
+    from ernreader.launcher import Launcher, parse_comments  # noqa: E402
+except ImportError as exc:  # no Tk on this machine: skip, don't traceback
+    print(f"[skip] tkinter unavailable: {exc}")
+    raise SystemExit(0)
 
 
 # --- tiny test harness -------------------------------------------------------
@@ -403,4 +407,10 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception as exc:
+        if type(exc).__name__ == "TclError":  # no DISPLAY: skip cleanly
+            print(f"[skip] no DISPLAY / Tk unavailable: {exc}")
+            sys.exit(0)
+        raise

@@ -63,10 +63,20 @@ if ! "$PYTHON" -c "import PIL" >/dev/null 2>&1; then
             exit 1
             ;;
         *)
-            "$PYTHON" -m pip install --user pillow
+            if ! "$PYTHON" -m pip install --user pillow; then
+                echo "ERROR: 'pip install --user pillow' falló." >&2
+                echo "En sistemas con PEP 668 (Debian/Ubuntu recientes) el pip" >&2
+                echo "del sistema es 'externally managed' y rechazará la orden" >&2
+                echo "anterior. Alternativas:" >&2
+                echo "  - Entorno virtual (recomendado):" >&2
+                echo "      $PYTHON -m venv .venv && .venv/bin/pip install pillow" >&2
+                echo "      .venv/bin/python -m ernreader" >&2
+                echo "  - O el paquete de tu distribución (p. ej. python3-pil)." >&2
+                exit 1
+            fi
             if ! "$PYTHON" -c "import PIL" >/dev/null 2>&1; then
-                echo "ERROR: no se pudo instalar/importar Pillow." >&2
-                echo "Prueba manualmente: $PYTHON -m pip install --user pillow" >&2
+                echo "ERROR: no se pudo importar Pillow tras instalarla." >&2
+                echo "Prueba en un entorno virtual: $PYTHON -m venv .venv && .venv/bin/pip install pillow" >&2
                 exit 1
             fi
             ;;

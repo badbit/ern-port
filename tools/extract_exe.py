@@ -26,11 +26,23 @@ El emparejamiento es determinista: mismas firmas => mismo resultado.
 
 from __future__ import annotations
 
+import codecs
 import os
 import shutil
 import sys
 import tempfile
 from pathlib import Path
+
+
+def _cp1252_fallback(err):
+    """Preserva los 5 bytes indefinidos de CP1252 (0x81,0x8D,0x8F,0x90,0x9D)
+    mapeándolos a su codepoint latin-1 en vez de fallar el decode entero
+    (mismo criterio que tools/extract_vb.py)."""
+    raw = err.object[err.start:err.end]
+    return ("".join(chr(b) for b in raw), err.end)
+
+
+codecs.register_error("cp1252fallback", _cp1252_fallback)
 
 ROOT = Path(__file__).resolve().parent.parent
 EXE = ROOT / "ERNSC2-1" / "El Radiaktivo Newz.exe"
@@ -129,7 +141,7 @@ def find_runs(data: bytes):
 
 def decode_block(raw: bytes) -> str:
     """CP1252 -> str, normalizando CRLF/CR -> LF (única transformación)."""
-    txt = raw.decode("cp1252")
+    txt = raw.decode("cp1252", "cp1252fallback")
     return txt.replace("\r\n", "\n").replace("\r", "\n")
 
 

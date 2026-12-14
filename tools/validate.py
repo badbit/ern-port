@@ -11,12 +11,11 @@ Comprueba 11 números (ERNSC1-1..ERNSC1-6, ERNSC2-1..ERNSC2-5) contra:
 """
 
 import json
-import os
 import re
 import sys
 import unicodedata
 from pathlib import Path
-from typing import Dict, List, Set, Tuple, Any
+from typing import Dict, List, Set, Any
 from PIL import Image
 
 # Issues a validar
@@ -86,6 +85,19 @@ class Validator:
         if manifest is None:
             result["errors"].append("manifest.json no existe o no parsea")
             return result
+        # Structural sanity: a well-formed JSON of the wrong shape must be
+        # reported as a discrepancy, not crash the whole validation run.
+        if not isinstance(manifest, dict):
+            result["errors"].append("manifest.json no es un objeto JSON")
+            self.add_discrepancy(issue, ".", result["errors"][-1])
+            return result
+        manifest_forms = manifest.get("forms", {})
+        if not isinstance(manifest_forms, dict) or any(
+                not isinstance(f, dict) for f in manifest_forms.values()):
+            result["errors"].append(
+                "manifest.json: 'forms' no es un objeto de formularios")
+            self.add_discrepancy(issue, ".", result["errors"][-1])
+            return result
 
         # 3. (a) Contar forms en manifest y missing_forms
         forms_in_manifest = set(manifest.get("forms", {}).keys())
@@ -118,6 +130,10 @@ class Validator:
 
         # 6. Leer behavior.json
         behavior = self._read_behavior(issue)
+        if behavior is not None and not isinstance(behavior, dict):
+            result["errors"].append("behavior.json no es un objeto JSON")
+            self.add_discrepancy(issue, ".", result["errors"][-1])
+            behavior = None
         if behavior is None:
             result["behavior_ok"] = False
             result["events_valid"] = False
@@ -227,7 +243,11 @@ class Validator:
 
             # Controls (recursivo)
             def check_controls(controls, prefix=""):
+                if not isinstance(controls, list):
+                    return
                 for ctrl in controls:
+                    if not isinstance(ctrl, dict):
+                        continue
                     ctrl_name = prefix + ctrl.get("name", "")
                     for prop in ["text_file", "picture"]:
                         if ctrl.get(prop):
@@ -250,8 +270,8 @@ class Validator:
         all_ok = True
         for png_file in assets_path.glob("*.png"):
             try:
-                img = Image.open(png_file)
-                img.verify()
+                with Image.open(png_file) as img:
+                    img.verify()
             except Exception as e:
                 all_ok = False
                 self.add_discrepancy(
@@ -263,7 +283,11 @@ class Validator:
     def _check_events_valid(self, issue: str, manifest: Dict, behavior: Dict) -> bool:
         """(d) Valida que eventos en behavior referencian controles válidos."""
         all_ok = True
+        if not isinstance(behavior.get("forms", {}), dict):
+            return False
         for form_name, form_behavior in behavior.get("forms", {}).items():
+            if not isinstance(form_behavior, dict):
+                continue
             if form_name not in manifest.get("forms", {}):
                 continue
 
@@ -304,8 +328,14 @@ class Validator:
 
         # Controles normales (recursivo)
         def collect_controls(controls):
+            if not isinstance(controls, list):
+                return
             for ctrl in controls:
+                if not isinstance(ctrl, dict):
+                    continue
                 valid.add(ctrl.get("name", ""))
+                if ctrl.get("index") is not None:
+                    valid.add(f"{ctrl.get('name')}({ctrl.get('index')})")
                 if ctrl.get("children"):
                     collect_controls(ctrl["children"])
 
@@ -350,10 +380,17 @@ class Validator:
                 check_ops(op.get("then"))
                 check_ops(op.get("else"))
 
-        for form_name, form_behavior in behavior.get("forms", {}).items():
+        _forms = behavior.get("forms", {})
+        if not isinstance(_forms, dict):
+            return False
+        for form_name, form_behavior in _forms.items():
+            if not isinstance(form_behavior, dict):
+                continue
             check_ops(form_behavior.get("on_load", []))
-            for event_key, ops in form_behavior.get("events", {}).items():
-                check_ops(ops)
+            _events = form_behavior.get("events", {})
+            if isinstance(_events, dict):
+                for event_key, ops in _events.items():
+                    check_ops(ops)
         return all_ok
 
     def _check_runtime_contract(self, issue: str, manifest: Dict,
@@ -386,12 +423,23 @@ class Validator:
             menus = set()
 
             def collect_controls(items):
-                for ctrl in items or []:
+                if not isinstance(items, list):
+                    return
+                for ctrl in items:
+                    if not isinstance(ctrl, dict):
+                        continue
                     controls[ctrl.get("name")] = ctrl.get("type")
+                    if ctrl.get("index") is not None:
+                        controls[f"{ctrl.get('name')}({ctrl.get('index')})"] = \
+                            ctrl.get("type")
                     collect_controls(ctrl.get("children"))
 
             def collect_menus(items):
-                for item in items or []:
+                if not isinstance(items, list):
+                    return
+                for item in items:
+                    if not isinstance(item, dict):
+                        continue
                     menus.add(item.get("name"))
                     collect_menus(item.get("children"))
 
@@ -442,7 +490,16 @@ class Validator:
                 check_ops(form_name, location, op.get("then"))
                 check_ops(form_name, location, op.get("else"))
 
-        for form_name, form_behavior in (behavior.get("forms") or {}).items():
+        behavior_forms = behavior.get("forms")
+        if behavior_forms is None:
+            behavior_forms = {}
+        if not isinstance(behavior_forms, dict):
+            self.add_discrepancy(issue, ".",
+                                 "behavior.json: 'forms' no es un objeto")
+            return False
+        for form_name, form_behavior in behavior_forms.items():
+            if not isinstance(form_behavior, dict):
+                form_behavior = {}
             if form_name not in forms:
                 all_ok = False
                 self.add_discrepancy(
@@ -487,7 +544,11 @@ class Validator:
             code = form.get("code", "")
             non_empty_subs = self._count_non_empty_subs(code)
 
-            form_behavior = behavior.get("forms", {}).get(form_name, {})
+            _bf = behavior.get("forms", {})
+            form_behavior = (_bf.get(form_name, {}) if isinstance(_bf, dict)
+                             else {})
+            if not isinstance(form_behavior, dict):
+                form_behavior = {}
             on_load_count = 1 if form_behavior.get("on_load") else 0
             events_count = len(form_behavior.get("events", {}))
             expected_subs = on_load_count + events_count
